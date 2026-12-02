@@ -248,7 +248,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
 .ds { border: var(--u) solid var(--line); background: var(--ink-1); padding: 18px 20px; }
 .ds h5 { margin: 0 0 14px; color: var(--main); font-weight: 500; }
 .sws { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }
-.sw i { display: block; height: 44px; border: 3px solid var(--line); margin-bottom: 8px; }
+.sw i { display: block; height: 64px; border: 3px solid var(--line); margin-bottom: 8px; }
 .sw span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
 .sw b { display: block; color: var(--cream); font-weight: 500; }
 .type { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 3px solid var(--ink-2); }
@@ -449,7 +449,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   function ticks(list) { return '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
   function pair(a, b) { return '<div class="pair">' + a + b + '</div>'; }
   function system(sw, fonts) {
-    return '<div class="ds"><h5 class="mono">Design system</h5><div class="sws">' + sw.map(function (c) { return '<div class="sw"><i style="background:' + c[1] + '"></i><span><b>' + c[0] + '</b>' + c[1] + '</span></div>'; }).join('') + '</div>' +
+    return '<div class="ds"><h5 class="mono">Typography and colour</h5><div class="sws">' + sw.map(function (c) { return '<div class="sw"><i style="background:' + c[1] + '"></i><span><b>' + c[0] + '</b>' + c[1] + '</span></div>'; }).join('') + '</div>' +
       (fonts ? '<div class="type">' + fonts.map(function (f) { return '<div><span class="spec" style="font-family:' + f[1] + '">Aa</span><span><b>' + f[0] + '</b>' + f[2] + '</span></div>'; }).join('') + '</div>' : '') +
       '<p class="dsnote">Colours sampled from the final screens.</p></div>';
   }
@@ -467,9 +467,16 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
       secs: [
         ['Problem and research', 'Students need structure, not less content',
           stats([['14', 'research papers'], ['44', 'survey responses'], ['5', 'student interviews'], ['3', 'faculty interviews']]) +
+          '<p>Secondary research put average social media use at about 2.5 hours a day, with only about 1 in 3 posts carrying real learning value.</p>' +
+          ticks(['Passive scrolling starts after recommended content.', 'Learners switch between platforms for the same topic.', 'Information overload hurts focus.']) +
           callout('People prefer guidance over restriction. Learners get fragmented journeys because recommendations pull attention away and nothing marks an end.')],
         ['Key decision', 'One mode became two',
           '<p>Comparing YouTube, Instagram and Duolingo showed that no platform offers bounded, goal-oriented discovery. So Curixa has Structured Learning for goals and Bounded Exploration for curiosity. Both are finite, and both start from the intent you set.</p>' +
+          pair('<div class="mode"><span class="mono">Mode 1</span><b>Structured Learning</b><p>Skill-building, goal-oriented, with a clear completion.</p></div>', '<div class="mode"><span class="mono">Mode 2</span><b>Bounded Exploration</b><p>Curiosity-driven, flexible and finite.</p></div>') +
+          '<p>Features were cut to five: content journeys, intent setup, completion states, progress tracking and bounded exploration.</p>'],
+        ['Structure', 'A five-step core flow',
+          '<p>Set intention, generate a playlist, consume, reach completion, then continue or stop. The user stays in control at the end.</p>' + fig('cx-flow', 'Information architecture and user flows across Home, Explore, Saved and Journeys (click to enlarge)', 'wide')],
+        ['Iteration', 'From wireframe to final',
           pair(fig('cx-lofi-build', 'Wireframe: building the tailored journey', 'ph wf'), fig('cx-new', 'Final: the journey is built from your intent', 'ph'))],
         ['Final design', 'Set an intent, finish a journey',
           phones([['cx-home', 'Home'], ['cx-new', 'Set an intent'], ['cx-playlist', 'Playlist'], ['cx-player', 'Player'], ['cx-done', 'Completion'], ['cx-explore', 'Explore']]) +
@@ -490,11 +497,16 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
       mine: 'Solo project. I did the research, card sorting, information architecture, flows, wireframes, high-fidelity UI and the prototype.',
       secs: [
         ['Problem', 'Good sound should not need an engineering degree',
-          callout('Everyday listeners meet parametric EQ curves, manual settings and no guidance, so they give up and accept poor sound.')],
+          ticks(['Confusing EQ settings: parametric EQ, bands and gain mean little to most listeners.', 'Too many manual adjustments, so people give up.', 'The same audio sounds different on headphones, laptop and external speakers.', 'No guidance such as "best for headphones".']) +
+          callout('Everyday listeners meet EQ curves and manual settings with no guidance, so they accept poor sound.')],
         ['Key decision', 'Simplify first. Expose complexity when needed.',
           stats([['82', 'items at the start'], ['3', 'rounds of card sorting'], ['69', 'items in the final set']]) +
-          '<p>Card sorting showed that people think in activities such as music, movie and gaming, not in formats or EQ terms. So Smart Mode is the default, and Advanced EQ stays hidden until someone asks for it.</p>' +
+          '<p>Card sorting showed that people think in activities such as music, movie and gaming, not in formats or EQ terms. Technical formats like MP3, WAV and FLAC were removed from the interface. So Smart Mode is the default, and Advanced EQ stays hidden until someone asks for it.</p>' +
           fig('au-sketch1', 'Five screens explored on paper before the final design', 'wide')],
+        ['Structure', 'Smart Optimization is home',
+          '<p>The sitemap makes Smart Optimization the home screen and keeps Advanced as a secondary layer. Three paths run through the app:</p>' +
+          ticks(['Effortless: open the app, auto-detect, "All Set".', 'Light tweak: re-test the sound and see the updated result.', 'Manual control: open Advanced, adjust the EQ, return home.']) +
+          fig('au-sitemap', 'Sitemap, built from the card sorting results (click to enlarge)', 'tall')],
         ['Final design', 'Smart Mode by default, Advanced on request',
           fig('au-smart', 'Smart Mode: one detected device, one clear "All Set" state', 'wide') + fig('au-advanced', 'Advanced Mode: noise suppression, spatial audio and a 6-band equalizer', 'wide') +
           system([['Deep navy', '#02071C'], ['Navy', '#05142E'], ['Accent blue', '#4380D9'], ['Soft blue', '#8EAFE4'], ['Violet', '#A654ED']])],
@@ -514,11 +526,17 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
       glance: [['Problem', 'Deciding what to cook is harder than cooking, especially when time, ingredients and energy are limited.'], ['Solution', 'One app that suggests meals around time, diet and what is in the kitchen, with step-by-step guides, video and chef chat.'], ['Result', 'A mobile app design covering every user-side screen, from home and recipes to saved items and support.']],
       mine: 'I owned the user-facing app: research, personas, journey mapping, information architecture and every user-side screen.',
       secs: [
-        ['Problem and research', 'Deciding what to cook is the hard part',
+        ['Problem and research', 'Eight articles and a 21-person survey',
           stats([['8', 'research articles'], ['21', 'survey respondents'], ['65%', 'lack time to cook daily'], ['52%', 'are mindful of their diet']]) +
-          callout('The real pain is decision fatigue, not a lack of recipes. Time and energy beat good intentions when people are tired.')],
-        ['Key decision', 'Decision-first, not recipe-first',
-          '<p>I benchmarked competing recipe apps and chose decision-first meal planning as the core feature: pick a meal by time, diet and the ingredients you have. Two personas, Ashmitha Varma and Yakshith Yadav, guided the choices.</p>' +
+          '<p>Secondary research showed that time is the main barrier. 70 to 80 percent of people struggle to manage time, and 60 to 70 percent lack the patience for long videos.</p>'],
+        ['Insight', 'The real pain is decision fatigue, not a lack of recipes',
+          callout('Users do not struggle with cooking. They struggle with deciding what to cook within time, health and ingredient limits.') +
+          ticks(['Time and energy override health intentions.', 'When unsure, people trust family and YouTube more than apps.', 'Available ingredients shape what people cook, or whether they cook.'])],
+        ['Users', 'Two people to design for',
+          pair(fig('ck-persona1', 'Persona: Ashmitha Varma', 'wide'), fig('ck-persona2', 'Persona: Yakshith Yadav', 'wide'))],
+        ['Structure', 'Decision-first, not recipe-first',
+          '<p>I benchmarked competing recipe apps and chose decision-first meal planning as the core feature: pick a meal by time, diet and the ingredients you have.</p>' + fig('ck-ia', 'Information architecture (click to enlarge)', 'wide')],
+        ['Iteration', 'From paper sketch to screen',
           pair(fig('ck-sketch', 'Paper sketch of the home screen', 'ph wf'), fig('ck-home', 'Final home screen: "What to cook?"', 'ph'))],
         ['Final design', 'Cook with fewer decisions',
           phones([['ck-home', 'Home'], ['ck-meals', 'Meal types'], ['ck-recipe', 'Recipe'], ['ck-community', 'Community'], ['ck-cuisine', 'Cuisine']]) +
