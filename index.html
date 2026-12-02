@@ -133,7 +133,7 @@ body::after {
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .card { display: flex; flex-direction: column; text-decoration: none; position: relative; padding: 0; transition: transform 0.2s steps(3); }
 .card:hover { transform: translate(-4px, -4px); border-color: var(--main); }
-.card .cover { display: block; width: 100%; aspect-ratio: 8 / 5; image-rendering: pixelated; background: var(--ink-0); border-bottom: var(--u) solid var(--line); }
+.card .cover { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink-0); border-bottom: var(--u) solid var(--line); }
 .card:hover .cover { animation: cover-glitch 0.4s steps(1) 1; }
 @keyframes cover-glitch { 0% { transform: translateX(0); } 20% { transform: translateX(-6px); filter: hue-rotate(-20deg); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); filter: none; } 100% { transform: none; } }
 .card .body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -198,8 +198,8 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
 .back:hover { color: var(--main); }
 .proj-title { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 11vw, 8rem); line-height: 0.9; color: var(--main); margin: 0 0 14px; text-transform: uppercase; }
 .proj-sub { font-family: var(--display); font-size: clamp(1.2rem, 3vw, 1.8rem); margin: 0 0 30px; max-width: 30ch; }
-.proj-cover { width: 100%; aspect-ratio: 16 / 8; image-rendering: pixelated; display: block; border: var(--u) solid var(--line); background: var(--ink-0); margin-bottom: 26px; }
-.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding: 18px 20px; margin-bottom: 52px; }
+.proj-cover { width: 100%; aspect-ratio: 16 / 10; max-height: 70vh; display: block; border: var(--u) solid var(--line); background: var(--ink-0); margin-bottom: 26px; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; padding: 18px 20px; margin-bottom: 52px; }
 .meta div span { display: block; margin-bottom: 4px; }
 .meta div b { font-weight: 500; }
 .cols { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 14px 36px; padding-block: 28px; border-top: var(--u) solid var(--ink-2); }
@@ -213,6 +213,47 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
 .read p { margin: 0; max-width: 46ch; color: var(--muted); }
 .next h2 { font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 22px; }
 .next .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ===== PROJECT CASE STUDY ===== */
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-bottom: 30px; }
+.glance h2 { margin: 0 0 8px; color: var(--main); }
+.glance p { margin: 0; font-size: 1.05rem; }
+.mine { margin: 0 0 44px; padding: 18px 20px; border: var(--u) solid var(--ink-2); font-size: 1.08rem; display: grid; gap: 6px; }
+.pbody h4 { margin: 0 0 16px; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1.15; max-width: 24ch; }
+.cols .pbody > * + * { margin-top: 18px; }
+.pbody .mt { margin-top: 18px; }
+.cols .pbody p { color: var(--cream); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
+.stat { border: 3px solid var(--line); background: var(--ink-1); padding: 14px 14px 12px; }
+.stat b { display: block; font-family: var(--display); font-weight: 700; font-size: 2.4rem; line-height: 1; color: var(--main); }
+.stat span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.callout { margin: 0; padding: 18px 20px; background: var(--ink-1); border: var(--u) solid var(--line); font-family: var(--display); font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.35; max-width: 52ch; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.mode { border: 3px solid var(--line); background: var(--ink-1); padding: 16px 18px; }
+.mode b { display: block; font-family: var(--display); font-size: 1.4rem; margin: 4px 0 6px; }
+.mode p { margin: 0; color: var(--muted) !important; font-size: 0.98rem; }
+.next-step { color: var(--muted) !important; font-size: 1rem !important; }
+.next-step .mono { color: var(--main); margin-right: 10px; }
+.fig { margin: 0; }
+.zoom { display: block; width: 100%; padding: 0; margin: 0; background: none; border: 0; cursor: zoom-in; font: inherit; color: inherit; }
+.fig img { display: block; width: 100%; height: auto; border: var(--u) solid var(--line); background: var(--ink-0); }
+.fig.ph img { border: 0; background: none; }
+.fig.wf img { border: var(--u) solid var(--line); background: var(--cream); }
+.fig figcaption { margin-top: 8px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fig.tall { max-width: 420px; }
+.fig.small { max-width: 560px; }
+.phones { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
+.phones .fig { flex: 0 0 clamp(150px, 20vw, 210px); scroll-snap-align: start; }
+.pair .fig.ph { max-width: 260px; }
+.read-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.proj-cover { object-fit: cover; }
+#lb { position: fixed; inset: 0; z-index: 85; background: rgba(17, 7, 3, 0.94); display: grid; place-items: center; padding: 24px; }
+#lb[hidden] { display: none; }
+#lb figure { margin: 0; text-align: center; max-width: 100%; }
+#lb img { max-width: min(94vw, 1500px); max-height: 82vh; width: auto; height: auto; border: var(--u) solid var(--line); background: var(--ink-0); }
+#lb figcaption { margin-top: 12px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+#lb-close { position: absolute; top: 18px; right: 18px; }
+@media (max-width: 900px) { .glance, .pair { grid-template-columns: minmax(0, 1fr); } .pair .fig.ph { max-width: 220px; } }
 
 /* ===== CURSOR ===== */
 #cur { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; image-rendering: pixelated; }
@@ -254,6 +295,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
 <canvas id="cur" aria-hidden="true"></canvas>
 <div id="chip" aria-hidden="true">VIEW &#8599;</div>
 <div id="wipe" aria-hidden="true"></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><button class="btn ghost" id="lb-close" type="button">Close &#10005;</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
 
 <div class="hud" role="presentation">
   <div class="hud-top">
@@ -305,7 +347,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     <div class="wrap">
       <div class="scene-head rv">
         <h2 id="work-h">Selected <span>work</span></h2>
-        <p>Three UX projects from my Master of Design. Open one for the short version, or read the full case study.</p>
+        <p>Three UX projects from my Master of Design. Each opens a one-minute case study.</p>
       </div>
       <div class="cards" id="cards"></div>
     </div>
@@ -388,36 +430,112 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   var C = { ink0: '#110703', ink1: '#1C0E04', ink2: '#2A160A', line: '#4A2C16', main: '#FFB16C', amber: '#D9772B', tint: '#FFD9B0', cream: '#FFF6EA' };
 
   /* ---------- content ---------- */
+  var PROTO_AURISYNC = 'https://www.figma.com/proto/ZPszv4hGk6QaTSzCAdqiHO/Case-Study?node-id=1-735&p=f&viewport=-289%2C392%2C0.32&t=gqpCp9AZGtTi4bHP-1&scaling=contain&content-scaling=fixed&page-id=0%3A1';
+  function fig(src, cap, cls) { return '<figure class="fig ' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/' + src + '.webp" data-cap="' + cap + '" aria-label="Enlarge image: ' + cap + '"><img src="assets/' + src + '.webp" alt="' + cap + '" loading="lazy"></button><figcaption>' + cap + '</figcaption></figure>'; }
+  function phones(list) { return '<div class="phones">' + list.map(function (p) { return fig(p[0], p[1], 'ph'); }).join('') + '</div>'; }
+  function stats(list) { return '<div class="stats">' + list.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>'; }
+  function ticks(list) { return '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
+  function pair(a, b) { return '<div class="pair">' + a + b + '</div>'; }
+  function callout(t) { return '<p class="callout">' + t + '</p>'; }
+
   var PROJECTS = {
     curixa: {
-      name: 'CURIXA', year: '2026', sub: 'Content you finish, not content that finishes you.',
-      short: 'An intentional learning platform that replaces infinite scroll with finite, curated journeys.',
-      tags: ['UX strategy', 'User research', 'Concept lead'],
-      meta: [['Role', 'Concept lead'], ['Team', '3 designers'], ['When', 'Apr to May 2026'], ['Mentor', 'B. Karthick']],
-      problem: 'Infinite scroll keeps people watching without finishing or learning anything. Attention is spent, and nothing is left at the end.',
-      did: ['Led the core concept, problem framing and product strategy.', 'Ran the user research that shaped the intent-first flow.', 'Defined finite journeys: you state an intent, get a structured playlist, and reach a clear end.', 'Worked through the full design process: define, research, analyse, ideate, structure, design and iterate.'],
-      outcome: 'A concept for AI-curated, finite learning journeys, so consuming content has a start, an arc and a finish.',
-      link: 'https://drive.google.com/file/d/1y3ebb9Qlnu3sp3w33s0UjnJhXdadLRDc/view?usp=sharing'
+      name: 'CURIXA', year: '2026', cover: 'cx-cover',
+      head: 'A learning app where you set an intent, get a finite journey, and reach a clear end.',
+      short: 'A learning app that replaces endless scrolling with finite, intent-led journeys.',
+      tags: ['Concept lead', 'User research', 'UX strategy'],
+      meta: [['Role', 'Research, UX strategy, ideation'], ['Team', '3 designers'], ['When', 'Apr to May 2026, 4 weeks'], ['Mentor', 'B. Karthick'], ['Tools', 'Figma']],
+      glance: [['Problem', 'Students learning on YouTube get fragmented journeys. Recommendations pull attention away, and nothing marks progress or an end.'], ['Solution', 'You set an intent. Curixa builds a finite playlist with structure, progress and a clear stopping point.'], ['Result', 'A high-fidelity mobile concept covering the full flow, from setting an intent to completing a journey.']],
+      mine: 'I led the concept, problem framing and research, shaped the product strategy, and guided the UI layout.',
+      secs: [
+        ['Research', 'Scrolling is the habit, guidance is the cure',
+          stats([['14', 'research papers'], ['44', 'survey responses'], ['5', 'student interviews'], ['3', 'faculty interviews']]) +
+          '<p>The secondary research put average social media use at about 2.5 hours a day, and only about 1 in 3 posts carried real learning value. Surveys and interviews with students and faculty showed the same pattern.</p>' +
+          ticks(['Passive scrolling starts after recommended content.', 'Learners switch between several platforms for the same topic.', 'Information overload hurts focus.', 'People prefer guidance over restriction. Tools that block feel punishing.'])],
+        ['Insight', 'Students do not need less content. They need structure.',
+          callout('Young learners relying on YouTube get fragmented, inconsistent journeys because of distraction-driven recommendations and no learning continuity.') +
+          '<p>Three needs came out of the research: structure, continuity, and personalised progression toward a goal. Six design directions were explored, and the ones that reduced attention drift and gave sessions a stopping point moved forward.</p>'],
+        ['Decision', 'One mode became two',
+          '<p>I compared YouTube, Instagram and Duolingo. No platform offered bounded, goal-oriented discovery. Duolingo is structured but rigid, and none celebrates stopping. So the product split into two modes, joined by one adaptive experience that reads the user\'s intent.</p>' +
+          pair('<div class="mode"><span class="mono">Mode 1</span><b>Structured Learning</b><p>Skill-building, goal-oriented, with a clear completion.</p></div>', '<div class="mode"><span class="mono">Mode 2</span><b>Bounded Exploration</b><p>Curiosity-driven, flexible and finite, so you can explore freely.</p></div>') +
+          '<p>Curixa is not anti-discovery. It keeps curiosity and removes the passive drift. Features were cut to five: content journeys, intent setup, completion states, progress tracking and bounded exploration.</p>'],
+        ['Structure', 'A five-step core flow',
+          '<p>Set intention, generate a playlist, consume, reach completion, then continue or stop. The user stays in control at the end.</p>' + fig('cx-flow', 'Information architecture and user flows across Home, Explore, Saved and Journeys', 'wide')],
+        ['Iteration', 'From wireframe to final',
+          pair(fig('cx-lofi-build', 'Wireframe: building the tailored journey', 'ph wf'), fig('cx-new', 'Final: the journey is built from your intent', 'ph')) +
+          '<p>Early wireframes tested how to show the AI building a journey. The final design turns that wait into a short, readable conversation with a checklist.</p>'],
+        ['Final design', 'Set an intent, finish a journey',
+          phones([['cx-home', 'Home'], ['cx-new', 'Set an intent'], ['cx-playlist', 'Playlist'], ['cx-player', 'Player'], ['cx-done', 'Completion'], ['cx-explore', 'Explore']]) +
+          '<p>A warm dark theme with a serif display face (Cormorant Garamond) and Manrope for text, so the product feels calm and unhurried, unlike a feed.</p>' + fig('cx-intent', 'The first question: which journey would you like to start today?', 'wide small')],
+        ['Impact', 'What I took from it',
+          '<p>Solving a behavioural problem is not about restricting users. It is about making a better environment. Curixa gives people intent, structure and a clear ending.</p>' +
+          '<p class="next-step"><span class="mono">Next step</span> Test whether finite playlists raise completion compared with an open feed.</p>']
+      ],
+      pdf: 'https://drive.google.com/file/d/1y3ebb9Qlnu3sp3w33s0UjnJhXdadLRDc/view?usp=sharing'
     },
     aurisync: {
-      name: 'AURISYNC', year: '2026', sub: 'Music that adapts to where you are and how you feel.',
-      short: 'An AI-powered spatial audio concept that adjusts sound to place, activity and mood.',
+      name: 'AURISYNC', year: '2026', cover: 'au-cover',
+      head: 'A desktop audio app that tunes itself in one tap, with advanced controls out of the way.',
+      short: 'Desktop audio that tunes itself in one tap, with advanced controls kept out of the way.',
       tags: ['Card sorting', 'Information architecture', 'Figma prototype'],
-      meta: [['Role', 'End-to-end designer'], ['Team', 'Solo'], ['When', 'Feb 2026, 2 weeks'], ['Mentor', 'Rajavel Manoharan']],
-      problem: 'Listening is the same in a quiet room and on a busy train, yet most players treat both alike. Spatial audio controls are powerful but hard to find and understand.',
-      did: ['Planned the product from research through to a high-fidelity Figma prototype.', 'Ran three rounds of card sorting that cut 82 items down to 69.', 'Shaped a two-mode system: simple for everyday users, deeper for power users.', 'Designed onboarding, smart mode, spatial audio controls and playlist curation.'],
-      outcome: 'A prototype where sound adapts to context, with a clear structure that works for casual and advanced listeners alike.',
-      link: 'https://drive.google.com/file/d/1ct-pNXeYWKXepA1MDtaaDlpuv8plUeRO/view?usp=sharing'
+      meta: [['Role', 'End-to-end UX and UI'], ['Team', 'Solo'], ['When', 'Feb 2026, 2 weeks'], ['Mentor', 'Rajavel Manoharan'], ['Tools', 'Figma']],
+      glance: [['Problem', 'Audio software expects EQ knowledge that everyday listeners do not have, so they give up and accept poor sound.'], ['Solution', 'Smart Mode detects the device and tunes sound in one tap. Advanced Mode keeps full EQ and routing for power users.'], ['Result', 'A high-fidelity Figma prototype, with a feature set cut from 82 to 69 items through three rounds of card sorting.']],
+      mine: 'Solo project. I did the research, card sorting, information architecture, flows, wireframes, high-fidelity UI and the prototype.',
+      secs: [
+        ['Problem', 'Audio tools were built for audio engineers',
+          ticks(['Confusing EQ settings: parametric EQ, frequency bands and gain mean little to most listeners.', 'Too many manual adjustments, with little improvement, until people give up.', 'The same audio sounds different on headphones, laptop speakers and external speakers.', 'No guidance such as "best for headphones" or "best for outdoors".']) +
+          '<p class="mt">Existing tools needed a manual, lengthy setup with no device awareness. Aurisync makes setup instant and detects the device automatically.</p>'],
+        ['Research', 'Card sorting: 82 items down to 69',
+          stats([['82', 'items at the start'], ['3', 'rounds of open card sorting'], ['69', 'items in the final set']]) +
+          ticks(['Users think in activities (music, movie, gaming), not in technical terms.', 'MP3, WAV, FLAC and sampling rate had no mental model for users, so they left the interface.', 'Devices form their own group, separate from sound settings.', 'Volume safety, wider sound feel, voice and calls were added after user feedback.'])],
+        ['Decision', 'Simplify first. Expose complexity when needed.',
+          '<p>Smart Mode is the default and needs no setup. Quick adjustments appear on demand. Advanced EQ stays hidden until someone asks for it. This is progressive disclosure, and it keeps the home screen calm.</p>' +
+          pair('<div class="mode"><span class="mono">Smart</span><b>Automatic</b><p>Detects, adapts and applies with no interaction needed.</p></div>', '<div class="mode"><span class="mono">Advanced</span><b>Manual</b><p>Full EQ, output routing and custom profiles.</p></div>') +
+          ticks(['Effortless path: open the app, auto-detect, "All Set".', 'Light tweak: re-test the sound and see the updated result.', 'Manual control: open Advanced, adjust the EQ, return home.'])],
+        ['Iteration', 'From paper to structure',
+          fig('au-sketch1', 'Five screens explored on paper: Smart, Advanced, Settings and Performance', 'wide') +
+          '<p>Layouts were iterated on paper first, refining control placement and the "All Set" confirmation. The final sitemap makes Smart Optimization the home screen and keeps Advanced as a secondary layer.</p>' + fig('au-sitemap', 'Sitemap, built from the card sorting results (click to enlarge)', 'tall')],
+        ['Final design', 'Smart Mode by default, Advanced on request',
+          fig('au-smart', 'Smart Mode: one detected device, one clear "All Set" state', 'wide') + fig('au-advanced', 'Advanced Mode: noise suppression, spatial audio and a 6-band equalizer', 'wide') +
+          ticks(['Re-test Sound recalibrates without entering Advanced.', 'Four quick sliders: treble, mid and voice, bass, volume smoothing.', 'Dark navy with cyan and purple accents reduces eye strain in low light.', 'High-contrast type follows pro-audio conventions.'])],
+        ['Impact', 'From confusion to clarity',
+          stats([['1 tap', 'to optimise sound'], ['0', 'setup in Smart Mode']]) +
+          '<p>Good defaults for everyday listeners, with manual control available for power users. The prototype shows both paths working together.</p>' +
+          '<p class="next-step"><span class="mono">Next step</span> Usability-test the "All Set" screen with first-time users to confirm one tap is enough.</p>']
+      ],
+      proto: PROTO_AURISYNC,
+      pdf: 'https://drive.google.com/file/d/1ct-pNXeYWKXepA1MDtaaDlpuv8plUeRO/view?usp=sharing'
     },
     cookit: {
-      name: 'COOKIT', year: '2025', sub: 'Home cooking, from the kitchen down your street.',
-      short: 'A hyperlocal food app that connects people with home cooks and small food businesses.',
+      name: 'COOKIT', year: '2025', cover: 'ck-cover',
+      head: 'A mobile app that helps you decide what to cook from your time, energy and ingredients.',
+      short: 'A mobile app that helps you decide what to cook from your time, energy and ingredients.',
       tags: ['Personas', 'Journey mapping', 'UI design'],
-      meta: [['Role', 'User app designer'], ['Team', '2 designers'], ['When', 'Dec 2025, 4 weeks'], ['Mentor', 'Shalini']],
-      problem: 'Delivery apps cover restaurants, but there is a gap between them and homemade food from people nearby.',
-      did: ['Owned the user-facing app, from research to final screens.', 'Built personas and journey maps to find where ordering breaks down.', 'Structured the information architecture for discovering nearby cooks.', 'Designed every user-side screen.'],
-      outcome: 'A neighbourhood-first ordering experience that puts home cooks and small food businesses within easy reach.',
-      link: 'https://drive.google.com/file/d/1pNNK1FaGUUJQRJULtmWtby2t1IVM4UkE/view?usp=sharing'
+      meta: [['Role', 'User app: research, IA, UI'], ['Team', '2 designers'], ['When', 'Dec 2025, 4 weeks'], ['Mentor', 'Shalini'], ['Tools', 'Figma']],
+      glance: [['Problem', 'Deciding what to cook is harder than cooking, especially when time, ingredients and energy are limited.'], ['Solution', 'One app that suggests meals around time, diet and what is in the kitchen, with step-by-step guides, video and chef chat.'], ['Result', 'A mobile app design covering every user-side screen, from home and recipes to saved items and support.']],
+      mine: 'I owned the user-facing app: research, personas, journey mapping, information architecture and every user-side screen.',
+      secs: [
+        ['Research', 'Eight articles and a 21-person survey',
+          stats([['8', 'research articles'], ['21', 'survey respondents'], ['65%', 'lack time to cook daily'], ['52%', 'are mindful of their diet']]) +
+          '<p>Secondary research showed that time is the main barrier. 70 to 80 percent of people struggle to manage time, and 60 to 70 percent do not have the patience for long videos. The survey showed that people find choosing dinner harder when they are tired.</p>'],
+        ['Insight', 'The real pain is decision fatigue, not a lack of recipes',
+          callout('Users do not struggle with cooking. They struggle with deciding what to cook within time, health and ingredient limits.') +
+          ticks(['Time and energy override health intentions. Convenience wins when people are tired.', 'When unsure, people trust family and YouTube more than apps.', 'Available ingredients shape what people choose to cook, or whether they cook.'])],
+        ['Users', 'Two people to design for',
+          pair(fig('ck-persona1', 'Persona: Ashmitha Varma', 'wide'), fig('ck-persona2', 'Persona: Yakshith Yadav', 'wide')) +
+          '<p>How might we make choosing what to cook feel easy when users are mentally tired? How might we help them feel confident when they do not have every ingredient?</p>'],
+        ['Structure', 'Decision-first, not recipe-first',
+          '<p>I benchmarked competing recipe apps and chose decision-first meal planning as the core feature. The information architecture starts from a user home with recipes, community and help.</p>' + fig('ck-ia', 'Information architecture', 'wide')],
+        ['Iteration', 'From paper sketch to screen',
+          pair(fig('ck-sketch', 'Paper sketch of the home screen', 'ph wf'), fig('ck-home', 'Final home screen: "What to cook?"', 'ph')) +
+          '<p>Paper sketches set the layout. The final home asks one question first, then offers meal types, categories and a "Don\'t know what to cook?" option.</p>'],
+        ['Final design', 'Cook with fewer decisions',
+          phones([['ck-home', 'Home'], ['ck-meals', 'Meal types'], ['ck-recipe', 'Recipe'], ['ck-community', 'Community'], ['ck-cuisine', 'Cuisine']])],
+        ['Impact', 'What I took from it',
+          '<p>Reducing mental effort matters more than adding recipes. The design cuts choices by time, diet and ingredients, then brings discovery and cooking guidance into one place.</p>' +
+          '<p class="next-step"><span class="mono">Next step</span> Test the "Don\'t know what to cook?" flow with five users and measure how fast they pick a meal.</p>']
+      ],
+      pdf: 'https://drive.google.com/file/d/1pNNK1FaGUUJQRJULtmWtby2t1IVM4UkE/view?usp=sharing'
     }
   };
   var ORDER = ['curixa', 'aurisync', 'cookit'];
@@ -428,61 +546,14 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     { id: 'comic', label: 'Comics and Photos', text: 'Comic strips and photography.' }
   ];
 
-  /* ---------- pixel cover art ---------- */
-  var GW = 48, GH = 30;
-  function art(name, canvas) {
-    canvas.width = GW; canvas.height = GH;
-    var g = canvas.getContext('2d');
-    function px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
-    px(0, 0, GW, GH, C.ink1);
-    for (var y = 0; y < GH; y += 2) for (var x = (y / 2) % 2 ? 1 : 0; x < GW; x += 4) px(x, y, 1, 1, C.ink2);
-    if (name === 'curixa') {
-      px(16, 2, 16, 26, C.main); px(17, 3, 14, 24, C.ink0);
-      px(21, 4, 6, 1, C.line);
-      for (var i = 0; i < 3; i++) { px(19, 7 + i * 5, 10, 4, C.ink2); }
-      px(19, 7, 6, 4, C.main);
-      px(19, 12, 10, 4, C.line); px(19, 17, 10, 4, C.line);
-      for (var k = 19; k < 29; k += 2) px(k, 23, 1, 1, C.amber);
-      px(28, 24, 2, 2, C.tint);
-      px(6, 8, 2, 2, C.amber); px(9, 18, 1, 1, C.main); px(38, 10, 2, 2, C.main); px(41, 21, 1, 1, C.amber); px(36, 5, 1, 1, C.tint);
-    } else if (name === 'aurisync') {
-      for (var yy = 0; yy < GH; yy++) for (var xx = 0; xx < GW; xx++) {
-        var d = Math.hypot((xx - 24) * 1, (yy - 15) * 1);
-        if (d < 2.4) px(xx, yy, 1, 1, C.cream);
-        else if (Math.abs(d - 6) < 0.7) px(xx, yy, 1, 1, C.main);
-        else if (Math.abs(d - 10) < 0.7) px(xx, yy, 1, 1, C.amber);
-        else if (Math.abs(d - 14) < 0.7) px(xx, yy, 1, 1, C.line);
-      }
-      px(4, 6, 2, 2, C.main); px(42, 22, 2, 2, C.amber); px(40, 5, 1, 1, C.tint); px(7, 24, 1, 1, C.tint);
-    } else {
-      for (var by = 16; by <= 25; by++) {
-        var t = (by - 16) / 9, half = Math.round(13 * Math.sqrt(Math.max(0, 1 - t * t)));
-        px(24 - half, by, half * 2, 1, by === 16 ? C.main : C.amber);
-      }
-      px(11, 15, 26, 1, C.tint);
-      px(24 - 4, 3, 9, 1, C.main);
-      for (var py = 2; py <= 9; py++) {
-        var w = Math.round(5 * Math.sqrt(Math.max(0, 1 - Math.pow((py - 5.5) / 4, 2))));
-        px(24 - w, py, w * 2 + 1, 1, C.main);
-      }
-      px(23, 4, 3, 3, C.ink1);
-      px(22, 10, 5, 1, C.main); px(23, 11, 3, 1, C.main); px(24, 12, 1, 1, C.main);
-      px(8, 8, 1, 3, C.line); px(40, 9, 1, 3, C.line); px(6, 22, 2, 2, C.amber); px(41, 20, 2, 2, C.main);
-      px(4, 27, 40, 1, C.line);
-    }
-  }
-  function mkCover(name, cls) { var c = document.createElement('canvas'); c.className = cls; c.setAttribute('role', 'img'); c.setAttribute('aria-label', PROJECTS[name].name + ' cover illustration'); art(name, c); return c; }
-
   /* ---------- build home cards ---------- */
   var cardsEl = document.getElementById('cards');
   function cardHTML(key) {
     var p = PROJECTS[key];
     var a = document.createElement('a');
     a.className = 'card pbox rv'; a.href = '#' + key; a.setAttribute('data-view', '');
-    a.appendChild(mkCover(key, 'cover'));
-    var b = document.createElement('div'); b.className = 'body';
-    b.innerHTML = '<div class="top"><h3>' + p.name + '</h3><span class="mono">' + p.year + '</span></div><p>' + p.short + '</p><ul class="tags">' + p.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><span class="open">Open project &#8599;</span>';
-    a.appendChild(b);
+    a.innerHTML = '<img class="cover" src="assets/' + p.cover + '.webp" alt="' + p.name + ' project preview">' +
+      '<div class="body"><div class="top"><h3>' + p.name + '</h3><span class="mono">' + p.year + '</span></div><p>' + p.short + '</p><ul class="tags">' + p.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><span class="open">Open project &#8599;</span></div>';
     return a;
   }
   ORDER.forEach(function (k) { cardsEl.appendChild(cardHTML(k)); });
@@ -507,6 +578,16 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   });
   showQuest('3d');
 
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), lastZoom = null;
+  function closeLb() { lb.hidden = true; lbImg.removeAttribute('src'); if (lastZoom) lastZoom.focus(); }
+  document.addEventListener('click', function (e) {
+    var z = e.target.closest && e.target.closest('.zoom');
+    if (z) { lastZoom = z; lbImg.src = z.getAttribute('data-src'); lbImg.alt = z.getAttribute('data-cap') || ''; lbCap.textContent = z.getAttribute('data-cap') || ''; lb.hidden = false; document.getElementById('lb-close').focus(); return; }
+    if (e.target === lb || (e.target.closest && e.target.closest('#lb-close'))) closeLb();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
   /* ---------- project page ---------- */
   var projectEl = document.getElementById('project'), homeEl = document.getElementById('home');
   function renderProject(key) {
@@ -515,30 +596,19 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     projectEl.innerHTML = '';
     var hero = document.createElement('section'); hero.className = 'proj-hero';
     var w = document.createElement('div'); w.className = 'wrap';
-    w.innerHTML = '<a class="back mono" href="#work">&#8592; All work</a><h1 class="proj-title glitch" id="ptitle" data-text="' + p.name + '">' + p.name + '</h1><p class="proj-sub">' + p.sub + '</p>';
-    w.appendChild(mkCover(key, 'proj-cover'));
-    var meta = document.createElement('div'); meta.className = 'meta pbox';
-    meta.innerHTML = p.meta.map(function (m) { return '<div><span class="mono">' + m[0] + '</span><b>' + m[1] + '</b></div>'; }).join('');
-    w.appendChild(meta);
-    var rows = document.createElement('div');
-    rows.innerHTML =
-      '<div class="cols"><h3>Problem</h3><p>' + p.problem + '</p></div>' +
-      '<div class="cols"><h3>What I did</h3><ul>' + p.did.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="cols"><h3>Outcome</h3><p>' + p.outcome + '</p></div>' +
-      '<div class="cols"><h3>Screens</h3><div class="shots"><div class="tile"><div><b>+</b><span>Screens coming soon</span></div></div><div class="tile"><div><b>+</b><span>Screens coming soon</span></div></div><div class="tile"><div><b>+</b><span>Screens coming soon</span></div></div></div></div>';
-    w.appendChild(rows);
-    var read = document.createElement('div'); read.className = 'read pbox';
-    read.innerHTML = '<p>This is the short version. The full case study has the research, decisions and every screen.</p><a class="btn" href="' + p.link + '" target="_blank" rel="noopener">Read full case study &#8599;</a>';
-    w.appendChild(read);
-    var next = document.createElement('div'); next.className = 'next';
-    next.innerHTML = '<h2>Next project</h2>';
-    var grid = document.createElement('div'); grid.className = 'cards';
-    others.forEach(function (k) { var c = cardHTML(k); c.classList.remove('rv'); grid.appendChild(c); });
-    next.appendChild(grid);
-    w.appendChild(next);
-    var foot = document.createElement('footer'); foot.innerHTML = '<span class="mono">Sahil S K &middot; Bangalore, India</span><a class="mono" href="#contact">Contact &#8594;</a>';
-    w.appendChild(foot);
+    var h = '<a class="back mono" href="#work">&#8592; All work</a><h1 class="proj-title glitch" id="ptitle" data-text="' + p.name + '">' + p.name + '</h1><p class="proj-sub">' + p.head + '</p>';
+    h += '<img class="proj-cover" src="assets/' + p.cover + '.webp" alt="' + p.name + ' preview">';
+    h += '<div class="meta pbox">' + p.meta.map(function (m) { return '<div><span class="mono">' + m[0] + '</span><b>' + m[1] + '</b></div>'; }).join('') + '</div>';
+    h += '<div class="glance">' + p.glance.map(function (g) { return '<div><h2 class="mono">' + g[0] + '</h2><p>' + g[1] + '</p></div>'; }).join('') + '</div>';
+    h += '<p class="mine"><span class="mono">My contribution</span>' + p.mine + '</p>';
+    h += p.secs.map(function (s) { return '<section class="cols"><div><h3>' + s[0] + '</h3></div><div class="pbody"><h4>' + s[1] + '</h4>' + s[2] + '</div></section>'; }).join('');
+    h += '<div class="read pbox"><p>Want the full detail? Open the complete case study' + (p.proto ? ' or try the interactive prototype' : '') + '.</p><div class="read-btns">' + (p.proto ? '<a class="btn" href="' + p.proto + '" target="_blank" rel="noopener">Figma prototype &#8599;</a>' : '') + '<a class="btn ' + (p.proto ? 'ghost' : '') + '" href="' + p.pdf + '" target="_blank" rel="noopener">Full case study (PDF) &#8599;</a></div></div>';
+    h += '<div class="next"><h2>Next project</h2><div class="cards" id="next-cards"></div></div>';
+    h += '<footer><span class="mono">Sahil S K &middot; Bangalore, India</span><a class="mono" href="#contact">Contact &#8594;</a></footer>';
+    w.innerHTML = h;
     hero.appendChild(w); projectEl.appendChild(hero);
+    var nc = document.getElementById('next-cards');
+    others.forEach(function (k) { var c = cardHTML(k); c.classList.remove('rv'); nc.appendChild(c); });
     document.title = p.name + ' | Sahil S K';
     bindGlitch(document.getElementById('ptitle'), false);
   }
