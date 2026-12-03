@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#110703">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@500;700&family=Poppins:wght@400;600&family=Inter:wght@400;600&display=swap">
 <style>
 /* Layout: pinned HUD frame around five stacked scenes. One pixel unit (--u) drives borders, art and cursor. */
 :root {
@@ -509,7 +509,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
           fig('au-sitemap', 'Sitemap, built from the card sorting results (click to enlarge)', 'tall')],
         ['Final design', 'Smart Mode by default, Advanced on request',
           fig('au-smart', 'Smart Mode: one detected device, one clear "All Set" state', 'wide') + fig('au-advanced', 'Advanced Mode: noise suppression, spatial audio and a 6-band equalizer', 'wide') +
-          system([['Theme blue', '#4E9BFF'], ['Highlight', '#FAEEBF'], ['Deep navy', '#02071C'], ['Navy', '#05142E'], ['White', '#FFFFFF']], null, 'Theme blue and highlight are the brand colours; tints, shades and fades of them are used across the screens, with black and white.')],
+          system([['Theme blue', '#4E9BFF'], ['Highlight', '#FAEEBF'], ['Deep navy', '#02071C'], ['Navy', '#05142E'], ['White', '#FFFFFF']], [['Inter', 'Inter, sans-serif', 'Titles: SemiBold · Body: Regular']], 'Theme blue and highlight are the brand colours; tints, shades and fades of them are used across the screens, with black and white.')],
         ['Impact', 'One tap, with control when you want it',
           stats([['1 tap', 'to optimise sound'], ['0', 'setup in Smart Mode']]) +
           '<p class="next-step"><span class="mono">Next step</span> Usability-test the "All Set" screen with first-time users to confirm one tap is enough.</p>']
@@ -540,7 +540,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
           pair(fig('ck-sketch', 'Paper sketch of the home screen', 'ph wf'), fig('ck-home', 'Final home screen: "What to cook?"', 'ph'))],
         ['Final design', 'Cook with fewer decisions',
           phones([['ck-home', 'Home'], ['ck-meals', 'Meal types'], ['ck-recipe', 'Recipe'], ['ck-community', 'Community'], ['ck-cuisine', 'Cuisine']]) +
-          system([['Peach', '#F4B183'], ['Sage', '#7FAF9B'], ['Blush', '#FFCFCF'], ['Cream', '#FFFCF9'], ['Brown', '#5C3323']], null, 'Peach, sage and blush are the brand colours; cream and brown support them.')],
+          system([['Peach', '#F4B183'], ['Sage', '#7FAF9B'], ['Blush', '#FFCFCF'], ['Cream', '#FFFCF9'], ['Brown', '#5C3323']], [['Poppins', 'Poppins, sans-serif', 'Titles: SemiBold · Body: Regular']], 'Peach, sage and blush are the brand colours; cream and brown support them.')],
         ['Impact', 'Fewer choices, one place',
           '<p>Reducing mental effort matters more than adding recipes. The design cuts choices by time, diet and ingredients, then brings discovery and cooking guidance into one place.</p>' +
           '<p class="next-step"><span class="mono">Next step</span> Test the "Don\'t know what to cook?" flow with five users and measure how fast they pick a meal.</p>']
