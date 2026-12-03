@@ -166,6 +166,40 @@ body::after {
 .open { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--main); text-transform: uppercase; }
 
 /* ===== SIDE QUESTS ===== */
+/* side quests media */
+.sq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 22px; }
+.sq-anim { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.sq-mason { column-count: 3; column-gap: 20px; }
+.sq-mason > figure { break-inside: avoid; margin: 0 0 20px; }
+.sq-comic { max-width: 560px; }
+.sq figure { margin: 0; }
+.sq figcaption { margin-top: 8px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sq figcaption em { font-style: normal; color: var(--main); margin-left: 8px; }
+.sq .zoom img { display: block; width: 100%; height: auto; border: var(--u) solid var(--line); }
+.mat .zoom { background: #F3ECDD; padding: 8%; border: var(--u) solid var(--line); }
+.mat .zoom img { border: 0; }
+.cmp { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: var(--u) solid var(--line); background: var(--ink-0); --p: 72%; touch-action: pan-y; }
+.cmp > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.cmp > img.w { clip-path: inset(0 0 0 var(--p)); }
+.cmp .knob { position: absolute; top: 0; bottom: 0; left: var(--p); width: 4px; margin-left: -2px; background: var(--main); box-shadow: 0 0 0 2px var(--ink-0); pointer-events: none; }
+.cmp .knob::after { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); background: var(--main); box-shadow: 4px 4px 0 var(--amber), 0 0 0 3px var(--ink-0); }
+.cmp.drag .knob { animation: knobg 0.2s steps(2) infinite; }
+@keyframes knobg { 50% { transform: translateX(2px); background: var(--amber); } }
+.cmp .lab { position: absolute; bottom: 8px; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink-0); color: var(--main); padding: 3px 7px; pointer-events: none; }
+.cmp .lab.l { left: 8px; } .cmp .lab.r { right: 8px; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.cmp input::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100%; }
+.cmp input::-moz-range-thumb { width: 2px; height: 100%; border: 0; }
+.cmp:focus-within { outline: 3px solid var(--main); outline-offset: 3px; }
+.vbox { position: relative; background: var(--ink-0); border: var(--u) solid var(--line); overflow: hidden; }
+.vbox video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.vbox .vt { position: absolute; left: 8px; bottom: 8px; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink-0); color: var(--main); border: 2px solid var(--main); padding: 5px 9px; cursor: pointer; }
+.vsw { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.vsw button { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink-0); color: var(--muted); border: 2px solid var(--line); padding: 7px 12px; cursor: pointer; }
+.vsw button[aria-pressed="true"] { color: var(--ink-0); background: var(--main); border-color: var(--main); }
+@media (max-width: 900px) { .sq-anim { grid-template-columns: minmax(0, 1fr); } .sq-mason { column-count: 2; } }
+@media (max-width: 560px) { .sq-mason { column-count: 1; } }
+
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
 .tab {
   font-family: var(--title); font-weight: 700; font-size: 1.05rem; color: var(--muted); background: var(--ink-0); cursor: pointer;
@@ -392,7 +426,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     <div class="wrap">
       <div class="scene-head rv">
         <h2 id="sq-h">Side <span>quests</span></h2>
-        <p>Work beyond screens: 3D, animation, sketches and comics. Pick a folder.</p>
+        <p>Work beyond screens: 3D, animation, illustration, sketches and comics. Pick a folder.</p>
       </div>
       <div class="rv">
         <div class="tabs" role="tablist" aria-label="Side quest folders" id="tabs"></div>
@@ -574,11 +608,70 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   
   var ORDER = ['curixa', 'aurisync', 'cookit'];
   var QUESTS = [
-    { id: '3d', label: '3D Renders', text: 'Form, light and material studies, modelled in Maya and finished in Photoshop.' },
-    { id: 'anim', label: 'Animation', text: 'Clay animation and motion graphics, from frame sketches to the final cut.' },
-    { id: 'sketch', label: 'Sketches', text: 'Sketches, illustration and character concepts.' },
-    { id: 'comic', label: 'Comics and Photos', text: 'Comic strips and photography.' }
+    { id: '3d', label: '3D Renders', text: 'Models built from scratch, shown as a render and its wireframe. Drag the line to compare.' },
+    { id: 'anim', label: 'Animation', text: 'Cel animation and clay stop-motion.' },
+    { id: 'illus', label: 'Illustration', text: 'Original characters and fan illustrations.' },
+    { id: 'sketch', label: 'Sketches', text: 'Pencil sketches and a concept logo.' },
+    { id: 'comic', label: 'Comics', text: 'A short pencil comic strip.' }
   ];
+  function cmp(k, label) {
+    return '<figure><div class="cmp"><img src="assets/sq/' + k + '-render.webp" alt="' + label + ', render" loading="lazy"><img class="w" src="assets/sq/' + k + '-wire.webp" alt="' + label + ', wireframe" loading="lazy"><span class="knob"></span><span class="lab l mono">Render</span><span class="lab r mono">Wireframe</span><input type="range" min="0" max="100" value="72" aria-label="Reveal the wireframe of ' + label + '"></div><figcaption>' + label + '</figcaption></figure>';
+  }
+  function zimg(k, cap, tag, cls) {
+    return '<figure class="' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/sq/' + k + '.webp" data-cap="' + cap + '" aria-label="Enlarge: ' + cap + '"><img src="assets/sq/' + k + '.webp" alt="' + cap + '" loading="lazy"></button><figcaption>' + cap + (tag ? '<em>' + tag + '</em>' : '') + '</figcaption></figure>';
+  }
+  function vid(id, k, w, h, cap) {
+    return '<div class="vbox" style="aspect-ratio:' + w + ' / ' + h + '"><video id="' + id + '" muted loop playsinline preload="none" poster="assets/sq/' + k + '-poster.webp" src="assets/sq/' + k + '.mp4" aria-label="' + cap + '"></video><button class="vt" type="button" data-for="' + id + '">Play</button></div>';
+  }
+  var QBODY = {
+    '3d': function () { return '<div class="sq-grid">' + cmp('cart', 'Bullock cart') + cmp('flame', 'Flamethrower') + cmp('house', 'House exterior') + '</div>'; },
+    anim: function () {
+      return '<div class="sq-anim"><figure id="cel">' + vid('v-cel', 'cel-final', 1280, 854, 'Cel animation, final') +
+        '<div class="vsw" role="group" aria-label="Cel animation version"><button type="button" data-v="final" aria-pressed="true">Final</button><button type="button" data-v="pre" aria-pressed="false">Pre-production</button></div><figcaption>Cel animation, hand-drawn</figcaption></figure>' +
+        '<figure>' + vid('v-clay', 'clay', 640, 480, 'Clay stop-motion') + '<figcaption>Clay stop-motion</figcaption></figure></div>';
+    },
+    illus: function () { return '<div class="sq-mason">' + zimg('ill-girl', 'Blue-haired girl', 'Original character') + zimg('ill-bird', 'Bird and eye', 'Fan illustration', 'mat') + zimg('ill-anya', 'Anya', 'Fan illustration') + '</div>'; },
+    sketch: function () { return '<div class="sq-mason">' + zimg('kakashi', 'Kakashi', 'Fan sketch, pencil') + zimg('amul', 'Amul', 'Concept logo, pencil') + '</div>'; },
+    comic: function () { return '<div class="sq-comic">' + zimg('comic', 'Comic strip', 'Pencil') + '</div>'; }
+  };
+  var vidIO = null;
+  function bindQuest() {
+    Array.prototype.forEach.call(folderEl.querySelectorAll('.cmp'), function (c) {
+      var inp = c.querySelector('input');
+      function set() { c.style.setProperty('--p', inp.value + '%'); }
+      inp.addEventListener('input', set);
+      inp.addEventListener('pointerdown', function () { c.classList.add('drag'); });
+      window.addEventListener('pointerup', function () { c.classList.remove('drag'); });
+    });
+    if (vidIO) vidIO.disconnect();
+    var vs = folderEl.querySelectorAll('video');
+    function label(v) { var b = folderEl.querySelector('.vt[data-for="' + v.id + '"]'); if (b) b.textContent = v.paused ? 'Play' : 'Pause'; }
+    Array.prototype.forEach.call(vs, function (v) {
+      v.addEventListener('play', function () { label(v); }); v.addEventListener('pause', function () { label(v); });
+      v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); v.dataset.manual = '1'; });
+    });
+    Array.prototype.forEach.call(folderEl.querySelectorAll('.vt'), function (b) {
+      b.addEventListener('click', function () { var v = document.getElementById(b.getAttribute('data-for')); v.paused ? v.play() : v.pause(); v.dataset.manual = '1'; });
+    });
+    if ('IntersectionObserver' in window && !reduced) {
+      vidIO = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.dataset.manual) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } } else v.pause(); });
+      }, { threshold: 0.4 });
+      Array.prototype.forEach.call(vs, function (v) { vidIO.observe(v); });
+    }
+    var sw = folderEl.querySelector('.vsw');
+    if (sw) Array.prototype.forEach.call(sw.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        var pre = b.getAttribute('data-v') === 'pre', v = document.getElementById('v-cel'), box = v.parentNode;
+        Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        box.style.aspectRatio = pre ? '1280 / 704' : '1280 / 854';
+        v.poster = 'assets/sq/' + (pre ? 'cel-pre' : 'cel-final') + '-poster.webp';
+        v.src = 'assets/sq/' + (pre ? 'cel-pre' : 'cel-final') + '.mp4';
+        v.setAttribute('aria-label', pre ? 'Cel animation, pre-production' : 'Cel animation, final');
+        v.load(); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+    });
+  }
 
   /* ---------- build home cards ---------- */
   var cardsEl = document.getElementById('cards');
@@ -598,7 +691,9 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     QUESTS.forEach(function (q) { var b = document.getElementById('tab-' + q.id); b.setAttribute('aria-selected', q.id === id ? 'true' : 'false'); b.tabIndex = q.id === id ? 0 : -1; });
     var q = QUESTS.filter(function (x) { return x.id === id; })[0];
     folderEl.setAttribute('aria-labelledby', 'tab-' + id);
-    folderEl.innerHTML = '<h3>' + q.label + '</h3><p>' + q.text + '</p><div class="tiles"><div class="tile"><div><b>+</b><span>Coming soon</span></div></div><div class="tile"><div><b>+</b><span>Coming soon</span></div></div><div class="tile"><div><b>+</b><span>Coming soon</span></div></div></div>';
+    folderEl.className = 'folder sq';
+    folderEl.innerHTML = '<h3>' + q.label + '</h3><p>' + q.text + '</p>' + QBODY[id]();
+    bindQuest();
   }
   QUESTS.forEach(function (q, i) {
     var b = document.createElement('button');
