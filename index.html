@@ -448,10 +448,10 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   function stats(list) { return '<div class="stats">' + list.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>'; }
   function ticks(list) { return '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
   function pair(a, b) { return '<div class="pair">' + a + b + '</div>'; }
-  function system(sw, fonts) {
+  function system(sw, fonts, note) {
     return '<div class="ds"><h5 class="mono">Typography and colour</h5><div class="sws">' + sw.map(function (c) { return '<div class="sw"><i style="background:' + c[1] + '"></i><span><b>' + c[0] + '</b>' + c[1] + '</span></div>'; }).join('') + '</div>' +
       (fonts ? '<div class="type">' + fonts.map(function (f) { return '<div><span class="spec" style="font-family:' + f[1] + '">Aa</span><span><b>' + f[0] + '</b>' + f[2] + '</span></div>'; }).join('') + '</div>' : '') +
-      '<p class="dsnote">Colours sampled from the final screens.</p></div>';
+      '<p class="dsnote">' + (note || 'Colours sampled from the final screens.') + '</p></div>';
   }
   function callout(t) { return '<p class="callout">' + t + '</p>'; }
 
@@ -509,7 +509,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
           fig('au-sitemap', 'Sitemap, built from the card sorting results (click to enlarge)', 'tall')],
         ['Final design', 'Smart Mode by default, Advanced on request',
           fig('au-smart', 'Smart Mode: one detected device, one clear "All Set" state', 'wide') + fig('au-advanced', 'Advanced Mode: noise suppression, spatial audio and a 6-band equalizer', 'wide') +
-          system([['Deep navy', '#02071C'], ['Navy', '#05142E'], ['Accent blue', '#4380D9'], ['Soft blue', '#8EAFE4'], ['Violet', '#A654ED']])],
+          system([['Theme blue', '#4E9BFF'], ['Highlight', '#FAEEBF'], ['Deep navy', '#02071C'], ['Navy', '#05142E'], ['White', '#FFFFFF']], null, 'Theme blue and highlight are the brand colours; tints, shades and fades of them are used across the screens, with black and white.')],
         ['Impact', 'One tap, with control when you want it',
           stats([['1 tap', 'to optimise sound'], ['0', 'setup in Smart Mode']]) +
           '<p class="next-step"><span class="mono">Next step</span> Usability-test the "All Set" screen with first-time users to confirm one tap is enough.</p>']
@@ -540,7 +540,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
           pair(fig('ck-sketch', 'Paper sketch of the home screen', 'ph wf'), fig('ck-home', 'Final home screen: "What to cook?"', 'ph'))],
         ['Final design', 'Cook with fewer decisions',
           phones([['ck-home', 'Home'], ['ck-meals', 'Meal types'], ['ck-recipe', 'Recipe'], ['ck-community', 'Community'], ['ck-cuisine', 'Cuisine']]) +
-          system([['Cream', '#FFFCF9'], ['Peach', '#F4B184'], ['Tan', '#B8A178'], ['Brown', '#5C3323'], ['Dark brown', '#433027']])],
+          system([['Peach', '#F4B183'], ['Sage', '#7FAF9B'], ['Blush', '#FFCFCF'], ['Cream', '#FFFCF9'], ['Brown', '#5C3323']], null, 'Peach, sage and blush are the brand colours; cream and brown support them.')],
         ['Impact', 'Fewer choices, one place',
           '<p>Reducing mental effort matters more than adding recipes. The design cuts choices by time, diet and ingredients, then brings discovery and cooking guidance into one place.</p>' +
           '<p class="next-step"><span class="mono">Next step</span> Test the "Don\'t know what to cook?" flow with five users and measure how fast they pick a meal.</p>']
