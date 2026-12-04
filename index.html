@@ -47,7 +47,7 @@ img, canvas { max-width: 100%; }
 .mtn { position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 0; image-rendering: pixelated; }
 .mtn.mt { top: 0; } .mtn.mb { bottom: 0; }
 #spx { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-#spx i { position: absolute; background: var(--main); opacity: 0.45; will-change: transform; }
+#spx i { position: absolute; background: var(--main); opacity: 0; will-change: transform; }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgba(17,7,3,0.0) 0 2px, rgba(17,7,3,0.16) 2px 3px);
@@ -869,27 +869,30 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   /* ---------- scroll pixels: a few pixels in the side gutters follow the scroll, then rest ---------- */
   if (!reduced) {
     var spx = document.createElement('div'); spx.id = 'spx'; spx.setAttribute('aria-hidden', 'true'); document.body.appendChild(spx);
-    var sps = [];
-    for (var si = 0; si < 6; si++) {
-      var e = document.createElement('i'); spx.appendChild(e);
-      sps.push({ e: e, side: si % 2, f: 0.12 + Math.random() * 0.76, range: 0.12 + Math.random() * 0.18, sp: Math.random() < 0.5 ? 1 : 0.3, off: 0, size: [10, 14, 18][(Math.random() * 3) | 0], r: Math.random() });
-    }
-    var lastY = window.scrollY, spq = false;
+    var sps = [], SPD = [[0, 0.1, 1.0, 0.2, 14], [1, 0.45, 0.6, 0.7, 10], [0, 0.7, 0.35, 0.4, 18], [1, 0.05, 0.9, 0.8, 12], [0, 0.4, 0.55, 0.9, 10], [1, 0.8, 0.4, 0.3, 14], [0, 0.9, 0.8, 0.6, 12], [1, 0.3, 1.1, 0.5, 18]];
+    SPD.forEach(function (d) { var e = document.createElement('i'); spx.appendChild(e); sps.push({ e: e, side: d[0], y0: d[1], v: d[2], r: d[3], size: d[4] }); });
+    var spq = false, W0 = 0, H0 = 0;
     function placeSp() {
       var W = window.innerWidth, H = window.innerHeight, rail = W > 900 ? 224 : 0, wl = rail + Math.max(0, (W - rail - 1120) / 2) + 20, wr = W - Math.max(0, (W - rail - 1120) / 2) - 20;
+      W0 = W; H0 = H;
       sps.forEach(function (p) {
-        var lo = p.side ? wr + 12 : rail + 12, hi = p.side ? W - 12 : wl - 12, ok = hi - lo > p.size + 8;
-        p.e.style.display = ok ? 'block' : 'none'; if (!ok) return;
-        p.x = lo + p.r * (hi - lo - p.size); p.y = p.f * H; p.lim = p.range * H;
-        p.e.style.width = p.e.style.height = p.size + 'px'; p.e.style.left = p.x + 'px'; p.e.style.top = p.y + 'px';
-        p.e.style.transform = 'translate3d(0,' + p.off + 'px,0)';
+        var lo = p.side ? wr + 12 : rail + 12, hi = p.side ? W - 12 : wl - 12;
+        p.ok = hi - lo > p.size + 8; p.e.style.display = p.ok ? 'block' : 'none'; if (!p.ok) return;
+        p.e.style.left = (lo + p.r * (hi - lo - p.size)) + 'px'; p.e.style.top = '0px'; p.e.style.width = p.e.style.height = p.size + 'px';
       });
+      moveSp();
+    }
+    function eased(sc, max) {
+      if (max <= 0) return 0; var q = Math.max(0, Math.min(1, sc / max)), w = 0.1, g;
+      if (q < w) g = q * q / (2 * w); else if (q > 1 - w) g = 1 - w / 2 - (1 - q) * (1 - q) / (2 * w); else g = q - w / 2;
+      return g * max;
     }
     function moveSp() {
-      spq = false; var y = window.scrollY, dy = y - lastY; lastY = y;
+      spq = false; var max = document.documentElement.scrollHeight - H0, E = eased(window.scrollY, max), L = H0 + 60;
       sps.forEach(function (p) {
-        p.off = Math.max(-p.lim, Math.min(p.lim, p.off + dy * p.sp));
-        p.e.style.transform = 'translate3d(0,' + p.off + 'px,0)';
+        if (!p.ok) return;
+        var y = (((p.y0 * H0 + p.v * E) % L) + L) % L - 30, edge = Math.min(1, Math.min(y + 30, H0 + 30 - y) / 40);
+        p.e.style.transform = 'translate3d(0,' + y + 'px,0)'; p.e.style.opacity = (0.45 * Math.max(0, edge)).toFixed(2);
       });
     }
     window.addEventListener('scroll', function () { if (!spq) { spq = true; requestAnimationFrame(moveSp); } }, { passive: true });
