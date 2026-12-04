@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@500;700&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;600&family=Inter:wght@400;600&display=swap">
 <style>
 /* Layout: pinned HUD frame around five stacked scenes. One pixel unit (--u) drives borders, art and cursor. */
-@font-face { font-family: "Mary Jane"; src: url(assets/fonts/maryjane.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto Slab"; src: url(assets/fonts/roboto-slab-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 :root {
   --ink-0: #110703;      /* deepest ground, never pure black */
   --ink-1: #1C0E04;      /* panels, cards */
@@ -23,7 +23,7 @@
   --cream: #FFF6EA;      /* text, never pure white */
   --muted: #B79A82;
   --u: 4px;
-  --namefont: "Mary Jane", "Cormorant Garamond", Georgia, serif;
+  --namefont: "Roboto Slab", Georgia, serif;
   --display: "Pixelify Sans", "Courier New", monospace; /* name and logo only */
   --title: "Space Grotesk", "DM Sans", system-ui, sans-serif;
   --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -144,7 +144,7 @@ img, canvas { max-width: 100%; }
 @keyframes slice2 { 0% { clip-path: inset(60% 0 12% 0); } 25% { clip-path: inset(10% 0 66% 0); transform: translateX(9px); } 50% { clip-path: inset(40% 0 30% 0); } 75% { clip-path: inset(80% 0 0 0); transform: translateX(5px); } 100% { clip-path: inset(0 0 100% 0); } }
 @keyframes jolt { 0% { transform: translateX(0); } 30% { transform: translateX(-4px); } 55% { transform: translateX(5px); } 80% { transform: translateX(-2px); } 100% { transform: none; } }
 @keyframes blink { 50% { opacity: 0; } }
-#name { font-family: var(--namefont); font-weight: 400; line-height: 1.06; letter-spacing: 0.01em; white-space: pre; font-size: clamp(2.6rem, 6.6vw, 6.4rem); user-select: none; -webkit-user-select: none; }
+#name { font-family: var(--namefont); font-weight: 800; line-height: 1.08; letter-spacing: 0.02em; white-space: pre; font-size: clamp(2.6rem, 6.6vw, 6.4rem); user-select: none; -webkit-user-select: none; }
 #namefx { user-select: none; -webkit-user-select: none; }
 @media (max-width: 900px) { #name { font-size: clamp(2.4rem, 14.5vw, 5.2rem); } }
 #name.fx { color: transparent; text-shadow: none; }
@@ -1013,9 +1013,15 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
         }
         off += ln.length + 1;
       });
+      var pitch = Math.max(4, Math.round(fs / 20)), mk = tk.getImageData(0, 0, txt.width, txt.height).data;
+      tk.setTransform(dpr, 0, 0, dpr, 0, 0); tk.clearRect(0, 0, W + PAD * 2, H + PAD * 2); tk.fillStyle = C.main;
+      for (var gy = 0; gy < H + PAD * 2; gy += pitch) for (var gx = 0; gx < W + PAD * 2; gx += pitch) {
+        var sx = Math.round((gx + pitch / 2) * dpr), sy = Math.round((gy + pitch / 2) * dpr);
+        if (sx < txt.width && sy < txt.height && mk[(sy * txt.width + sx) * 4 + 3] > 120) { tk.beginPath(); tk.arc(gx + pitch / 2, gy + pitch / 2, pitch * 0.43, 0, 6.2832); tk.fill(); }
+      }
       glow.width = txt.width; glow.height = txt.height; var gk = glow.getContext('2d'); gk.clearRect(0, 0, glow.width, glow.height); gk.shadowColor = 'rgba(255,177,108,0.35)'; gk.shadowBlur = 24 * dpr; gk.drawImage(txt, 0, 0);
-      cell = Math.max(6, Math.round(fs / 14)); cells = [];
-      var id = tk.getImageData(0, 0, txt.width, txt.height).data;
+      cell = pitch * 2; cells = [];
+      var id = mk;
       for (var y = 0; y < H + PAD * 2; y += cell) for (var x = 0; x < W + PAD * 2; x += cell) {
         var px = Math.round((x + cell / 2) * dpr), py = Math.round((y + cell / 2) * dpr), ok = false;
         for (var oy = 0; oy < 2 && !ok; oy++) for (var ox = 0; ox < 2 && !ok; ox++) { var qx = Math.round((x + ox * cell * 0.9) * dpr), qy = Math.round((y + oy * cell * 0.9) * dpr); if (qx < txt.width && qy < txt.height && id[(qy * txt.width + qx) * 4 + 3] > 20) ok = true; }
