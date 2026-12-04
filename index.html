@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@500;700&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;600&family=Inter:wght@400;600&display=swap">
 <style>
 /* Layout: pinned HUD frame around five stacked scenes. One pixel unit (--u) drives borders, art and cursor. */
+@font-face { font-family: "Mary Jane"; src: url(assets/fonts/maryjane.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
   --ink-0: #110703;      /* deepest ground, never pure black */
   --ink-1: #1C0E04;      /* panels, cards */
@@ -22,6 +23,7 @@
   --cream: #FFF6EA;      /* text, never pure white */
   --muted: #B79A82;
   --u: 4px;
+  --namefont: "Mary Jane", "Cormorant Garamond", Georgia, serif;
   --display: "Pixelify Sans", "Courier New", monospace; /* name and logo only */
   --title: "Space Grotesk", "DM Sans", system-ui, sans-serif;
   --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -50,10 +52,7 @@ img, canvas { max-width: 100%; }
 @media (min-width: 901px) { #divl { display: block; position: fixed; top: 0; left: 222px; width: 40px; height: 100vh; z-index: 52; pointer-events: none; } }
 #spx { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 #spx i { position: absolute; background: var(--main); opacity: 0; will-change: transform; }
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(17,7,3,0.0) 0 2px, rgba(17,7,3,0.16) 2px 3px);
-}
+
 
 /* HUD */
 .hud { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
@@ -145,9 +144,9 @@ body::after {
 @keyframes slice2 { 0% { clip-path: inset(60% 0 12% 0); } 25% { clip-path: inset(10% 0 66% 0); transform: translateX(9px); } 50% { clip-path: inset(40% 0 30% 0); } 75% { clip-path: inset(80% 0 0 0); transform: translateX(5px); } 100% { clip-path: inset(0 0 100% 0); } }
 @keyframes jolt { 0% { transform: translateX(0); } 30% { transform: translateX(-4px); } 55% { transform: translateX(5px); } 80% { transform: translateX(-2px); } 100% { transform: none; } }
 @keyframes blink { 50% { opacity: 0; } }
-#name { white-space: pre; font-size: clamp(2.6rem, 7.6vw, 7.4rem); user-select: none; -webkit-user-select: none; }
+#name { font-family: var(--namefont); font-weight: 400; line-height: 1.06; letter-spacing: 0.01em; white-space: pre; font-size: clamp(2.6rem, 6.6vw, 6.4rem); user-select: none; -webkit-user-select: none; }
 #namefx { user-select: none; -webkit-user-select: none; }
-@media (max-width: 900px) { #name { font-size: clamp(2.4rem, 16vw, 5.6rem); } }
+@media (max-width: 900px) { #name { font-size: clamp(2.4rem, 14.5vw, 5.2rem); } }
 #name.fx { color: transparent; text-shadow: none; }
 #namefx { position: absolute; left: -40px; top: -40px; pointer-events: none; z-index: 2; }
 .glitch:not(#name) { font-family: var(--title); letter-spacing: -0.02em; }
@@ -434,7 +433,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   <section class="scene" id="work" data-scene="WORK" data-n="02" aria-labelledby="work-h">
     <div class="wrap">
       <div class="scene-head rv">
-        <h2 id="work-h">Selected <span>work</span></h2>
+        <h2 id="work-h">Featured <span>work</span></h2>
         <p>Three UX projects from my Master of Design. Each opens a one-minute case study.</p>
       </div>
       <div class="cards" id="cards"></div>
@@ -996,7 +995,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     var h = document.getElementById('name'); if (!h) return;
     var PAD = 40, cvn = document.createElement('canvas'); cvn.id = 'namefx'; cvn.setAttribute('aria-hidden', 'true'); h.appendChild(cvn);
     var fx = cvn.getContext('2d'), txt = document.createElement('canvas'), tk = txt.getContext('2d'), lay = document.createElement('canvas'), ly2 = lay.getContext('2d');
-    var W = 0, H = 0, dpr = 1, cells = [], cell = 10, visible = true, ptr = { x: -9999, y: -9999 }, textNode = h.firstChild;
+    var glow = document.createElement('canvas'), W = 0, H = 0, dpr = 1, cells = [], cell = 10, visible = true, ptr = { x: -9999, y: -9999 }, textNode = h.firstChild;
     function build() {
       var cs = getComputedStyle(h), r0 = h.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = Math.round(r0.width); H = Math.round(r0.height); if (!W || !H) return;
@@ -1014,6 +1013,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
         }
         off += ln.length + 1;
       });
+      glow.width = txt.width; glow.height = txt.height; var gk = glow.getContext('2d'); gk.clearRect(0, 0, glow.width, glow.height); gk.shadowColor = 'rgba(255,177,108,0.35)'; gk.shadowBlur = 24 * dpr; gk.drawImage(txt, 0, 0);
       cell = Math.max(6, Math.round(fs / 14)); cells = [];
       var id = tk.getImageData(0, 0, txt.width, txt.height).data;
       for (var y = 0; y < H + PAD * 2; y += cell) for (var x = 0; x < W + PAD * 2; x += cell) {
@@ -1028,7 +1028,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
       var t = reduced ? 0 : now / 1000, CW = W + PAD * 2, CH = H + PAD * 2, r = h.getBoundingClientRect(), px = ptr.x - r.left + PAD, py = ptr.y - r.top + PAD;
       var R = cell * 8, maxShift = Math.max(3, cell * 0.28), live = !reduced && fine && px > -R && py > -R && px < CW + R && py < CH + R;
       fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, cvn.width, cvn.height);
-      fx.shadowColor = 'rgba(255,177,108,0.35)'; fx.shadowBlur = 24 * dpr; fx.drawImage(txt, 0, 0); fx.shadowBlur = 0; fx.shadowColor = 'transparent';
+      fx.drawImage(glow, 0, 0);
       if (!reduced && fine) {
         var mv = [];
         for (var i = 0; i < cells.length; i++) {
@@ -1056,7 +1056,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     h.addEventListener('click', function () { if (reduced) return; h.classList.remove('go'); void h.offsetWidth; h.classList.add('go'); setTimeout(function () { h.classList.remove('go'); }, 430); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
     var rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
-    (function loop(now) { if (visible && !document.hidden && homeEl.style.display !== 'none') draw(now); if (!reduced || !loop.once) { loop.once = true; requestAnimationFrame(loop); } })(0);
+    var lastD = 0; (function loop(now) { if (visible && !document.hidden && homeEl.style.display !== 'none' && now - lastD >= (fine ? 16 : 42)) { lastD = now; draw(now); } if (!reduced || !loop.once) { loop.once = true; requestAnimationFrame(loop); } })(0);
     function rebuild() { build(); if (reduced) draw(0); }
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(rebuild); rebuild();
   })();
