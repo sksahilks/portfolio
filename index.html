@@ -31,7 +31,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--ink-0); }
 body {
-  margin: 0; background: transparent; color: var(--cream);
+  margin: 0; background: var(--ink-0); color: var(--cream);
   font-family: var(--body); font-size: 17px; line-height: 1.6;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
@@ -43,7 +43,11 @@ img, canvas { max-width: 100%; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
 
 /* background texture and scanlines */
-#bg { position: fixed; inset: 0; z-index: -2; image-rendering: pixelated; }
+#home { position: relative; }
+.mtn { position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 0; image-rendering: pixelated; }
+.mtn.mt { top: 0; } .mtn.mb { bottom: 0; }
+#spx { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+#spx i { position: absolute; background: var(--main); opacity: 0.45; will-change: transform; }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgba(17,7,3,0.0) 0 2px, rgba(17,7,3,0.16) 2px 3px);
@@ -373,7 +377,6 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
-<canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="cur" aria-hidden="true"></canvas>
 <button id="totop" type="button" aria-label="Back to top">&#8593; Back to top</button>
 <div id="chip" aria-hidden="true">VIEW &#8599;</div>
@@ -834,33 +837,64 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     h.addEventListener('mouseenter', function () { if (reduced) return; h.style.transform = 'translateX(3px)'; setTimeout(function () { h.style.transform = ''; }, 90); });
   });
 
-  /* ---------- drifting pixel background ---------- */
-  var bg = document.getElementById('bg'), bctx = bg.getContext('2d'), CELL = 10, bw = 0, bh = 0, img = null;
-  function sizeBg() { bw = Math.ceil(window.innerWidth / CELL); bh = Math.ceil(window.innerHeight / CELL); bg.width = bw; bg.height = bh; bg.style.width = bw * CELL + 'px'; bg.style.height = bh * CELL + 'px'; img = bctx.createImageData(bw, bh); }
-  var pal = [[17, 7, 3], [22, 10, 4], [28, 14, 6], [36, 19, 9]];
-  function drawBg(t) {
-    for (var y = 0; y < bh; y++) for (var x = 0; x < bw; x++) {
-      var v = Math.sin(x * 0.13 + t * 0.4) + Math.sin(y * 0.17 - t * 0.3) + Math.sin((x + y) * 0.07 + t * 0.22) + Math.sin(Math.hypot(x - bw * 0.7, y - bh * 0.4) * 0.16 - t * 0.5);
-      var q = Math.max(0, Math.min(3, Math.floor((v + 4) / 2.1))), p = pal[q], i = (y * bw + x) * 4;
-      img.data[i] = p[0]; img.data[i + 1] = p[1]; img.data[i + 2] = p[2]; img.data[i + 3] = 255;
-    }
-    mountains();
-    bctx.putImageData(img, 0, 0);
+  /* ---------- static pixel mountains (top of page, bottom of page), random each visit ---------- */
+  var mtn = [];
+  function mkMtn(top) {
+    var cv = document.createElement('canvas'); cv.className = 'mtn ' + (top ? 'mt' : 'mb'); cv.setAttribute('aria-hidden', 'true');
+    var peaks = [], n = 4 + ((Math.random() * 3) | 0);
+    for (var i = 0; i < n; i++) peaks.push([(i + Math.random() * 0.8) / n, 0.45 + Math.random() * 0.55, 0.8 + Math.random() * 1.2]);
+    mtn.push({ cv: cv, top: top, peaks: peaks });
+    document.getElementById('home').appendChild(cv);
   }
-  function mountains() {
-    var B = 5, cols = Math.ceil(bw / B), maxB = Math.max(4, Math.floor(bh * 0.42 / B)), hb = [], ht = [], pk = [[0.1, 0.55, 1.1], [0.32, 1, 0.9], [0.55, 0.45, 1.3], [0.78, 0.85, 1], [0.95, 0.5, 1.2]], pt = [[0.05, 0.6, 1], [0.27, 0.8, 1.2], [0.5, 1, 0.9], [0.72, 0.5, 1.1], [0.9, 0.9, 1]];
-    function ridge(c, P, m) { var best = 0, f = c / cols; for (var k = 0; k < P.length; k++) best = Math.max(best, P[k][1] - Math.abs(f - P[k][0]) * 5 * P[k][2]); return Math.max(1, Math.round(best * m)); }
-    for (var c = 0; c < cols; c++) { hb[c] = ridge(c, pk, maxB); ht[c] = ridge(c, pt, maxB * 0.8); }
-    for (var y = 0; y < bh; y++) for (var x = 0; x < bw; x++) {
-      var col = (x / B) | 0, fromB = Math.floor((bh - 1 - y) / B), fromT = Math.floor(y / B), d = -1;
-      if (fromB < hb[col]) d = fromB / hb[col]; else if (fromT < ht[col]) d = fromT / ht[col]; else continue;
-      var a = 0.2 - d * 0.1, i = (y * bw + x) * 4, cr = 255 - d * 150, cg = 177 - d * 140, cb = 108 - d * 100;
-      img.data[i] = img.data[i] * (1 - a) + cr * a; img.data[i + 1] = img.data[i + 1] * (1 - a) + cg * a; img.data[i + 2] = img.data[i + 2] * (1 - a) + cb * a;
-    }
+  function drawMtn() {
+    var B = 28;
+    mtn.forEach(function (m) {
+      var W = document.getElementById('home').clientWidth, cols = Math.ceil(W / B), rows = 9, c = m.cv, x = c.getContext('2d');
+      c.width = cols * B; c.height = rows * B; c.style.height = rows * B + 'px'; x.clearRect(0, 0, c.width, c.height);
+      for (var i = 0; i < cols; i++) {
+        var f = i / cols, best = 0.1;
+        m.peaks.forEach(function (p) { best = Math.max(best, p[1] - Math.abs(f - p[0]) * 4 * p[2]); });
+        var h = Math.max(1, Math.round(best * rows));
+        for (var r = 0; r < h; r++) {
+          var d = r / h, y = m.top ? r * B : c.height - (r + 1) * B;
+          x.fillStyle = 'rgba(' + Math.round(255 - d * 150) + ',' + Math.round(177 - d * 130) + ',' + Math.round(108 - d * 90) + ',' + (0.1 - d * 0.075).toFixed(3) + ')';
+          x.fillRect(i * B, y, B, B);
+        }
+      }
+    });
   }
-  sizeBg(); drawBg(0);
-  window.addEventListener('resize', function () { sizeBg(); drawBg(performance.now() / 1000); });
-  if (!reduced) { var last = 0; (function loop(ts) { if (ts - last > 110 && !document.hidden) { drawBg(ts / 1000); last = ts; } requestAnimationFrame(loop); })(0); }
+  mkMtn(true); mkMtn(false); drawMtn();
+  window.addEventListener('resize', drawMtn);
+
+  /* ---------- scroll pixels: a few pixels in the side gutters follow the scroll, then rest ---------- */
+  if (!reduced) {
+    var spx = document.createElement('div'); spx.id = 'spx'; spx.setAttribute('aria-hidden', 'true'); document.body.appendChild(spx);
+    var sps = [];
+    for (var si = 0; si < 6; si++) {
+      var e = document.createElement('i'); spx.appendChild(e);
+      sps.push({ e: e, side: si % 2, f: 0.12 + Math.random() * 0.76, range: 0.12 + Math.random() * 0.18, sp: Math.random() < 0.5 ? 1 : 0.3, off: 0, size: [10, 14, 18][(Math.random() * 3) | 0], r: Math.random() });
+    }
+    var lastY = window.scrollY, spq = false;
+    function placeSp() {
+      var W = window.innerWidth, H = window.innerHeight, rail = W > 900 ? 224 : 0, wl = rail + Math.max(0, (W - rail - 1120) / 2) + 20, wr = W - Math.max(0, (W - rail - 1120) / 2) - 20;
+      sps.forEach(function (p) {
+        var lo = p.side ? wr + 12 : rail + 12, hi = p.side ? W - 12 : wl - 12, ok = hi - lo > p.size + 8;
+        p.e.style.display = ok ? 'block' : 'none'; if (!ok) return;
+        p.x = lo + p.r * (hi - lo - p.size); p.y = p.f * H; p.lim = p.range * H;
+        p.e.style.width = p.e.style.height = p.size + 'px'; p.e.style.left = p.x + 'px'; p.e.style.top = p.y + 'px';
+        p.e.style.transform = 'translate3d(0,' + p.off + 'px,0)';
+      });
+    }
+    function moveSp() {
+      spq = false; var y = window.scrollY, dy = y - lastY; lastY = y;
+      sps.forEach(function (p) {
+        p.off = Math.max(-p.lim, Math.min(p.lim, p.off + dy * p.sp));
+        p.e.style.transform = 'translate3d(0,' + p.off + 'px,0)';
+      });
+    }
+    window.addEventListener('scroll', function () { if (!spq) { spq = true; requestAnimationFrame(moveSp); } }, { passive: true });
+    window.addEventListener('resize', placeSp); placeSp();
+  }
 
   /* ---------- pixel cursor: one square, splits on click, glitches after click spam ---------- */
   if (fine && !reduced) {
@@ -881,7 +915,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
       mx = e.clientX; my = e.clientY; lastMove = performance.now();
       var t = e.target; over = !!(t && t.closest && t.closest('[data-view]'));
       hot = !!(t && t.closest && t.closest('a,button,[data-view],.zoom,input,[role=tab]'));
-      var he = t && t.closest ? t.closest('a,button,[role=tab]') : null; hotEl = he && !he.closest('[data-view]') ? he : null;
+      hotEl = t && t.closest ? t.closest('.hud-nav a, .brand') : null;
       chip.classList.toggle('show', over); chip.style.left = mx + 'px'; chip.style.top = my + 'px';
     });
     document.addEventListener('mouseleave', function () { mx = -100; my = -100; chip.classList.remove('show'); });
