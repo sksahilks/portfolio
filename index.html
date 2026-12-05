@@ -87,6 +87,23 @@ img, canvas { max-width: 100%; }
   #home, #project { padding-left: 224px; }
   .back { left: 248px !important; }
 }
+#snd { position: fixed; top: 16px; right: 48px; z-index: 56; width: 36px; height: 36px; display: grid; place-items: center; background: var(--ink-0); color: var(--muted); border: 3px solid var(--line); padding: 0; cursor: pointer; }
+#snd:hover, #snd:focus-visible { color: var(--main); border-color: var(--main); }
+#snd[aria-pressed="true"] { color: var(--main); }
+#snd .w { display: none; } #snd[aria-pressed="true"] .w { display: block; } #snd[aria-pressed="true"] .x { display: none; }
+#dock { display: none; }
+@media (max-width: 900px) {
+  #snd { top: 62px; right: 16px; }
+  #totop { display: none; }
+  footer { padding-bottom: 110px; }
+  #toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); max-width: 92vw; }
+  #dock { display: flex; position: fixed; z-index: 56; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom, 0px)); width: min(94vw, 460px); background: var(--ink-1); border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--ink-2); padding: 6px; gap: 2px; }
+  #dock a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 6px; text-decoration: none; color: var(--muted); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; position: relative; -webkit-tap-highlight-color: transparent; }
+  #dock a.on { color: var(--main); background: var(--ink-2); }
+  #dock a.on::before { content: ""; position: absolute; left: 20%; right: 20%; top: -9px; height: 3px; background: var(--main); }
+  #dock a.go svg { animation: dockpop 0.3s steps(3) 1; }
+}
+@keyframes dockpop { 0% { transform: translateY(0); } 40% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
 #totop { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 55; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--main); background: var(--ink-1); border: 2px solid var(--main); padding: 10px 14px; cursor: pointer; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
 #totop.show { opacity: 1; transform: none; pointer-events: auto; }
 #totop:hover { background: var(--main); color: var(--ink-0); }
@@ -396,6 +413,8 @@ html.lbo, html.lbo body { overflow: hidden; }
 <body>
 <script>document.documentElement.classList.add('js');</script>
 <canvas id="cur" aria-hidden="true"></canvas>
+<nav id="dock" aria-label="Sections (mobile)"><a href="#top" data-nav="home"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v1h1v1h1v1h1v1H7v3H5V5H3v2H1V4H0V3h1V2h2z" fill="currentColor"/></svg><span>Home</span></a><a href="#work" data-nav="work"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM5 5h3v3H5z" fill="currentColor"/></svg><span>Work</span></a><a href="#sidequests" data-nav="sidequests"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v2h3v2H6v1h1v3H5V6H3v2H1V5h1V4H0V2h3z" fill="currentColor"/></svg><span>Quests</span></a><a href="#about" data-nav="about"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1h1v3H6v1H2V4H1V1h1zM0 6h8v2H0z" fill="currentColor"/></svg><span>About</span></a><a href="#contact" data-nav="contact"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h8v6H0zM1 2v1h1v1h1v1h2V4h1V3h1V2H1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Contact</span></a></nav>
+<button id="snd" type="button" aria-pressed="false" aria-label="Sound effects off" title="Sound effects"><svg viewBox="0 0 8 8" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h2l2-2h1v6H4L2 5H0z" fill="currentColor"/><path class="w" d="M6 2h1v4H6zM7 1h1v6H7z" fill="currentColor"/><path class="x" d="M6 3h1v1H6zM7 4h1v1H7zM7 3h1v1H7zM6 4h1v1H6z" fill="currentColor"/></svg></button>
 <button id="totop" type="button" aria-label="Back to top">&#8593; Back to top</button>
 <div id="chip" aria-hidden="true">VIEW &#8599;</div>
 <div id="wipe" aria-hidden="true"></div>
@@ -512,6 +531,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         <div class="links">
           <button class="btn" id="copy" type="button">Copy email</button>
           <a class="btn ghost" href="https://www.linkedin.com/in/sahil-kattimani-3b7043229/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a class="btn ghost" href="assets/pdf/Sahil-S-Kattimani-Resume.pdf" download="Sahil-S-Kattimani-Resume.pdf">Resume &#8595;</a>
         </div>
       </div>
       <footer>
@@ -798,6 +818,28 @@ html.lbo, html.lbo body { overflow: hidden; }
   document.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.sw'); if (w) copyHex(w.getAttribute('data-hex')); });
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('sw')) { e.preventDefault(); copyHex(e.target.getAttribute('data-hex')); } });
 
+  /* ---------- sound (off by default) ---------- */
+  (function () {
+    var btn = document.getElementById('snd'), AC = null, on = false, last = 0;
+    try { on = localStorage.getItem('snd') === '1'; } catch (x) {}
+    function ctx() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { AC = new C(); } catch (x) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+    function blip(f1, f2, d, v, delay) {
+      var a = ctx(); if (!a) return; var t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
+      o.type = 'square'; lp.type = 'lowpass'; lp.frequency.value = 2000; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(lp); lp.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.03);
+    }
+    function paint() { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Sound effects on' : 'Sound effects off'); btn.title = on ? 'Sound on' : 'Sound off'; }
+    paint();
+    btn.addEventListener('click', function () { on = !on; try { localStorage.setItem('snd', on ? '1' : '0'); } catch (x) {} paint(); if (on) { blip(520, 520, 0.07, 0.04); blip(780, 780, 0.09, 0.04, 0.08); } });
+    document.addEventListener('click', function (e) {
+      if (!on || !e.target.closest || e.target.closest('#snd')) return;
+      var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp'); if (!t) return;
+      var n = performance.now(); if (n - last < 50) return; last = n;
+      if (t.classList.contains('sw')) blip(900, 1350, 0.07, 0.04); else if (t.hasAttribute('data-nav')) blip(330, 560, 0.1, 0.04); else blip(520, 760, 0.06, 0.04);
+    }, true);
+  })();
+
   /* ---------- project page ---------- */
   var projectEl = document.getElementById('project'), homeEl = document.getElementById('home');
   function renderProject(key) {
@@ -995,7 +1037,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (steps) { lx = e.clientX; ly = e.clientY; }
       mx = e.clientX; my = e.clientY; lastMove = performance.now();
       var t = e.target; over = !!(t && t.closest && t.closest('[data-view]'));
-      hot = !!(t && t.closest && t.closest('a,button,[data-view],.zoom,input,[role=tab],.sw'));
+      hot = !!(t && t.closest && t.closest('a,button,[data-view],.zoom,input,[role=tab],.sw,[role=link]'));
       hotEl = t && t.closest ? t.closest('.hud-nav a, .brand') : null;
       chip.classList.toggle('show', over); chip.style.left = mx + 'px'; chip.style.top = my + 'px';
     });
