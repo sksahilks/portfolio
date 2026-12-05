@@ -1249,7 +1249,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     h.addEventListener('click', function () { if (reduced) return; cUntil = performance.now() + 300; cLast = 0; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
     var rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
-    var lastD = 0; (function loop(now) { if (visible && !document.hidden && homeEl.style.display !== 'none' && now - lastD >= (fine ? 16 : 42)) { lastD = now; draw(now); } if (!reduced || !loop.once) { loop.once = true; requestAnimationFrame(loop); } })(0);
+    var lastD = 0, lastB = 0; (function loop(now) { if (!h.classList.contains('fx') && homeEl.style.display !== 'none' && now - lastB > 500) { lastB = now; h.classList.remove('rd'); build(); if (!h.classList.contains('fx')) h.classList.add('rd'); if (reduced) draw(0); } if (visible && !document.hidden && homeEl.style.display !== 'none' && now - lastD >= (fine ? 16 : 42)) { lastD = now; draw(now); } if (!reduced || !loop.once) { loop.once = true; requestAnimationFrame(loop); } })(0);
     function rebuild() { build(); if (reduced) draw(0); }
     var fl = (document.fonts && document.fonts.load) ? document.fonts.load('800 40px "Roboto Slab"') : Promise.resolve();
     fl.then(function () { return document.fonts && document.fonts.ready; }).then(rebuild, rebuild);
