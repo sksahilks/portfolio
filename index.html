@@ -434,7 +434,18 @@ html.lbo, html.lbo body { overflow: hidden; }
 <script>document.documentElement.classList.add('js');</script>
 <canvas id="cur" aria-hidden="true"></canvas>
 <div class="hud" role="presentation">
-  <svg id="divl" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3d1a" stop-opacity="0"/><stop offset=".15" stop-color="#7a3d1a"/><stop offset=".85" stop-color="#7a3d1a"/><stop offset="1" stop-color="#7a3d1a" stop-opacity="0"/></linearGradient><clipPath id="dlc"><path d="M2 0 Q9 50 2 100 L40 100 L40 0 Z"/></clipPath><filter id="dlb" x="-50%" y="-5%" width="300%" height="110%"><feGaussianBlur stdDeviation="5 0.6"/></filter></defs><g clip-path="url(#dlc)"><path d="M2 0 Q9 50 2 100" fill="none" stroke="#ffb16c" stroke-opacity=".16" stroke-width="5" vector-effect="non-scaling-stroke" filter="url(#dlb)"/></g><path d="M2 0 Q9 50 2 100" fill="none" stroke="url(#dlg)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+  <svg id="divl" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="dm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#000"/><stop offset=".32" stop-color="#fff"/><stop offset=".68" stop-color="#fff"/><stop offset=".88" stop-color="#000"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="dm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#999"/><stop offset=".2" stop-color="#999"/><stop offset=".36" stop-color="#000"/><stop offset=".64" stop-color="#000"/><stop offset=".8" stop-color="#999"/><stop offset=".93" stop-color="#999"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="dk1" maskUnits="userSpaceOnUse" x="-10" y="0" width="60" height="100"><rect x="-10" y="0" width="60" height="100" fill="url(#dm1)"/></mask>
+<mask id="dk2" maskUnits="userSpaceOnUse" x="-10" y="0" width="60" height="100"><rect x="-10" y="0" width="60" height="100" fill="url(#dm2)"/></mask>
+<mask id="dk3" maskUnits="userSpaceOnUse" x="-10" y="0" width="60" height="100"><rect x="-10" y="0" width="60" height="100" fill="url(#dm2)"/></mask>
+<clipPath id="dlc"><path d="M2 0 Q18 50 2 100 L40 100 L40 0 Z"/></clipPath>
+<filter id="dlb" x="-50%" y="-5%" width="300%" height="110%"><feGaussianBlur stdDeviation="5 0.6"/></filter>
+<filter id="dls" x="-100%" y="-5%" width="400%" height="110%"><feGaussianBlur stdDeviation="1.4 0.7"/></filter></defs>
+<g clip-path="url(#dlc)"><path d="M2 0 Q18 50 2 100" fill="none" stroke="#ffb16c" stroke-opacity=".26" stroke-width="7" vector-effect="non-scaling-stroke" filter="url(#dlb)"/></g>
+<path d="M2 0 Q18 50 2 100" fill="none" stroke="#7a3d1a" stroke-width="1.5" vector-effect="non-scaling-stroke" mask="url(#dk1)"/>
+<path d="M2 0 Q18 50 2 100" fill="none" stroke="#7a3d1a" stroke-width="1.8" vector-effect="non-scaling-stroke" filter="url(#dls)" mask="url(#dk2)"/></svg>
   <div class="hud-top">
     <a class="brand" href="#top" aria-label="Sahil S Kattimani, back to top">
       <i></i>
@@ -1023,8 +1034,8 @@ html.lbo, html.lbo body { overflow: hidden; }
   /* ---------- scroll pixels: a few pixels in the side gutters follow the scroll, then rest ---------- */
   if (!reduced) {
     var spx = document.createElement('div'); spx.id = 'spx'; spx.setAttribute('aria-hidden', 'true'); document.body.appendChild(spx);
-    var sps = [], SPD = [[0, 0.1, 1.0, 0.2, 12], [1, 0.45, 0.6, 0.7, 10], [0, 0.7, 0.35, 0.4, 14], [1, 0.1, 0.9, 0.8, 10]];
-    SPD.forEach(function (d) { var e = document.createElement('i'); spx.appendChild(e); sps.push({ e: e, side: d[0], y0: d[1], v: d[2], r: d[3], size: d[4] }); });
+    var sps = [], SPD = [[0, 0.1, 1.0, 0.2, 10], [1, 0.45, 0.6, 0.7, 28], [0, 0.7, 0.35, 0.4, 12], [1, 0.1, 0.9, 0.8, 10], [0, 0.35, 0.5, 0.5, 28], [1, 0.8, 0.4, 0.3, 12]];
+    SPD.forEach(function (d) { var e = document.createElement('i'); spx.appendChild(e); sps.push({ e: e, side: d[0], y0: d[1], v: d[2], r: d[3], size: d[4], op: d[4] > 20 ? 0.14 : 0.24 }); });
     var spq = false, W0 = 0, H0 = 0;
     function placeSp() {
       var W = window.innerWidth, H = window.innerHeight, rail = W > 900 ? 224 : 0, wl = rail + Math.max(0, (W - rail - 1120) / 2) + 20, wr = W - Math.max(0, (W - rail - 1120) / 2) - 20;
@@ -1046,7 +1057,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       sps.forEach(function (p) {
         if (!p.ok) return;
         var y = (((p.y0 * H0 + p.v * E) % L) + L) % L - 30, edge = Math.min(1, Math.min(y + 30, H0 + 30 - y) / 40);
-        p.e.style.transform = 'translate3d(0,' + y + 'px,0)'; p.e.style.opacity = (0.22 * Math.max(0, edge)).toFixed(2);
+        p.e.style.transform = 'translate3d(0,' + y + 'px,0)'; p.e.style.opacity = (p.op * Math.max(0, edge)).toFixed(2);
       });
     }
     window.addEventListener('scroll', function () { if (!spq) { spq = true; requestAnimationFrame(moveSp); } }, { passive: true });
