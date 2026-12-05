@@ -16,3 +16,10 @@ Single-file site: `index.html` (HTML, CSS and JS together). Images are in `asset
 - Scroll transitions between scenes (not built yet).
 - Add a photo and a resume link if wanted.
 - Review "Next step" lines in each Impact section, which are drafted wording.
+
+## To do later (added 5 Dec 2026)
+- [ ] Add a logo for each project (CURIXA, AURISYNC, COOKIT). Ask Sahil for the files.
+- [ ] Test on other people's phones and browsers (Android is fine; iPhone and others still to check).
+- [ ] Optional: shrink the three case-study PDFs (about 33MB together).
+- [ ] Hiding the code and GitHub security (start with two-step login).
+- [ ] Later ideas: curved old-TV screen look, changing project thumbnails, light theme (skipped for now).
