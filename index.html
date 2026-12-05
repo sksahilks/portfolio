@@ -1211,7 +1211,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       }
       ly2.setTransform(dpr, 0, 0, dpr, 0, 0); ly2.globalCompositeOperation = 'source-over'; ly2.clearRect(0, 0, CW, CH);
       var P = 7, speed = 5, shift = (t * speed) % P;
-      ly2.strokeStyle = 'rgba(17,7,3,0.62)'; ly2.lineWidth = 3; ly2.beginPath();
+      ly2.strokeStyle = 'rgba(17,7,3,0.46)'; ly2.lineWidth = 2.5; ly2.beginPath();
       for (var v = PAD - P * 2 - shift; v < PAD + H + P * 2; v += P) { ly2.moveTo(0, v); ly2.lineTo(CW, v); }
       ly2.stroke();
       var by = PAD + H - ((t * 28) % (H + 120)) + 40, gr = ly2.createLinearGradient(0, by - 50, 0, by + 50);
