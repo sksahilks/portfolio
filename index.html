@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="assets/fonts/roboto-slab-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Sahil S Kattimani | UI/UX | Visual Designer</title>
 <meta name="description" content="Portfolio of Sahil S Kattimani, a UI/UX and visual designer in Bangalore with a background in animation and VFX.">
 <meta name="theme-color" content="#110703">
@@ -133,6 +134,11 @@ img, canvas { max-width: 100%; }
   font-size: clamp(3.6rem, 12.5vw, 10rem); line-height: 0.88; letter-spacing: -0.01em; color: var(--main);
   text-shadow: 0 0 24px rgba(255,177,108,0.35);
 }
+#name .nl { display: block; width: max-content; white-space: nowrap; }
+#name::before, #name::after { white-space: pre; }
+.js #name:not(.fx):not(.rd) { color: transparent; text-shadow: none; }
+.cmp { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.cmp > img { pointer-events: none; -webkit-user-drag: none; }
 .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .glitch::before { color: var(--amber); }
 .glitch::after { color: var(--tint); }
@@ -203,7 +209,7 @@ img, canvas { max-width: 100%; }
 @keyframes knobg { 50% { transform: translateX(2px); background: var(--amber); } }
 .cmp .lab { position: absolute; bottom: 8px; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink-0); color: var(--main); padding: 3px 7px; pointer-events: none; }
 .cmp .lab.l { left: 8px; } .cmp .lab.r { right: 8px; }
-.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; pointer-events: none; }
 .cmp input::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100%; }
 .cmp input::-moz-range-thumb { width: 2px; height: 100%; border: 0; }
 .cmp:focus-within { outline: 3px solid var(--main); outline-offset: 3px; }
@@ -408,7 +414,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
         <div class="wrap">
       <div>
         <p class="mono hello">Hi, I'm</p>
-        <h1 class="glitch" id="name" data-text="Sahil S&#10;Kattimani" aria-label="Sahil S Kattimani">Sahil S&#10;Kattimani</h1>
+        <h1 class="glitch" id="name" data-text="Sahil S&#10;Kattimani" aria-label="Sahil S Kattimani"><span class="nl">Sahil S</span><span class="nl">Kattimani</span></h1>
         <p class="role"><span class="bar" aria-hidden="true"></span>UI/UX | Visual Designer</p>
         <p class="lede">I design clear, human digital experiences. My roots are in animation and VFX, so I care about how things look, move and feel.</p>
         <div class="cta">
@@ -652,11 +658,13 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
   var vidIO = null;
   function bindQuest() {
     Array.prototype.forEach.call(folderEl.querySelectorAll('.cmp'), function (c) {
-      var inp = c.querySelector('input');
-      function set() { c.style.setProperty('--p', inp.value + '%'); }
-      inp.addEventListener('input', set);
-      inp.addEventListener('pointerdown', function () { c.classList.add('drag'); });
-      window.addEventListener('pointerup', function () { c.classList.remove('drag'); });
+      var inp = c.querySelector('input'), act = false;
+      function setX(x) { var r = c.getBoundingClientRect(), v = Math.max(0, Math.min(100, (x - r.left) / (r.width || 1) * 100)); inp.value = v; c.style.setProperty('--p', v + '%'); }
+      inp.addEventListener('input', function () { c.style.setProperty('--p', inp.value + '%'); });
+      c.addEventListener('pointerdown', function (e) { if (e.button > 0) return; act = true; c.classList.add('drag'); setX(e.clientX); try { c.setPointerCapture(e.pointerId); } catch (x) {} });
+      c.addEventListener('pointermove', function (e) { if (act) setX(e.clientX); });
+      function end() { act = false; c.classList.remove('drag'); }
+      c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end); c.addEventListener('lostpointercapture', end);
     });
     if (vidIO) vidIO.disconnect();
     var vs = folderEl.querySelectorAll('video');
@@ -997,6 +1005,9 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     var fx = cvn.getContext('2d'), txt = document.createElement('canvas'), tk = txt.getContext('2d'), lay = document.createElement('canvas'), ly2 = lay.getContext('2d');
     var glow = document.createElement('canvas'), W = 0, H = 0, dpr = 1, cells = [], cell = 10, visible = true, ptr = { x: -9999, y: -9999 }, textNode = h.firstChild;
     function build() {
+      h.style.fontSize = ''; var avail = h.parentElement.clientWidth, mw = 0, fs0 = parseFloat(getComputedStyle(h).fontSize);
+      Array.prototype.forEach.call(h.querySelectorAll('.nl'), function (sp) { mw = Math.max(mw, sp.getBoundingClientRect().width); });
+      if (mw > avail && avail > 0) h.style.fontSize = Math.floor(fs0 * avail / mw * 0.97) + 'px';
       var cs = getComputedStyle(h), r0 = h.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = Math.round(r0.width); H = Math.round(r0.height); if (!W || !H) return;
       [cvn, txt, lay].forEach(function (c) { c.width = (W + PAD * 2) * dpr; c.height = (H + PAD * 2) * dpr; });
@@ -1004,14 +1015,9 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
       tk.setTransform(dpr, 0, 0, dpr, 0, 0); tk.clearRect(0, 0, W + PAD * 2, H + PAD * 2);
       var fs = parseFloat(cs.fontSize); tk.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; tk.fillStyle = C.main; tk.textBaseline = 'alphabetic';
       if ('letterSpacing' in tk && cs.letterSpacing !== 'normal') tk.letterSpacing = cs.letterSpacing;
-      var lines = textNode.textContent.split('\n'), off = 0, rg = document.createRange();
-      lines.forEach(function (ln) {
-        if (ln.length) {
-          rg.setStart(textNode, off); rg.setEnd(textNode, off + ln.length);
-          var rc = rg.getClientRects()[0];
-          if (rc) { var m = tk.measureText(ln.toUpperCase()); tk.fillText(ln.toUpperCase(), rc.left - r0.left + PAD, rc.top - r0.top + (m.fontBoundingBoxAscent || fs * 0.8) + PAD); }
-        }
-        off += ln.length + 1;
+      Array.prototype.forEach.call(h.querySelectorAll('.nl'), function (sp) {
+        var ln = sp.textContent.toUpperCase(), rc = sp.getBoundingClientRect(), m = tk.measureText(ln), asc = m.fontBoundingBoxAscent || fs * 0.8, dsc = m.fontBoundingBoxDescent || fs * 0.2;
+        tk.fillText(ln, rc.left - r0.left + PAD, rc.top - r0.top + (rc.height - (asc + dsc)) / 2 + asc + PAD);
       });
       var pitch = Math.max(4, Math.round(fs / 20)), mk = tk.getImageData(0, 0, txt.width, txt.height).data;
       tk.setTransform(dpr, 0, 0, dpr, 0, 0); tk.clearRect(0, 0, W + PAD * 2, H + PAD * 2); tk.fillStyle = C.main;
@@ -1027,7 +1033,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
         for (var oy = 0; oy < 2 && !ok; oy++) for (var ox = 0; ox < 2 && !ok; ox++) { var qx = Math.round((x + ox * cell * 0.9) * dpr), qy = Math.round((y + oy * cell * 0.9) * dpr); if (qx < txt.width && qy < txt.height && id[(qy * txt.width + qx) * 4 + 3] > 20) ok = true; }
         if (ok) cells.push({ x: x, y: y, dx: 0, dy: 0 });
       }
-      if (cells.length) h.classList.add('fx');
+      if (cells.length) h.classList.add('fx'); else h.classList.add('rd');
     }
     function draw(now) {
       if (!W || !cells.length) return;
@@ -1064,7 +1070,9 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
     var rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
     var lastD = 0; (function loop(now) { if (visible && !document.hidden && homeEl.style.display !== 'none' && now - lastD >= (fine ? 16 : 42)) { lastD = now; draw(now); } if (!reduced || !loop.once) { loop.once = true; requestAnimationFrame(loop); } })(0);
     function rebuild() { build(); if (reduced) draw(0); }
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(rebuild); rebuild();
+    var fl = (document.fonts && document.fonts.load) ? document.fonts.load('800 40px "Roboto Slab"') : Promise.resolve();
+    fl.then(function () { return document.fonts && document.fonts.ready; }).then(rebuild, rebuild);
+    setTimeout(function () { if (!h.classList.contains('fx')) h.classList.add('rd'); }, 3000);
   })();
 
   /* ---------- copy email ---------- */
