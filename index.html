@@ -87,6 +87,8 @@ img, canvas { max-width: 100%; }
   #home, #project { padding-left: 224px; }
   .back { left: 248px !important; }
 }
+#skip { position: fixed; left: 12px; top: -60px; z-index: 200; background: var(--main); color: var(--ink-0); padding: 10px 14px; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+#skip:focus { top: 12px; }
 #snd { position: fixed; top: 16px; right: 48px; z-index: 56; width: 36px; height: 36px; display: grid; place-items: center; background: var(--ink-0); color: var(--muted); border: 3px solid var(--line); padding: 0; cursor: pointer; }
 #snd:hover, #snd:focus-visible { color: var(--main); border-color: var(--main); }
 #snd[aria-pressed="true"] { color: var(--main); }
@@ -178,7 +180,7 @@ img, canvas { max-width: 100%; }
 .lede { max-width: 46ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 28px; }
 .cta { display: flex; gap: 18px; flex-wrap: wrap; }
 .card-id { padding: 18px 20px; align-self: end; }
-.card-id h3 { margin: 0 0 12px; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--main); text-transform: uppercase; display: flex; justify-content: space-between; }
+.card-id h2 { margin: 0 0 12px; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--main); text-transform: uppercase; display: flex; justify-content: space-between; }
 .card-id dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 0.92rem; }
 .card-id dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .card-id dd { margin: 0; }
@@ -411,16 +413,10 @@ html.lbo, html.lbo body { overflow: hidden; }
 </style>
 </head>
 <body>
+<a id="skip" href="#top">Skip to main content</a>
+
 <script>document.documentElement.classList.add('js');</script>
 <canvas id="cur" aria-hidden="true"></canvas>
-<nav id="dock" aria-label="Sections (mobile)"><a href="#top" data-nav="home"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v1h1v1h1v1h1v1H7v3H5V5H3v2H1V4H0V3h1V2h2z" fill="currentColor"/></svg><span>Home</span></a><a href="#work" data-nav="work"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM5 5h3v3H5z" fill="currentColor"/></svg><span>Work</span></a><a href="#sidequests" data-nav="sidequests"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v2h3v2H6v1h1v3H5V6H3v2H1V5h1V4H0V2h3z" fill="currentColor"/></svg><span>Quests</span></a><a href="#about" data-nav="about"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1h1v3H6v1H2V4H1V1h1zM0 6h8v2H0z" fill="currentColor"/></svg><span>About</span></a><a href="#contact" data-nav="contact"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h8v6H0zM1 2v1h1v1h1v1h2V4h1V3h1V2H1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Contact</span></a></nav>
-<button id="snd" type="button" aria-pressed="false" aria-label="Sound effects off" title="Sound effects"><svg viewBox="0 0 8 8" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h2l2-2h1v6H4L2 5H0z" fill="currentColor"/><path class="w" d="M6 2h1v4H6zM7 1h1v6H7z" fill="currentColor"/><path class="x" d="M6 3h1v1H6zM7 4h1v1H7zM7 3h1v1H7zM6 4h1v1H6z" fill="currentColor"/></svg></button>
-<button id="totop" type="button" aria-label="Back to top">&#8593; Back to top</button>
-<div id="chip" aria-hidden="true">VIEW &#8599;</div>
-<div id="wipe" aria-hidden="true"></div>
-<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><button class="btn ghost" id="lb-close" type="button">Close &#10005;</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><div id="lb-hint">Scroll to zoom &middot; drag to move &middot; double-click to reset</div></div>
-<div id="toast" role="status" aria-live="polite"><i id="toast-sw"></i><span id="toast-tx"></span></div>
-
 <div class="hud" role="presentation">
   <svg id="divl" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3d1a" stop-opacity="0"/><stop offset=".15" stop-color="#7a3d1a"/><stop offset=".85" stop-color="#7a3d1a"/><stop offset="1" stop-color="#7a3d1a" stop-opacity="0"/></linearGradient><clipPath id="dlc"><path d="M2 0 Q9 50 2 100 L40 100 L40 0 Z"/></clipPath><filter id="dlb" x="-50%" y="-5%" width="300%" height="110%"><feGaussianBlur stdDeviation="5 0.6"/></filter></defs><g clip-path="url(#dlc)"><path d="M2 0 Q9 50 2 100" fill="none" stroke="#ffb16c" stroke-opacity=".16" stroke-width="5" vector-effect="non-scaling-stroke" filter="url(#dlb)"/></g><path d="M2 0 Q9 50 2 100" fill="none" stroke="url(#dlg)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
   <div class="hud-top">
@@ -455,7 +451,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         </div>
       </div>
       <aside class="card-id pbox" aria-label="Quick facts">
-        <h3><span>Player 01</span><span class="live">Open to roles</span></h3>
+        <h2><span>Player 01</span><span class="live">Open to roles</span></h2>
         <dl>
           <dt>Name</dt><dd>Sahil S Kattimani</dd>
           <dt>Role</dt><dd>UI/UX | Visual Designer</dd>
@@ -544,6 +540,15 @@ html.lbo, html.lbo body { overflow: hidden; }
 
 <!-- ============ PROJECT ============ -->
 <main id="project" aria-live="polite"></main>
+<nav id="dock" aria-label="Sections (mobile)"><a href="#top" data-nav="home"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v1h1v1h1v1h1v1H7v3H5V5H3v2H1V4H0V3h1V2h2z" fill="currentColor"/></svg><span>Home</span></a><a href="#work" data-nav="work"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM5 5h3v3H5z" fill="currentColor"/></svg><span>Work</span></a><a href="#sidequests" data-nav="sidequests"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v2h3v2H6v1h1v3H5V6H3v2H1V5h1V4H0V2h3z" fill="currentColor"/></svg><span>Quests</span></a><a href="#about" data-nav="about"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1h1v3H6v1H2V4H1V1h1zM0 6h8v2H0z" fill="currentColor"/></svg><span>About</span></a><a href="#contact" data-nav="contact"><svg viewBox="0 0 8 8" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h8v6H0zM1 2v1h1v1h1v1h2V4h1V3h1V2H1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Contact</span></a></nav>
+<button id="snd" type="button" aria-pressed="false" aria-label="Sound effects off" title="Sound effects"><svg viewBox="0 0 8 8" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h2l2-2h1v6H4L2 5H0z" fill="currentColor"/><path class="w" d="M6 2h1v4H6zM7 1h1v6H7z" fill="currentColor"/><path class="x" d="M6 3h1v1H6zM7 4h1v1H7zM7 3h1v1H7zM6 4h1v1H6z" fill="currentColor"/></svg></button>
+<button id="totop" type="button" aria-label="Back to top">&#8593; Back to top</button>
+<div id="chip" aria-hidden="true">VIEW &#8599;</div>
+<div id="wipe" aria-hidden="true"></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><button class="btn ghost" id="lb-close" type="button">Close &#10005;</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><div id="lb-hint">Scroll to zoom &middot; drag to move &middot; double-click to reset</div></div>
+<div id="toast" role="status" aria-live="polite"><i id="toast-sw"></i><span id="toast-tx"></span></div>
+
+<a id="skip" href="#top">Skip to main content</a>
 
 <script>
 (function () {
@@ -799,10 +804,15 @@ html.lbo, html.lbo body { overflow: hidden; }
   });
   document.addEventListener('keydown', function (e) {
     if (lb.hidden) return;
+    if (e.key === 'Tab') { e.preventDefault(); document.getElementById('lb-close').focus(); return; }
     if (e.key === 'Escape') closeLb();
     else if (e.key === '+' || e.key === '=') zoomAt(innerWidth / 2, innerHeight / 2, Z.s * 1.3);
     else if (e.key === '-') zoomAt(innerWidth / 2, innerHeight / 2, Z.s / 1.3);
     else if (e.key === '0') resetZ();
+  });
+
+  document.getElementById('skip').addEventListener('click', function (e) {
+    e.preventDefault(); var m = projectEl.style.display !== 'none' && projectEl.innerHTML ? projectEl : homeEl; var t = m.querySelector('h1,h2'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); }
   });
 
   /* ---------- copy colour codes ---------- */
@@ -897,7 +907,7 @@ html.lbo, html.lbo body { overflow: hidden; }
   /* ---------- scene tracking + reveals ---------- */
   var sceneIO = null, revealIO = null;
   function navGlitch(a) { if (reduced) return; a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); setTimeout(function () { a.classList.remove('go'); }, 460); }
-  function markNav(id) { Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) { var on = a.getAttribute('data-nav') === id; if (on && !a.classList.contains('on')) navGlitch(a); a.classList.toggle('on', on); }); }
+  function markNav(id) { Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) { var on = a.getAttribute('data-nav') === id; if (on && !a.classList.contains('on')) navGlitch(a); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) { a.addEventListener('click', function () { navGlitch(a); }); });
   var totop = document.getElementById('totop');
   (function () {
