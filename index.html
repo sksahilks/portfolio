@@ -63,7 +63,7 @@ img, canvas { max-width: 100%; }
 .mtn { position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 0; image-rendering: pixelated; }
 .mtn.mt { top: 0; } .mtn.mb { bottom: 0; }
 #divl { display: none; }
-@media (min-width: 901px) { #divl { display: block; position: fixed; top: 0; left: 222px; width: 40px; height: 100vh; z-index: 52; pointer-events: none; } }
+@media (min-width: 901px) { #divl { display: block; position: fixed; top: 0; left: 202px; width: 60px; height: 100vh; z-index: 52; pointer-events: none; } }
 #spx { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 #spx i { position: absolute; background: var(--main); opacity: 0; will-change: transform; }
 
@@ -434,13 +434,13 @@ html.lbo, html.lbo body { overflow: hidden; }
 <script>document.documentElement.classList.add('js');</script>
 <canvas id="cur" aria-hidden="true"></canvas>
 <div class="hud" role="presentation">
-  <svg id="divl" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><defs>
-<linearGradient id="dm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#000"/><stop offset=".32" stop-color="#fff"/><stop offset=".68" stop-color="#fff"/><stop offset=".88" stop-color="#000"/><stop offset="1" stop-color="#000"/></linearGradient>
-<linearGradient id="dm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#999"/><stop offset=".2" stop-color="#999"/><stop offset=".36" stop-color="#000"/><stop offset=".64" stop-color="#000"/><stop offset=".8" stop-color="#999"/><stop offset=".93" stop-color="#999"/><stop offset="1" stop-color="#000"/></linearGradient>
-<mask id="dk1" maskUnits="userSpaceOnUse" x="-10" y="0" width="60" height="100"><rect x="-10" y="0" width="60" height="100" fill="url(#dm1)"/></mask>
-<mask id="dk2" maskUnits="userSpaceOnUse" x="-10" y="0" width="60" height="100"><rect x="-10" y="0" width="60" height="100" fill="url(#dm2)"/></mask>
-<mask id="dk3" maskUnits="userSpaceOnUse" x="-10" y="0" width="60" height="100"><rect x="-10" y="0" width="60" height="100" fill="url(#dm2)"/></mask>
-<clipPath id="dlc"><path d="M2 0 Q18 50 2 100 L40 100 L40 0 Z"/></clipPath>
+  <svg id="divl" viewBox="-20 0 60 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="dm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#000"/><stop offset=".38" stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset=".84" stop-color="#000"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="dm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".1" stop-color="#999"/><stop offset=".24" stop-color="#999"/><stop offset=".42" stop-color="#000"/><stop offset=".58" stop-color="#000"/><stop offset=".76" stop-color="#999"/><stop offset=".9" stop-color="#999"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="dk1" maskUnits="userSpaceOnUse" x="-20" y="0" width="80" height="100"><rect x="-20" y="0" width="80" height="100" fill="url(#dm1)"/></mask>
+<mask id="dk2" maskUnits="userSpaceOnUse" x="-20" y="0" width="80" height="100"><rect x="-20" y="0" width="80" height="100" fill="url(#dm2)"/></mask>
+<mask id="dk3" maskUnits="userSpaceOnUse" x="-20" y="0" width="80" height="100"><rect x="-20" y="0" width="80" height="100" fill="url(#dm2)"/></mask>
+<clipPath id="dlc"><path d="M2 0 Q18 50 2 100 L-20 100 L-20 0 Z"/></clipPath>
 <filter id="dlb" x="-50%" y="-5%" width="300%" height="110%"><feGaussianBlur stdDeviation="5 0.6"/></filter>
 <filter id="dls" x="-100%" y="-5%" width="400%" height="110%"><feGaussianBlur stdDeviation="1.4 0.7"/></filter></defs>
 <g clip-path="url(#dlc)"><path d="M2 0 Q18 50 2 100" fill="none" stroke="#ffb16c" stroke-opacity=".26" stroke-width="7" vector-effect="non-scaling-stroke" filter="url(#dlb)"/></g>
