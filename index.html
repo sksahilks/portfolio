@@ -316,6 +316,8 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 1.375rem 2.5rem
 @media (max-width: 900px) { .back { top: 4rem; } }
 .back:hover { background: var(--main); color: var(--ink-0); }
 .proj-title { font-family: var(--title); font-weight: 700; font-size: clamp(3rem, 11vw, 8rem); line-height: 0.9; color: var(--main); margin: 0 0 0.875rem; text-transform: uppercase; }
+.proj-logo-h1 { line-height: 0; margin: 0 0 1.5rem; }
+.proj-logo-h1 img { display: block; height: clamp(3.4rem, 8vw, 6.5rem); width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
 .proj-sub { font-family: var(--title); font-size: clamp(1.2rem, 3vw, 1.8rem); margin: 0 0 1.875rem; max-width: 30ch; }
 .proj-cover { width: 100%; aspect-ratio: 16 / 10; max-height: 70vh; display: block; border: var(--u) solid var(--line); background: var(--ink-0); margin-bottom: 1.625rem; }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr)); gap: 1.125rem; padding: 1.125rem 1.25rem; margin-bottom: 3.25rem; }
@@ -898,7 +900,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     projectEl.innerHTML = '';
     var hero = document.createElement('section'); hero.className = 'proj-hero';
     var w = document.createElement('div'); w.className = 'wrap';
-    var h = '<a class="back mono" href="#work">&#8592; All work</a><h1 class="proj-title glitch" id="ptitle" data-text="' + p.name + '">' + p.name + '</h1><p class="proj-sub">' + p.head + '</p>';
+    var h = '<a class="back mono" href="#work">&#8592; All work</a><h1 class="proj-title proj-logo-h1" id="ptitle"><img src="' + logoSrc(p) + '" alt="' + p.name + '"></h1><p class="proj-sub">' + p.head + '</p>';
     h += '<img class="proj-cover" src="assets/' + p.cover + '.webp" alt="' + p.name + ' preview">';
     h += '<div class="meta pbox">' + p.meta.map(function (m) { return '<div><span class="mono">' + m[0] + '</span><b>' + m[1] + '</b></div>'; }).join('') + '</div>';
     h += '<div class="glance">' + p.glance.map(function (g) { return '<div><h2 class="mono">' + g[0] + '</h2><p>' + g[1] + '</p></div>'; }).join('') + '</div>';
@@ -912,7 +914,6 @@ html.lbo, html.lbo body { overflow: hidden; }
     var nc = document.getElementById('next-cards');
     others.forEach(function (k) { var c = cardHTML(k); c.classList.remove('rv'); nc.appendChild(c); });
     document.title = p.name + ' | Sahil S Kattimani';
-    bindGlitch(document.getElementById('ptitle'), false);
   }
 
   /* ---------- routing with pixel wipe ---------- */
