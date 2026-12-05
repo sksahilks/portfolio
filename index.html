@@ -408,7 +408,7 @@ html.lbo, html.lbo body { overflow: hidden; }
 .has-cursor #chip.show { display: block; }
 
 /* ===== PAGE WIPE ===== */
-#wipe { position: fixed; inset: 0; z-index: 80; pointer-events: none; display: grid; grid-template-columns: repeat(14, 1fr); grid-auto-rows: 1fr; }
+#wipe { position: fixed; inset: 0; z-index: 80; pointer-events: none; display: grid; overflow: hidden; align-content: start; justify-content: start; }
 #wipe i { opacity: 0; transition: opacity 0s linear var(--d); }
 #wipe.on i { opacity: 1; }
 
@@ -913,7 +913,16 @@ html.lbo, html.lbo body { overflow: hidden; }
 
   /* ---------- routing with pixel wipe ---------- */
   var wipe = document.getElementById('wipe');
-  for (var i = 0; i < 14 * 9; i++) { var cell = document.createElement('i'); cell.style.background = [C.main, C.amber, C.ink1, C.ink2][(Math.random() * 4) | 0]; cell.style.setProperty('--d', ((Math.random() * 260) | 0) + 'ms'); wipe.appendChild(cell); }
+  var wipeK = '';
+  function buildWipe() {
+    var vw = window.innerWidth, vh = window.innerHeight, S = Math.max(48, Math.round(Math.sqrt(vw * vh / 130))), cols = Math.ceil(vw / S), rows = Math.ceil(vh / S), key = vw + 'x' + vh;
+    if (key === wipeK || wipe.classList.contains('on')) return; wipeK = key;
+    wipe.style.gridTemplateColumns = 'repeat(' + cols + ', ' + S + 'px)'; wipe.style.gridAutoRows = S + 'px';
+    var cc = [C.main, C.amber, C.ink1, C.ink2], f = document.createDocumentFragment(); wipe.textContent = '';
+    for (var i = 0; i < cols * rows; i++) { var cell = document.createElement('i'); cell.style.background = cc[(Math.random() * 4) | 0]; cell.style.setProperty('--d', ((Math.random() * 260) | 0) + 'ms'); f.appendChild(cell); }
+    wipe.appendChild(f);
+  }
+  buildWipe(); var wrt = 0; window.addEventListener('resize', function () { clearTimeout(wrt); wrt = setTimeout(buildWipe, 200); });
   var current = null;
   function apply(h, instant) {
     var isProj = !!PROJECTS[h];
@@ -1202,11 +1211,11 @@ html.lbo, html.lbo body { overflow: hidden; }
       }
       ly2.setTransform(dpr, 0, 0, dpr, 0, 0); ly2.globalCompositeOperation = 'source-over'; ly2.clearRect(0, 0, CW, CH);
       var P = 7, speed = 5, shift = (t * speed) % P;
-      ly2.strokeStyle = 'rgba(17,7,3,0.3)'; ly2.lineWidth = 2; ly2.beginPath();
+      ly2.strokeStyle = 'rgba(17,7,3,0.62)'; ly2.lineWidth = 3; ly2.beginPath();
       for (var v = PAD - P * 2 - shift; v < PAD + H + P * 2; v += P) { ly2.moveTo(0, v); ly2.lineTo(CW, v); }
       ly2.stroke();
       var by = PAD + H - ((t * 28) % (H + 120)) + 40, gr = ly2.createLinearGradient(0, by - 50, 0, by + 50);
-      gr.addColorStop(0, 'rgba(255,240,220,0)'); gr.addColorStop(0.5, 'rgba(255,240,220,0.16)'); gr.addColorStop(1, 'rgba(255,240,220,0)');
+      gr.addColorStop(0, 'rgba(255,240,220,0)'); gr.addColorStop(0.5, 'rgba(255,240,220,0.24)'); gr.addColorStop(1, 'rgba(255,240,220,0)');
       ly2.fillStyle = gr; ly2.fillRect(0, by - 50, CW, 100);
       ly2.globalCompositeOperation = 'destination-in'; ly2.setTransform(1, 0, 0, 1, 0, 0); ly2.drawImage(txt, 0, 0);
       fx.drawImage(lay, 0, 0);
