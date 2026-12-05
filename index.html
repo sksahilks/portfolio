@@ -107,7 +107,7 @@ img, canvas { max-width: 100%; }
 .btn.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 3px var(--line), 4px 4px 0 var(--ink-2); }
 .btn.ghost:hover { color: var(--main); box-shadow: inset 0 0 0 3px var(--main), 6px 6px 0 var(--ink-2); }
 .scene { position: relative; padding-block: clamp(88px, 12vw, 140px) clamp(56px, 8vw, 96px); }
-.scene-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(28px, 5vw, 48px); flex-wrap: wrap; }
+.scene-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: clamp(28px, 5vw, 48px); flex-wrap: wrap; }
 .scene-head h2 { font-family: var(--title); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1; margin: 0; letter-spacing: 0.01em; }
 .scene-head h2 span { color: var(--main); }
 .scene-head h2 { position: relative; }
@@ -876,7 +876,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 22px 40px; marg
         var h = Math.max(1, Math.round(best * rows));
         for (var r = 0; r < h; r++) {
           var d = r / h, y = m.top ? r * B : c.height - (r + 1) * B;
-          x.fillStyle = 'rgba(' + Math.round(255 - d * 150) + ',' + Math.round(177 - d * 130) + ',' + Math.round(108 - d * 90) + ',' + (0.1 - d * 0.075).toFixed(3) + ')';
+          x.fillStyle = 'rgba(' + Math.round(255 - d * 150) + ',' + Math.round(177 - d * 130) + ',' + Math.round(108 - d * 90) + ',' + (0.18 - d * 0.1).toFixed(3) + ')';
           x.fillRect(i * B, y, B, B);
         }
       }
