@@ -13,16 +13,21 @@
 <meta property="og:image" content="https://sksahilks.github.io/portfolio/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sahil S Kattimani, UI/UX and Visual Designer. Portfolio.">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="https://sksahilks.github.io/portfolio/">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sahil S Kattimani | Portfolio">
+<meta name="twitter:description" content="UI/UX | Visual Designer in Bangalore. Case studies, side quests and more.">
 <meta name="twitter:image" content="https://sksahilks.github.io/portfolio/assets/og.jpg">
 <meta name="theme-color" content="#110703">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="Portfolio of Sahil S Kattimani, a UI/UX and visual designer in Bangalore with a background in animation and VFX.">
-<meta name="theme-color" content="#110703">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@500;700&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sahil S Kattimani","jobTitle":"UI/UX and Visual Designer","url":"https://sksahilks.github.io/portfolio/","email":"mailto:sahilsk29xyz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"RV University"},{"@type":"CollegeOrUniversity","name":"Mangalore University"}],"sameAs":["https://www.linkedin.com/in/sahil-kattimani-3b7043229/"]}</script>
 <style>
 /* Layout: pinned HUD frame around five stacked scenes. One pixel unit (--u) drives borders, art and cursor. */
 @font-face { font-family: "Roboto Slab"; src: url(assets/fonts/roboto-slab-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
@@ -591,7 +596,8 @@ html.lbo, html.lbo body { overflow: hidden; }
 
   /* ---------- content ---------- */
   var PROTO_AURISYNC = 'https://www.figma.com/proto/ZPszv4hGk6QaTSzCAdqiHO/Case-Study?node-id=1-735&p=f&viewport=-289%2C392%2C0.32&t=gqpCp9AZGtTi4bHP-1&scaling=contain&content-scaling=fixed&page-id=0%3A1';
-  function fig(src, cap, cls) { return '<figure class="fig ' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/' + src + '.webp" data-cap="' + cap + '" aria-label="Enlarge image: ' + cap + '"><img src="assets/' + src + '.webp" alt="' + cap + '" loading="lazy"></button><figcaption>' + cap + '</figcaption></figure>'; }
+  function ea(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
+  function fig(src, cap, cls) { var ca = ea(cap); return '<figure class="fig ' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/' + src + '.webp" data-cap="' + ca + '" aria-label="Enlarge image: ' + ca + '"><img src="assets/' + src + '.webp" alt="' + ca + '" loading="lazy"></button><figcaption>' + cap + '</figcaption></figure>'; }
   function phones(list) { return '<div class="phones">' + list.map(function (p) { return fig(p[0], p[1], 'ph'); }).join('') + '</div>'; }
   function stats(list) { return '<div class="stats">' + list.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>'; }
   function ticks(list) { return '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
@@ -894,7 +900,10 @@ html.lbo, html.lbo body { overflow: hidden; }
 
   /* ---------- project page ---------- */
   var projectEl = document.getElementById('project'), homeEl = document.getElementById('home');
+  var specFonts = false;
+  function loadSpecFonts() { if (specFonts) return; specFonts = true; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@500;700&family=Poppins:wght@400;600&family=Inter:wght@400;600&display=swap'; document.head.appendChild(l); }
   function renderProject(key) {
+    loadSpecFonts();
     var p = PROJECTS[key];
     var others = ORDER.filter(function (k) { return k !== key; });
     projectEl.innerHTML = '';
