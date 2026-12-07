@@ -22,6 +22,7 @@
 <meta name="twitter:description" content="UI/UX | Visual Designer in Bangalore. Case studies, side quests and more.">
 <meta name="twitter:image" content="https://sksahilks.github.io/portfolio/assets/og.jpg">
 <meta name="theme-color" content="#110703">
+<script>(function(){var K=['o','a','b','c'],k,l=null;try{l=localStorage.getItem('pal')}catch(e){}var m=/[?&]pal=([oabc])/.exec(location.search);if(m)k=m[1];else{do{k=K[(Math.random()*4)|0]}while(k===l)}try{localStorage.setItem('pal',k)}catch(e){}if(k!=='o')document.documentElement.setAttribute('data-pal',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.content={o:'#110703',a:'#07100A',b:'#070B1A',c:'#F3ECDD'}[k]})();</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="Portfolio of Sahil S Kattimani, a UI/UX and visual designer in Bangalore with a background in animation and VFX.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,10 +38,12 @@
   --ink-2: #2A160A;      /* raised surfaces */
   --line: #4A2C16;       /* hairlines */
   --main: #FFB16C;       /* signature accent */
-  --amber: #D9772B;      /* deeper accent, glitch partner */
+  --amber: #D9772B;      /* deeper accent, shadow and trail partner */
+  --glitch: #D9772B;     /* glitch partner colour */
   --tint: #FFD9B0;       /* pale peach highlight */
   --cream: #FFF6EA;      /* text, never pure white */
   --muted: #B79A82;
+  --ink-rgb: 17,7,3; --main-rgb: 255,177,108; --text-rgb: 255,240,220; --far-rgb: 105,47,18; --div: #7a3d1a;
   --u: 0.25rem;
   --namefont: "Roboto Slab", Georgia, serif;
   --display: "Pixelify Sans", "Courier New", monospace; /* name and logo only */
@@ -49,6 +52,13 @@
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   color-scheme: dark;
 }
+html[data-pal="a"] { --ink-0:#07100A; --ink-1:#0D1A11; --ink-2:#14261A; --line:#24432C; --main:#B6FF3C; --amber:#FF3D6E; --glitch:#FF3D6E; --tint:#DDFF9A; --cream:#E9F5DC; --muted:#8FA58A; --ink-rgb:7,16,10; --main-rgb:182,255,60; --text-rgb:233,245,220; --far-rgb:40,90,20; --div:#3E6B1E; color-scheme:dark; }
+html[data-pal="b"] { --ink-0:#070B1A; --ink-1:#0E1530; --ink-2:#172045; --line:#26356B; --main:#3DE0FF; --amber:#FF2E93; --glitch:#FFE600; --tint:#A8F0FF; --cream:#E8F1FF; --muted:#8A98BD; --ink-rgb:7,11,26; --main-rgb:61,224,255; --text-rgb:232,241,255; --far-rgb:20,70,110; --div:#1E5C7A; color-scheme:dark; }
+html[data-pal="c"] { --ink-0:#F3ECDD; --ink-1:#E9DFCB; --ink-2:#DDD1B8; --line:#BFB197; --main:#FF4B1F; --amber:#1F3FFF; --glitch:#1F3FFF; --tint:#FF9B7C; --cream:#17120D; --muted:#7A6F60; --ink-rgb:243,236,221; --main-rgb:255,75,31; --text-rgb:23,18,13; --far-rgb:150,50,20; --div:#E98A6C; color-scheme:light; }
+html[data-pal="c"] img[src$="/ck.webp"] { background: #5C3323; }
+html[data-pal="c"] img[src$="/cx.webp"], html[data-pal="c"] img[src$="/au.webp"], html[data-pal="c"] img[src$="/ck.webp"] { box-sizing: content-box; padding: 0.6rem 0.9rem; border-radius: 0.125rem; }
+html[data-pal="c"] img[src$="/cx.webp"] { background: #070506; }
+html[data-pal="c"] img[src$="/au.webp"] { background: #02071C; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--ink-0); }
 @media (min-width: 1600px) and (min-height: 900px) { html { font-size: min(1vw, calc(100vh / 56.25), 36px); } }
@@ -80,7 +90,7 @@ img, canvas { max-width: 100%; }
 .hud-top {
   position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 1rem max(1.5rem, env(safe-area-inset-right, 0px)) 1rem max(1.5rem, env(safe-area-inset-left, 0px));
-  background: linear-gradient(to bottom, var(--ink-0) 30%, rgba(17,7,3,0));
+  background: linear-gradient(to bottom, var(--ink-0) 30%, rgba(var(--ink-rgb),0));
 }
 .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
 .brand i { width: 1.25rem; height: 1.25rem; background: var(--main); box-shadow: 0.25rem 0.25rem 0 var(--amber); display: block; }
@@ -100,7 +110,7 @@ img, canvas { max-width: 100%; }
 .hud-nav a.go::after { opacity: 1; transform: translateX(3px); animation: slice2 0.42s steps(1) 1; }
 @media (min-width: 901px) {
   .hud-top { top: 0; bottom: 0; right: auto; width: 14rem; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 1.875rem 1.375rem;
-    background: linear-gradient(to right, var(--ink-0) 55%, rgba(17,7,3,0)); }
+    background: linear-gradient(to right, var(--ink-0) 55%, rgba(var(--ink-rgb),0)); }
   .hud-nav { flex-direction: column; align-items: flex-start; gap: 0.875rem; }
   .hud-nav a { font-size: 1rem; }
   #home, #project { padding-left: 14rem; }
@@ -173,7 +183,7 @@ img, canvas { max-width: 100%; }
 .glitch {
   position: relative; display: block; margin: 0; font-family: var(--display); font-weight: 700; text-transform: uppercase;
   font-size: clamp(3.6rem, 12.5vw, 10rem); line-height: 0.88; letter-spacing: -0.01em; color: var(--main);
-  text-shadow: 0 0 1.5rem rgba(255,177,108,0.35);
+  text-shadow: 0 0 1.5rem rgba(var(--main-rgb),0.35);
 }
 #name .nl { display: block; width: max-content; white-space: nowrap; }
 #name::before, #name::after { white-space: pre; }
@@ -181,7 +191,7 @@ img, canvas { max-width: 100%; }
 .cmp { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .cmp > img { pointer-events: none; -webkit-user-drag: none; }
 .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.glitch::before { color: var(--amber); }
+.glitch::before { color: var(--glitch); }
 .glitch::after { color: var(--tint); }
 .glitch.go::before { opacity: 1; transform: translateX(-6px); animation: slice1 0.42s steps(1) 1; }
 .glitch.go::after { opacity: 1; transform: translateX(0.375rem); animation: slice2 0.42s steps(1) 1; }
@@ -385,7 +395,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 1.375rem 5.5rem
 .dsnote { margin: 0.875rem 0 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) !important; }
 .read-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
 .proj-cover { object-fit: cover; }
-#lb { position: fixed; inset: 0; z-index: 85; background: rgba(17, 7, 3, 0.94); display: grid; place-items: center; padding: 1.5rem; }
+#lb { position: fixed; inset: 0; z-index: 85; background: rgba(var(--ink-rgb), 0.94); display: grid; place-items: center; padding: 1.5rem; }
 #lb[hidden] { display: none; }
 #lb figure { margin: 0; text-align: center; max-width: 100%; }
 #lb img { max-width: min(94vw, 93.75rem); max-height: 82vh; width: auto; height: auto; border: var(--u) solid var(--line); background: var(--ink-0); }
@@ -453,9 +463,9 @@ html.lbo, html.lbo body { overflow: hidden; }
 <clipPath id="dlc"><path d="M2 0 Q18 50 2 100 L-20 100 L-20 0 Z"/></clipPath>
 <filter id="dlb" x="-50%" y="-5%" width="300%" height="110%"><feGaussianBlur stdDeviation="5 0.6"/></filter>
 <filter id="dls" x="-100%" y="-5%" width="400%" height="110%"><feGaussianBlur stdDeviation="1.4 0.7"/></filter></defs>
-<g clip-path="url(#dlc)"><path d="M2 0 Q18 50 2 100" fill="none" stroke="#ffb16c" stroke-opacity=".26" stroke-width="7" vector-effect="non-scaling-stroke" filter="url(#dlb)"/></g>
-<path d="M2 0 Q18 50 2 100" fill="none" stroke="#7a3d1a" stroke-width="1.5" vector-effect="non-scaling-stroke" mask="url(#dk1)"/>
-<path d="M2 0 Q18 50 2 100" fill="none" stroke="#7a3d1a" stroke-width="1.8" vector-effect="non-scaling-stroke" filter="url(#dls)" mask="url(#dk2)"/></svg>
+<g clip-path="url(#dlc)"><path d="M2 0 Q18 50 2 100" fill="none" style="stroke:var(--main)" stroke-opacity=".26" stroke-width="7" vector-effect="non-scaling-stroke" filter="url(#dlb)"/></g>
+<path d="M2 0 Q18 50 2 100" fill="none" style="stroke:var(--div)" stroke-width="1.5" vector-effect="non-scaling-stroke" mask="url(#dk1)"/>
+<path d="M2 0 Q18 50 2 100" fill="none" style="stroke:var(--div)" stroke-width="1.8" vector-effect="non-scaling-stroke" filter="url(#dls)" mask="url(#dk2)"/></svg>
   <div class="hud-top">
     <a class="brand" href="#top" aria-label="Sahil S Kattimani, back to top">
       <i></i>
@@ -592,7 +602,11 @@ html.lbo, html.lbo body { overflow: hidden; }
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(pointer: fine)').matches;
-  var C = { ink0: '#110703', ink1: '#1C0E04', ink2: '#2A160A', line: '#4A2C16', main: '#FFB16C', amber: '#D9772B', tint: '#FFD9B0', cream: '#FFF6EA' };
+  var CS = getComputedStyle(document.documentElement);
+  function tok(n) { return CS.getPropertyValue(n).trim(); }
+  var C = { ink0: tok('--ink-0'), ink1: tok('--ink-1'), ink2: tok('--ink-2'), line: tok('--line'), main: tok('--main'), amber: tok('--amber'), glitch: tok('--glitch'), tint: tok('--tint'), cream: tok('--cream') };
+  var RGB = { ink: tok('--ink-rgb'), main: tok('--main-rgb'), text: tok('--text-rgb'), far: tok('--far-rgb') };
+  var FAR = RGB.far.split(',').map(Number), MN = RGB.main.split(',').map(Number);
 
   /* ---------- content ---------- */
   var PROTO_AURISYNC = 'https://www.figma.com/proto/ZPszv4hGk6QaTSzCAdqiHO/Case-Study?node-id=1-735&p=f&viewport=-289%2C392%2C0.32&t=gqpCp9AZGtTi4bHP-1&scaling=contain&content-scaling=fixed&page-id=0%3A1';
@@ -1046,7 +1060,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         var h = Math.max(1, Math.round(best * rows));
         for (var r = 0; r < h; r++) {
           var d = r / h, y = m.top ? r * B : c.height - (r + 1) * B;
-          x.fillStyle = 'rgba(' + Math.round(255 - d * 150) + ',' + Math.round(177 - d * 130) + ',' + Math.round(108 - d * 90) + ',' + (0.18 - d * 0.1).toFixed(3) + ')';
+          x.fillStyle = 'rgba(' + Math.round(MN[0] + (FAR[0] - MN[0]) * d) + ',' + Math.round(MN[1] + (FAR[1] - MN[1]) * d) + ',' + Math.round(MN[2] + (FAR[2] - MN[2]) * d) + ',' + (0.18 - d * 0.1).toFixed(3) + ')';
           x.fillRect(i * B, y, B, B);
         }
       }
@@ -1120,9 +1134,9 @@ html.lbo, html.lbo body { overflow: hidden; }
     function sn(v) { return Math.round(v / U) * U; }
     (function frame(now) {
       cx.clearRect(0, 0, cv.width, cv.height);
-      if (mx > -50) { var sg = cx.createRadialGradient(mx, my, 0, mx, my, 24); sg.addColorStop(0, 'rgba(255,177,108,0.16)'); sg.addColorStop(1, 'rgba(255,177,108,0)'); cx.fillStyle = sg; cx.fillRect(mx - 24, my - 24, 48, 48); }
+      if (mx > -50) { var sg = cx.createRadialGradient(mx, my, 0, mx, my, 24); sg.addColorStop(0, 'rgba(' + RGB.main + ',0.16)'); sg.addColorStop(1, 'rgba(' + RGB.main + ',0)'); cx.fillStyle = sg; cx.fillRect(mx - 24, my - 24, 48, 48); }
       lightA += (((now - lastMove > 2000 && mx > -50) ? 1 : 0) - lightA) * 0.04;
-      if (lightA > 0.01) { var lg = cx.createRadialGradient(mx, my, 0, mx, my, 190); lg.addColorStop(0, 'rgba(255,177,108,' + (0.14 * lightA) + ')'); lg.addColorStop(1, 'rgba(255,177,108,0)'); cx.fillStyle = lg; cx.fillRect(mx - 190, my - 190, 380, 380); }
+      if (lightA > 0.01) { var lg = cx.createRadialGradient(mx, my, 0, mx, my, 190); lg.addColorStop(0, 'rgba(' + RGB.main + ',' + (0.14 * lightA) + ')'); lg.addColorStop(1, 'rgba(' + RGB.main + ',0)'); cx.fillStyle = lg; cx.fillRect(mx - 190, my - 190, 380, 380); }
       for (var i = parts.length - 1; i >= 0; i--) {
         var p = parts[i], a = (now - p.t) / p.life; if (a >= 1) { parts.splice(i, 1); continue; }
         var sz = Math.max(1, Math.round(p.s * (1 - a * 0.8))) * U;
@@ -1131,7 +1145,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       for (var k = bits.length - 1; k >= 0; k--) {
         var bt = bits[k], ba = (now - bt.t) / bt.life; if (ba >= 1) { bits.splice(k, 1); continue; }
         var age = now - bt.t, bs = ba < 0.5 ? U * 2 : U;
-        cx.globalAlpha = 1 - ba; cx.fillStyle = k % 2 ? C.amber : C.main; cx.fillRect(sn(bt.x + bt.vx * age * 6) - 3, sn(bt.y + bt.vy * age * 6) - 3, bs, bs);
+        cx.globalAlpha = 1 - ba; cx.fillStyle = k % 2 ? C.glitch : C.main; cx.fillRect(sn(bt.x + bt.vx * age * 6) - 3, sn(bt.y + bt.vy * age * 6) - 3, bs, bs);
       }
       cx.globalAlpha = 1;
       if (spamArmed && now - lastClick > 400) { glitchUntil = now + 480; spamArmed = false; clicks = []; }
@@ -1154,7 +1168,7 @@ html.lbo, html.lbo body { overflow: hidden; }
           var x0 = tx0, y0 = ty0, g = now < glitchUntil;
           if (g) {
             var j = ((Math.random() * 3) | 0) - 1;
-            cx.fillStyle = C.amber; cx.fillRect(x0 - 7 + j * 2, y0, S, S);
+            cx.fillStyle = C.glitch; cx.fillRect(x0 - 7 + j * 2, y0, S, S);
             cx.fillStyle = C.tint; cx.fillRect(x0 + 7 - j * 2, y0 + j, S, S);
             cx.fillStyle = C.main; cx.fillRect(x0 + ((Math.random() * 5) | 0) - 2, y0, S, U);
             x0 += j * 3;
@@ -1195,7 +1209,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         var sx = Math.round((gx + pitch / 2) * dpr), sy = Math.round((gy + pitch / 2) * dpr);
         if (sx < txt.width && sy < txt.height && mk[(sy * txt.width + sx) * 4 + 3] > 120) { tk.beginPath(); tk.arc(gx + pitch / 2, gy + pitch / 2, pitch * 0.43, 0, 6.2832); tk.fill(); }
       }
-      glow.width = txt.width; glow.height = txt.height; var gk = glow.getContext('2d'); gk.clearRect(0, 0, glow.width, glow.height); gk.shadowColor = 'rgba(255,177,108,0.35)'; gk.shadowBlur = 24 * dpr; gk.drawImage(txt, 0, 0);
+      glow.width = txt.width; glow.height = txt.height; var gk = glow.getContext('2d'); gk.clearRect(0, 0, glow.width, glow.height); gk.shadowColor = 'rgba(' + RGB.main + ',0.35)'; gk.shadowBlur = 24 * dpr; gk.drawImage(txt, 0, 0);
       cell = pitch * 2; cells = [];
       var id = mk;
       for (var y = 0; y < H + PAD * 2; y += cell) for (var x = 0; x < W + PAD * 2; x += cell) {
@@ -1225,11 +1239,11 @@ html.lbo, html.lbo body { overflow: hidden; }
       }
       ly2.setTransform(dpr, 0, 0, dpr, 0, 0); ly2.globalCompositeOperation = 'source-over'; ly2.clearRect(0, 0, CW, CH);
       var P = 7, speed = 5, shift = (t * speed) % P;
-      ly2.strokeStyle = 'rgba(17,7,3,0.46)'; ly2.lineWidth = 2.5; ly2.beginPath();
+      ly2.strokeStyle = 'rgba(' + RGB.ink + ',0.46)'; ly2.lineWidth = 2.5; ly2.beginPath();
       for (var v = PAD - P * 2 - shift; v < PAD + H + P * 2; v += P) { ly2.moveTo(0, v); ly2.lineTo(CW, v); }
       ly2.stroke();
       var by = PAD + H - ((t * 28) % (H + 120)) + 40, gr = ly2.createLinearGradient(0, by - 50, 0, by + 50);
-      gr.addColorStop(0, 'rgba(255,240,220,0)'); gr.addColorStop(0.5, 'rgba(255,240,220,0.24)'); gr.addColorStop(1, 'rgba(255,240,220,0)');
+      gr.addColorStop(0, 'rgba(' + RGB.text + ',0)'); gr.addColorStop(0.5, 'rgba(' + RGB.text + ',0.24)'); gr.addColorStop(1, 'rgba(' + RGB.text + ',0)');
       ly2.fillStyle = gr; ly2.fillRect(0, by - 50, CW, 100);
       ly2.globalCompositeOperation = 'destination-in'; ly2.setTransform(1, 0, 0, 1, 0, 0); ly2.drawImage(txt, 0, 0);
       fx.drawImage(lay, 0, 0);
@@ -1242,7 +1256,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       var x0 = PAD - 8, xw = tw + 16;
       if (now - cLast > 50) {
         cLast = now; cBands = []; cBars = [];
-        var nb = 4 + Math.round(k * 7), nr = 4 + Math.round(k * 6), cl = [C.main, C.amber, C.tint, C.main];
+        var nb = 4 + Math.round(k * 7), nr = 4 + Math.round(k * 6), cl = [C.main, C.glitch, C.tint, C.main];
         for (i = 0; i < nb; i++) cBands.push({ y: PAD - 6 + Math.random() * (H + 12), h: 2 + Math.random() * 11, o: (Math.random() - 0.5) * (20 + Math.random() * 90) * (0.3 + k) });
         for (i = 0; i < nr; i++) { var bw = 30 + Math.random() * 170; cBars.push({ y: PAD - 6 + Math.random() * (H + 12), h: 1 + Math.random() * 3, x: x0 + Math.random() * Math.max(1, xw - bw), w: bw, c: cl[(Math.random() * cl.length) | 0] }); }
       }
