@@ -218,7 +218,8 @@ img, canvas { max-width: 100%; }
 .glitch:not(#name) { font-family: var(--title); letter-spacing: -0.02em; }
 .role { font-family: var(--title); font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 2.1rem); margin: 1.375rem 0 0.5rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .role .bar { height: 0.25rem; width: 4rem; background: var(--main); }
-.role .ty { min-height: 1.25em; white-space: pre; }
+.role { line-height: 1.3; }
+.role .ty { display: inline-block; min-height: 1.3em; white-space: pre; }
 .role .caret { display: inline-block; width: 0.5em; height: 1em; background: var(--main); margin-left: -0.5rem; box-shadow: 0.1875rem 0.1875rem 0 var(--amber); }
 .role .caret.bl { animation: caretbl 0.9s steps(1) infinite; }
 @keyframes caretbl { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
@@ -1066,7 +1067,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     document.getElementById('home').appendChild(wr);
   }
   /* slow sideways drift only on desktop-class devices: a CSS transform on a pre-drawn canvas, no per-frame script */
-  function canDrift() { return !reduced && fine && window.innerWidth > 900 && (navigator.hardwareConcurrency || 4) >= 4 && (navigator.deviceMemory || 8) >= 4; }
+  function canDrift() { return false; /* movement switched off: mountains stay still, as before */ }
   function drawMtn() {
     var B = Math.round(28 * (parseFloat(getComputedStyle(document.documentElement).fontSize) / 16)), drift = canDrift();
     mtn.forEach(function (m) {
