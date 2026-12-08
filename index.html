@@ -324,6 +324,9 @@ img, canvas { max-width: 100%; }
 .slot { border: 3px solid var(--line); background: var(--ink-0); padding: 0.75rem 0.625rem; text-align: center; font-family: var(--title); font-weight: 600; font-size: 1.02rem; transition: transform 0.15s steps(2); }
 .slot:hover { border-color: var(--main); color: var(--main); transform: translateY(-3px); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.open-lbl { margin: 1.25rem 0 0.625rem; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.open-roles { list-style: none; padding: 0; margin: 0 0 1.75rem; }
+.open-roles span { color: var(--main); border-color: var(--line); }
 .chips span { font-size: 0.88rem; padding: 0.25rem 0.625rem; border: 2px solid var(--ink-2); background: var(--ink-0); }
 .kit > :last-child { margin-bottom: 0; }
 .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; }
@@ -586,6 +589,8 @@ html.lbo, html.lbo body { overflow: hidden; }
       <div class="rv">
         <p class="mono">Press start</p>
         <h2 id="contact-h">Have a project or a role in mind?</h2>
+        <p class="mono open-lbl">Open to roles as</p>
+        <ul class="chips open-roles" aria-label="Roles I am open to"><li><span>UI/UX Designer</span></li><li><span>UX Researcher</span></li><li><span>Interaction Designer</span></li><li><span>Information Architect</span></li><li><span>UX Writer / Content Designer</span></li><li><span>Visual Designer</span></li></ul>
         <a class="big-mail" id="mail" href="mailto:sahilsk29xyz@gmail.com">sahilsk29xyz@gmail.com</a>
         <div class="links">
           <button class="btn" id="copy" type="button">Copy email</button>
