@@ -709,6 +709,10 @@ html.lbo, html.lbo body { overflow: hidden; }
           '<p>Features were cut to five: content journeys, intent setup, completion states, progress tracking and bounded exploration.</p>' +
           '<p>The product philosophy is also clear about what Curixa is not. It is not anti-discovery. It keeps curiosity and removes only the passive drift that comes with it.</p>' +
           pair('<div class="mode"><span class="mono">Curixa is</span><b>Intentional</b><p>Mindful and completion-driven.</p></div>', '<div class="mode"><span class="mono">Curixa is not</span><b>Restrictive</b><p>Not anti-discovery, not against curiosity.</p></div>')],
+        ['Curation', 'How AI builds a finite journey',
+          '<p>The plan was to use AI to curate content. In the concept, it takes the intent you set, then searches, filters and sorts content into a playlist with a clear start and end. It also explains why each item is there and tracks your progress.</p>' +
+          '<p>The same filter applies across short videos, long videos, articles and curated text. It keeps only content that serves the intent, and leaves out unrelated material and anything unsuitable, such as 18+ content. This is what turns an open feed into a bounded one.</p>' +
+          callout('AI is used to remove noise, not to add more content.')],
         ['Structure', 'A five-step core flow',
           '<p>Set intention, generate a playlist, consume, reach completion, then continue or stop. The user stays in control at the end.</p>' + fig('cx-flow', 'Information architecture and user flows across Home, Explore, Saved and Journeys (click to enlarge)', 'wide')],
         ['Iteration', 'From wireframe to final',
@@ -719,7 +723,8 @@ html.lbo, html.lbo body { overflow: hidden; }
           system([['Ink', '#070506'], ['Surface', '#171411'], ['Raised', '#29201B'], ['Muted', '#534C47'], ['Cream', '#D9CFBF']], [['Cormorant Garamond', '\'Cormorant Garamond\', serif', 'Headings'], ['Manrope', 'Manrope, sans-serif', 'Body and UI']])],
         ['Impact', 'A better environment, not a restriction',
           '<p>Solving a behavioural problem is not about restricting users. It is about making a better environment. Curixa gives people intent, structure and a clear ending.</p>' +
-          '<p class="next-step"><span class="mono">Next step</span> Test whether finite playlists raise completion compared with an open feed.</p>']
+          '<p class="next-step"><span class="mono">Next step</span> Test whether finite playlists raise completion compared with an open feed.</p>' +
+          '<p class="next-step"><span class="mono">Next step</span> Refine shadows and tone within the existing theme for smoother, sharper visuals.</p>']
       ],
       pdf: 'assets/pdf/Curixa-Case-Study.pdf'
     },
@@ -737,17 +742,22 @@ html.lbo, html.lbo body { overflow: hidden; }
           callout('Everyday listeners meet EQ curves and manual settings with no guidance, so they accept poor sound.')],
         ['Key decision', 'Simplify first. Expose complexity when needed.',
           stats([['82', 'items at the start'], ['3', 'rounds of card sorting'], ['69', 'items in the final set']]) +
-          '<p>Card sorting showed that people think in activities such as music, movie and gaming, not in formats or EQ terms. Technical formats like MP3, WAV and FLAC were removed from the interface. So Smart Mode is the default, and Advanced EQ stays hidden until someone asks for it.</p>' +
+          '<p>Three rounds of card sorting grouped features by activity, such as music, movie and gaming, not by format or EQ terms. Technical formats like MP3, WAV and FLAC were removed from the interface. So Smart Mode is the default, and Advanced EQ stays hidden until someone asks for it.</p>' +
           fig('au-sketch1', 'Five screens explored on paper before the final design', 'wide')],
         ['Structure', 'Smart Optimization is home',
           '<p>The sitemap makes Smart Optimization the home screen and keeps Advanced as a secondary layer. Three paths run through the app:</p>' +
           ticks(['Effortless: open the app, auto-detect, "All Set".', 'Light tweak: re-test the sound and see the updated result.', 'Manual control: open Advanced, adjust the EQ, return home.']) +
           fig('au-sitemap', 'Sitemap, built from the card sorting results (click to enlarge)', 'tall')],
+        ['Concept', 'How auto-detection would work',
+          '<p>After discussions with my mentor, I shaped how Smart Mode could work. The app detects the connected device. It samples background noise through the microphone, so it can adapt to the room. A loopback check, where the app listens to its own output, lets it compare what is played with what is heard.</p>' +
+          ticks(['Device detected: headphones, earbuds, laptop or external speakers.', 'Noise sampled: indoor, outdoor or noisy surroundings.', 'Profile applied: a sound profile matched to both, ending in "All Set".', 'Re-test Sound: recalibrates on demand without opening Advanced.']) +
+          '<p>This is a design concept shown in a prototype. It is not a working audio engine.</p>'],
         ['Final design', 'Smart Mode by default, Advanced on request',
           fig('au-smart', 'Smart Mode: one detected device, one clear "All Set" state', 'wide') + fig('au-advanced', 'Advanced Mode: noise suppression, spatial audio and a 6-band equalizer', 'wide') +
           system([['Theme blue', '#4E9BFF'], ['Highlight', '#FAEEBF'], ['Deep navy', '#02071C'], ['Navy', '#05142E'], ['White', '#FFFFFF']], [['Inter', 'Inter, sans-serif', 'Titles: SemiBold · Body: Regular']], 'Theme blue and highlight are the brand colours; tints, shades and fades of them are used across the screens, with black and white.')],
         ['Impact', 'One tap, with control when you want it',
           stats([['1 tap', 'to optimise sound'], ['0', 'setup in Smart Mode']]) +
+          '<p>The prototype has not yet been usability-tested with real users, so the one-tap claim is a design goal, not a measured result.</p>' +
           '<p class="next-step"><span class="mono">Next step</span> Usability-test the "All Set" screen with first-time users to confirm one tap is enough.</p>']
       ],
       proto: PROTO_AURISYNC,
@@ -774,6 +784,10 @@ html.lbo, html.lbo body { overflow: hidden; }
           '<p>I benchmarked competing recipe apps and chose decision-first meal planning as the core feature: pick a meal by time, diet and the ingredients you have.</p>' + fig('ck-ia', 'Information architecture (click to enlarge)', 'wide')],
         ['Iteration', 'From paper sketch to screen',
           pair(fig('ck-sketch', 'Paper sketch of the home screen', 'ph wf'), fig('ck-home', 'Final home screen: "What to cook?"', 'ph'))],
+        ['Feedback', 'Where AI could help',
+          '<p>Community is part of the core idea. Topic groups, chef-led groups, Q&amp;A threads and direct messages give users a trusted place to ask when they are unsure. Research showed that people turn to family and YouTube first, so trust and reassurance matter.</p>' +
+          '<p>At the jury review I was asked how AI could fit. My answer was a search button that opens a help assistant. It would not run scripted questions and answers. It would answer a question in plain language and send the user to the right recipe, guide or community thread.</p>' +
+          callout('AI as a guide to the right answer, not a replacement for recipes or people.')],
         ['Final design', 'Cook with fewer decisions',
           phones([['ck-home', 'Home'], ['ck-meals', 'Meal types'], ['ck-recipe', 'Recipe'], ['ck-community', 'Community'], ['ck-cuisine', 'Cuisine']]) +
           system([['Peach', '#F4B183'], ['Sage', '#7FAF9B'], ['Blush', '#FFCFCF'], ['Cream', '#FFFCF9'], ['Brown', '#5C3323']], [['Poppins', 'Poppins, sans-serif', 'Titles: SemiBold · Body: Regular']], 'Peach, sage and blush are the brand colours; cream and brown support them.')],
