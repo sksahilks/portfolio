@@ -1111,29 +1111,53 @@ html.lbo, html.lbo body { overflow: hidden; }
     mtn.push({ cv: cv, wr: wr, top: top, peaks: peaks });
     document.getElementById('home').appendChild(wr);
   }
-  /* slow sideways drift only on desktop-class devices: a CSS transform on a pre-drawn canvas, no per-frame script */
-  function canDrift() { return false; /* movement switched off: mountains stay still, as before */ }
+  /* growing pixel mountains: columns rise from the page edge, the tip fades first; the old static profile is the height ceiling */
+  var mtAnim = !reduced, mtSeed = Math.random() * 100;
+  function mrnd(a, b, s) { var v = Math.sin(a * 127.1 + b * 311.7 + s * 74.7 + mtSeed) * 43758.5453; return v - Math.floor(v); }
   function drawMtn() {
-    var B = Math.round(28 * (parseFloat(getComputedStyle(document.documentElement).fontSize) / 16)), drift = canDrift();
-    mtn.forEach(function (m) {
-      var W = document.getElementById('home').clientWidth, cols = Math.ceil(W / B), rows = 9, c = m.cv, x = c.getContext('2d'), tiles = drift ? 2 : 1;
-      c.width = cols * B * tiles; c.height = rows * B; c.style.width = c.width + 'px'; m.wr.style.height = rows * B + 'px'; x.clearRect(0, 0, c.width, c.height);
+    var B = Math.round(28 * (parseFloat(getComputedStyle(document.documentElement).fontSize) / 16));
+    mtn.forEach(function (m, mi) {
+      var W = document.getElementById('home').clientWidth, cols = Math.ceil(W / B), rows = 9, c = m.cv;
+      c.width = cols * B; c.height = rows * B; c.style.width = c.width + 'px'; m.wr.style.height = rows * B + 'px'; c.style.animation = 'none';
+      m.B = B; m.cols = cols; m.rows = rows; m.hs = []; m.T = mi ? 22 : 18; m.s = mi + 1; m.ctx = c.getContext('2d');
       for (var i = 0; i < cols; i++) {
         var f = i / cols, best = 0.1;
         m.peaks.forEach(function (p) { var dd = Math.abs(f - p[0]); dd = Math.min(dd, 1 - dd); best = Math.max(best, p[1] - dd * 4 * p[2]); });
-        var h = Math.max(1, Math.round(best * rows));
-        for (var r = 0; r < h; r++) {
-          var d = r / h, y = m.top ? r * B : c.height - (r + 1) * B;
-          x.fillStyle = 'rgba(' + Math.round(MN[0] + (FAR[0] - MN[0]) * d) + ',' + Math.round(MN[1] + (FAR[1] - MN[1]) * d) + ',' + Math.round(MN[2] + (FAR[2] - MN[2]) * d) + ',' + (0.18 - d * 0.1).toFixed(3) + ')';
-          for (var t = 0; t < tiles; t++) x.fillRect((i + t * cols) * B, y, B, B);
+        m.hs.push(Math.max(1, Math.round(best * rows)));
+      }
+    });
+    paintMtn(performance.now());
+  }
+  function paintMtn(now) {
+    mtn.forEach(function (m) {
+      var x = m.ctx, B = m.B, H = m.rows * B; x.clearRect(0, 0, m.cols * B, H);
+      for (var i = 0; i < m.cols; i++) {
+        var h = m.hs[i], tgt = h, u = 0, k = 0;
+        if (mtAnim) {
+          var tt = now / 1000 / m.T + (i / m.cols) * 0.5 + mrnd(i, 99, m.s) * 0.12; k = Math.floor(tt); u = tt - k;
+          tgt = Math.max(1, Math.round(h * (0.3 + 0.7 * (0.7 * mrnd(Math.floor(i / 6), k, m.s) + 0.3 * mrnd(i, k, m.s)))));
+        }
+        for (var r = 0; r < tgt; r++) {
+          var al = 1;
+          if (mtAnim) {
+            var q = r / tgt, ap = 0.5 * q, fs = ap + 0.1 + (1 - q) * 0.4;
+            al = u < ap ? 0 : u < fs ? 1 : Math.max(0, 1 - (u - fs) / 0.2); al = Math.ceil(al * 4) / 4;
+            if (al <= 0) continue;
+          }
+          var d = r / h, y = m.top ? r * B : H - (r + 1) * B;
+          x.fillStyle = 'rgba(' + Math.round(MN[0] + (FAR[0] - MN[0]) * d) + ',' + Math.round(MN[1] + (FAR[1] - MN[1]) * d) + ',' + Math.round(MN[2] + (FAR[2] - MN[2]) * d) + ',' + ((0.18 - d * 0.1) * al).toFixed(3) + ')';
+          x.fillRect(i * B, y, B, B);
         }
       }
-      c.style.setProperty('--tw', cols * B + 'px');
-      c.style.animation = drift ? 'mtd ' + (cols * 2.4) + 's steps(' + cols + ') infinite' + (m.top ? '' : ' reverse') : 'none';
     });
   }
   mkMtn(true); mkMtn(false); drawMtn();
   window.addEventListener('resize', drawMtn);
+  if (mtAnim) {
+    var mtOn = true, mtLast = 0, mtGap = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4 ? 120 : 80;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { mtOn = e[0].isIntersecting; }, { rootMargin: '80px' }).observe(document.getElementById('home'));
+    (function mtLoop(t) { if (mtOn && !document.hidden && t - mtLast > mtGap) { mtLast = t; paintMtn(t); } requestAnimationFrame(mtLoop); })(0);
+  }
 
   /* ---------- scroll pixels: a few pixels in the side gutters follow the scroll, then rest ---------- */
   if (!reduced) {
