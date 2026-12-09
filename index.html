@@ -327,6 +327,37 @@ img, canvas { max-width: 100%; }
 .open-lbl { margin: 1.25rem 0 0.625rem; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .open-roles { list-style: none; padding: 0; margin: 0 0 1.75rem; }
 .open-roles span { color: var(--main); border-color: var(--line); }
+/* quick message: one question at a time */
+.qm { max-width: 40rem; padding: clamp(1.1rem, 3vw, 1.75rem); margin: 1.5rem 0 2rem; }
+.qm-k { margin: 0 0 0.875rem; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--main); }
+.qm-k span { color: var(--muted); margin-left: 0.5rem; letter-spacing: 0.08em; white-space: nowrap; }
+@media (max-width: 34rem) { .qm-k span { display: block; margin: 0.35rem 0 0; } }
+.qm-bar { display: flex; gap: 0.375rem; margin-bottom: 0.875rem; }
+.qm-bar i { flex: 1; height: 0.375rem; background: var(--ink-2); }
+.qm-bar i.on { background: var(--main); box-shadow: 0.1875rem 0.1875rem 0 var(--amber); }
+.qm-step { margin: 0 0 0.375rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.qm h3 { margin: 0 0 1.125rem; font-family: var(--title); font-weight: 700; font-size: clamp(1.3rem, 3.4vw, 1.75rem); line-height: 1.15; outline: none; }
+.qm-body.in { animation: qmin 0.22s steps(4) 1; }
+@keyframes qmin { from { opacity: 0; transform: translateX(0.75rem); } to { opacity: 1; transform: none; } }
+.qm-opts { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+@media (min-width: 34rem) { .qm-opts { grid-template-columns: 1fr 1fr; } }
+.qm-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 3.5rem; padding: 0.75rem 1rem; border: 0; cursor: pointer; text-align: left; font-family: var(--title); font-weight: 700; font-size: 1rem; color: var(--cream); background: var(--ink-0); box-shadow: inset 0 0 0 3px var(--line), 0.25rem 0.25rem 0 var(--ink-2); -webkit-tap-highlight-color: transparent; transition: transform 0.08s steps(2), box-shadow 0.08s steps(2); }
+.qm-opt::after { content: "\2192"; color: var(--main); opacity: 0; transition: opacity 0.1s steps(2); }
+.qm-opt:hover, .qm-opt:focus-visible { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 3px var(--main), 0.375rem 0.375rem 0 var(--ink-2); }
+.qm-opt:hover::after, .qm-opt:focus-visible::after { opacity: 1; }
+.qm-opt:active { transform: translate(3px, 3px); box-shadow: inset 0 0 0 3px var(--main), 0 0 0 var(--ink-2); }
+.qm-opt.on { background: var(--main); color: var(--ink-0); box-shadow: inset 0 0 0 3px var(--main), 0.25rem 0.25rem 0 var(--amber); }
+.qm-opt.on::after { opacity: 1; color: var(--ink-0); }
+.qm label { display: block; margin: 0 0 0.375rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-family: var(--mono); }
+.qm input, .qm textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--cream); background: var(--ink-0); border: 0; padding: 0.8rem 1rem; box-shadow: inset 0 0 0 3px var(--line); margin-bottom: 1rem; border-radius: 0; }
+.qm textarea { min-height: 11rem; resize: vertical; line-height: 1.5; }
+.qm input:focus, .qm textarea:focus { outline: none; box-shadow: inset 0 0 0 3px var(--main); }
+.qm-err { margin: -0.5rem 0 1rem; color: var(--glitch); font-size: 0.9rem; }
+.qm-act { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 0.25rem; }
+.qm-note { margin: 1rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.qm-back { margin-top: 1.125rem; padding: 0.5rem 0; background: none; border: 0; cursor: pointer; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.qm-back:hover, .qm-back:focus-visible { color: var(--main); }
+@media (prefers-reduced-motion: reduce) { .qm-body.in { animation: none; } .qm-opt, .qm-opt::after { transition: none; } }
 .chips span { font-size: 0.88rem; padding: 0.25rem 0.625rem; border: 2px solid var(--ink-2); background: var(--ink-0); }
 .kit > :last-child { margin-bottom: 0; }
 .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; }
@@ -591,6 +622,15 @@ html.lbo, html.lbo body { overflow: hidden; }
         <h2 id="contact-h">Have a project or a role in mind?</h2>
         <p class="mono open-lbl">Open to roles as</p>
         <ul class="chips open-roles" aria-label="Roles I am open to"><li><span>UI/UX Designer</span></li><li><span>UX Researcher</span></li><li><span>Interaction Designer</span></li><li><span>Information Architect</span></li><li><span>UX Writer / Content Designer</span></li><li><span>Visual Designer</span></li><li><span>Graphic Designer</span></li><li><span>Video Editor</span></li></ul>
+        <div class="qm pbox" id="qm" role="group" aria-labelledby="qm-t">
+          <p class="mono qm-k">Quick message <span>takes about 10 seconds</span></p>
+          <div class="qm-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
+          <p class="mono qm-step" id="qm-step">Step 1 of 3</p>
+          <h3 id="qm-t" tabindex="-1">What brings you here?</h3>
+          <div class="qm-body" id="qm-body"></div>
+          <button type="button" class="qm-back mono" id="qm-back" hidden>&#8592; Back</button>
+        </div>
+        <p class="mono open-lbl">Or reach me directly</p>
         <a class="big-mail" id="mail" href="mailto:sahilsk29xyz@gmail.com">sahilsk29xyz@gmail.com</a>
         <div class="links">
           <button class="btn" id="copy" type="button">Copy email</button>
@@ -1364,6 +1404,88 @@ html.lbo, html.lbo body { overflow: hidden; }
     document.addEventListener('click', function (e) { if (d.classList.contains('open') && !d.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.classList.contains('open')) { set(false); b.focus(); } });
     window.addEventListener('hashchange', function () { set(false); });
+  })();
+
+  /* ---------- quick message: three questions, then a ready-to-send email ---------- */
+  (function quickMsg() {
+    var root = document.getElementById('qm'); if (!root) return;
+    var body = document.getElementById('qm-body'), title = document.getElementById('qm-t'), stepEl = document.getElementById('qm-step'),
+      bar = root.querySelector('.qm-bar'), segs = bar.children, back = document.getElementById('qm-back');
+    var TO = 'sahilsk29xyz@gmail.com', st = { intent: '', area: '', name: '', co: '' }, cur = 0;
+    var Q = [
+      { k: 'intent', q: 'What brings you here?', o: ['Hiring for a role', 'A freelance project', 'A collaboration', 'Just saying hi'] },
+      { k: 'area', q: 'Which area fits best?', o: ['UX / product design', 'Research, IA or content', 'Visual, graphic or video', 'Not sure yet'] }
+    ];
+    function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+    function mark(n) { for (var j = 0; j < segs.length; j++) segs[j].classList.toggle('on', j < n); bar.setAttribute('aria-valuenow', n); bar.setAttribute('aria-label', 'Step ' + n + ' of 3'); }
+    function sentence() {
+      var a = st.area && st.area !== 'Not sure yet' ? ' (' + st.area.replace(/^(\w)/, function (m) { return m.toLowerCase(); }) + ')' : '';
+      if (st.intent === 'Hiring for a role') return "I'm hiring and I'd like to talk to you about a role" + a + '.';
+      if (st.intent === 'A freelance project') return "I have a freelance project" + a + " I'd like to discuss.";
+      if (st.intent === 'A collaboration') return "I'd like to collaborate with you" + a + '.';
+      return 'I just wanted to say hi after seeing your portfolio.';
+    }
+    function subject() { return 'Portfolio enquiry: ' + st.intent; }
+    function draft() { return 'Hi Sahil,\n\nI\'m ' + st.name + (st.co ? ' from ' + st.co : '') + '. ' + sentence() + '\n\nA bit more detail:\n\n\n\nThanks,\n' + st.name; }
+    function enc(s) { return encodeURIComponent(s).replace(/%0A/g, '%0D%0A'); }
+    function go(n) {
+      cur = n; body.textContent = ''; body.classList.remove('in'); void body.offsetWidth; body.classList.add('in');
+      back.hidden = n === 0; mark(Math.min(n + 1, 3));
+      if (n < 2) { stepEl.textContent = 'Step ' + (n + 1) + ' of 3'; title.textContent = Q[n].q; opts(n); }
+      else if (n === 2) { stepEl.textContent = 'Step 3 of 3'; title.textContent = 'Who should I reply to?'; who(); }
+      else { stepEl.textContent = 'All set'; title.textContent = 'Your message is ready'; ready(); }
+    }
+    function opts(n) {
+      var g = el('div', 'qm-opts'), q = Q[n];
+      q.o.forEach(function (o) {
+        var b = el('button', 'qm-opt' + (st[q.k] === o ? ' on' : ''), o); b.type = 'button';
+        b.addEventListener('click', function () {
+          st[q.k] = o; Array.prototype.forEach.call(g.children, function (c) { c.classList.remove('on'); }); b.classList.add('on');
+          setTimeout(function () { go(n + 1); title.focus({ preventScroll: true }); }, 220);
+        });
+        g.appendChild(b);
+      });
+      body.appendChild(g);
+    }
+    function who() {
+      var f = el('form'); f.noValidate = true;
+      var l1 = el('label', null, 'Your name'); l1.setAttribute('for', 'qm-name');
+      var i1 = el('input'); i1.id = 'qm-name'; i1.type = 'text'; i1.autocomplete = 'name'; i1.value = st.name; i1.maxLength = 80;
+      var l2 = el('label', null, 'Company or team (optional)'); l2.setAttribute('for', 'qm-co');
+      var i2 = el('input'); i2.id = 'qm-co'; i2.type = 'text'; i2.autocomplete = 'organization'; i2.value = st.co; i2.maxLength = 80;
+      var err = el('p', 'qm-err'); err.setAttribute('role', 'alert');
+      var sb = el('button', 'btn', 'Prepare my message →'); sb.type = 'submit';
+      f.append(l1, i1, l2, i2, err, sb);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); var v = i1.value.trim();
+        if (!v) { err.textContent = 'Please add your name so I know who to reply to.'; i1.setAttribute('aria-invalid', 'true'); i1.focus(); return; }
+        st.name = v; st.co = i2.value.trim(); go(3); title.focus({ preventScroll: true });
+      });
+      body.appendChild(f);
+    }
+    function ready() {
+      var ta = el('textarea'); ta.id = 'qm-msg'; ta.value = draft(); ta.setAttribute('aria-label', 'Your message. You can edit it before sending.');
+      var act = el('div', 'qm-act');
+      var a1 = el('a', 'btn', 'Open in email app'), a2 = el('a', 'btn ghost', 'Open in Gmail ↗'), cp = el('button', 'btn ghost', 'Copy message'); cp.type = 'button';
+      a2.target = '_blank'; a2.rel = 'noopener';
+      function links() {
+        var b = ta.value;
+        a1.href = 'mailto:' + TO + '?subject=' + enc(subject()) + '&body=' + enc(b);
+        a2.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) + '&su=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(b);
+      }
+      links(); ta.addEventListener('input', links);
+      cp.addEventListener('click', function () {
+        var txt = 'To: ' + TO + '\nSubject: ' + subject() + '\n\n' + ta.value;
+        var done = function () { cp.textContent = 'Copied ✓'; setTimeout(function () { cp.textContent = 'Copy message'; }, 1800); };
+        var fb = function () { ta.select(); };
+        try { navigator.clipboard.writeText(txt).then(done, fb); } catch (e) { fb(); }
+      });
+      act.append(a1, a2, cp);
+      var note = el('p', 'qm-note', 'This opens your own email with the message filled in. Nothing is sent until you press send. Add any details above first.');
+      body.append(ta, act, note);
+    }
+    back.addEventListener('click', function () { go(Math.max(0, cur - 1)); title.focus({ preventScroll: true }); });
+    go(0);
   })();
 
   /* ---------- copy email ---------- */
