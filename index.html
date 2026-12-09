@@ -690,8 +690,8 @@ html.lbo, html.lbo body { overflow: hidden; }
       head: 'A learning app where you set an intent, get a finite journey, and reach a clear end.',
       short: 'A learning app that replaces endless scrolling with finite, intent-led journeys.',
       tags: ['Concept lead', 'User research', 'UX strategy'],
-      meta: [['Role', 'Research, UX strategy, ideation'], ['Team', '3 designers'], ['When', 'Apr to May 2026, 5 weeks'], ['Mentor', 'B. Karthick']],
-      glance: [['Problem', 'Students learning on YouTube get fragmented journeys. Recommendations pull attention away, and nothing marks progress or an end.'], ['Solution', 'You set an intent. Curixa builds a finite playlist with structure, progress and a clear stopping point.'], ['Result', 'A high-fidelity mobile concept covering the full flow, from setting an intent to completing a journey.']],
+      meta: [['Role', 'Research, UX strategy, ideation'], ['Team', '3 designers: Rithik Manuel, Goury Nanda V and me'], ['When', 'Apr to May 2026, 5 weeks'], ['Mentor', 'B. Karthick']],
+      glance: [['Problem', 'Students learning on YouTube get fragmented journeys. Recommendations pull attention away, and nothing marks progress or an end.'], ['Solution', 'You set an intent. Curixa builds a finite playlist with structure, progress and a clear stopping point.'], ['Result', 'A high-fidelity mobile concept: two modes, five core features, and a full flow from setting an intent to finishing a journey.']],
       mine: 'I led the concept, problem framing and research, shaped the product strategy, and guided the UI layout.',
       secs: [
         ['Problem and research', 'Students need structure, not less content',
@@ -699,13 +699,20 @@ html.lbo, html.lbo body { overflow: hidden; }
           '<p>Secondary research put average social media use at about 2.5 hours a day, with only about 1 in 3 posts carrying real learning value.</p>' +
           ticks(['Passive scrolling starts after recommended content.', 'Learners switch between platforms for the same topic.', 'Information overload hurts focus.']) +
           callout('People prefer guidance over restriction. Learners get fragmented journeys because recommendations pull attention away and nothing marks an end.')],
+        ['Define', 'The problem I designed around',
+          '<p>Young learners and self-driven users who rely on YouTube for skill development get fragmented, inconsistent journeys. Recommendations pull them away, and nothing gives their learning continuity. So they struggle to make focused progress toward their goals.</p>' +
+          '<p>Four of the six How Might We questions shaped the direction:</p>' +
+          ticks(['How might we reduce the effort of searching across platforms for the same topic?', 'How might we help users discover interest-based content on purpose, not by random encounter?', 'How might we support short, purposeful sessions that respect time and attention?', 'How might we align recommendations with personal goals, not generic interests?'])],
         ['Key decision', 'One mode became two',
           '<p>Comparing YouTube, Instagram and Duolingo showed that no platform offers bounded, goal-oriented discovery. So Curixa has Structured Learning for goals and Bounded Exploration for curiosity. Both are finite, and both start from the intent you set.</p>' +
           pair('<div class="mode"><span class="mono">Mode 1</span><b>Structured Learning</b><p>Skill-building, goal-oriented, with a clear completion.</p></div>', '<div class="mode"><span class="mono">Mode 2</span><b>Bounded Exploration</b><p>Curiosity-driven, flexible and finite.</p></div>') +
-          '<p>Features were cut to five: content journeys, intent setup, completion states, progress tracking and bounded exploration.</p>'],
+          '<p>Features were cut to five: content journeys, intent setup, completion states, progress tracking and bounded exploration.</p>' +
+          '<p>The product philosophy is also clear about what Curixa is not. It is not anti-discovery. It keeps curiosity and removes only the passive drift that comes with it.</p>' +
+          pair('<div class="mode"><span class="mono">Curixa is</span><b>Intentional</b><p>Mindful and completion-driven.</p></div>', '<div class="mode"><span class="mono">Curixa is not</span><b>Restrictive</b><p>Not anti-discovery, not against curiosity.</p></div>')],
         ['Structure', 'A five-step core flow',
           '<p>Set intention, generate a playlist, consume, reach completion, then continue or stop. The user stays in control at the end.</p>' + fig('cx-flow', 'Information architecture and user flows across Home, Explore, Saved and Journeys (click to enlarge)', 'wide')],
         ['Iteration', 'From wireframe to final',
+          '<p>Screens were refined in rounds. The home screen went through four iterations, setting up a journey four, and curating a journey three. The playlist, player and overview screens each had a second pass.</p>' +
           pair(fig('cx-lofi-build', 'Wireframe: building the tailored journey', 'ph wf'), fig('cx-new', 'Final: the journey is built from your intent', 'ph'))],
         ['Final design', 'Set an intent, finish a journey',
           phones([['cx-home', 'Home'], ['cx-new', 'Set an intent'], ['cx-playlist', 'Playlist'], ['cx-player', 'Player'], ['cx-done', 'Completion'], ['cx-explore', 'Explore']]) +
