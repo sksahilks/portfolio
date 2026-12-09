@@ -1419,7 +1419,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
     function mark(n) { for (var j = 0; j < segs.length; j++) segs[j].classList.toggle('on', j < n); bar.setAttribute('aria-valuenow', n); bar.setAttribute('aria-label', 'Step ' + n + ' of 3'); }
     function sentence() {
-      var a = st.area && st.area !== 'Not sure yet' ? ' (' + st.area.replace(/^(\w)/, function (m) { return m.toLowerCase(); }) + ')' : '';
+      var a = st.area && st.area !== 'Not sure yet' ? ' (' + st.area.replace(/^([A-Z])(?=[a-z])/, function (m) { return m.toLowerCase(); }) + ')' : '';
       if (st.intent === 'Hiring for a role') return "I'm hiring and I'd like to talk to you about a role" + a + '.';
       if (st.intent === 'A freelance project') return "I have a freelance project" + a + " I'd like to discuss.";
       if (st.intent === 'A collaboration') return "I'd like to collaborate with you" + a + '.';
