@@ -1228,6 +1228,57 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (clicks.length >= 4) spamArmed = true;
     });
     function sn(v) { return Math.round(v / U) * U; }
+    /* ---- sleepy pixel robot: the cursor box wakes up after click spam, hops, looks around, glitches out and falls asleep as the box again ---- */
+    var robot = null, RLOOKS = [[-3, -1.5], [3, 0], [3, 1.5], [0, -1.5], [-3, 1.5], [0, 1.5], [0, 0], [3, -1.5]];
+    var RT = { box: 0.12, hop0: 0.88, hop1: 1.12, look0: 1.2, per: 0.78, nLook: 5, glitch: 4.95, sleep: 5.4, end: 5.85 };
+    function startRobot(now) {
+      var seq = [[-3, 0]], last = -1;
+      for (var i = 1; i < RT.nLook; i++) { var n; do { n = (Math.random() * RLOOKS.length) | 0; } while (n === last || RLOOKS[n] === seq[i - 1]); seq.push(RLOOKS[n]); last = n; }
+      robot = { t0: now, last: now, ex: 0, ey: 0, seq: seq };
+    }
+    function spr(s, k, w) { return s <= 0 ? 0 : 1 - Math.exp(-k * s) * Math.cos(w * s); }
+    var RP = [[3, 0, 1, 1, 'm'], [0, 1, 7, 5, 'm'], [1, 6, 5, 2, 'm'], [0, 6, 1, 2, 'm'], [6, 6, 1, 2, 'm'], [1, 8, 2, 1, 'm'], [4, 8, 2, 1, 'm']];
+    function drawRobot(now) {
+      var t = (now - robot.t0) / 1000, dt = Math.min(0.05, (now - robot.last) / 1000); robot.last = now;
+      if (t >= RT.end) { robot = null; return false; }
+      var pal = document.documentElement.getAttribute('data-pal'), eyeC = (pal === 'a' || pal === 'b' || pal === 'c') ? C.amber : C.tint;
+      if (t < RT.box || t > RT.sleep + 0.42) {
+        var sh = t < RT.box ? ((Math.random() * 3) | 0) - 1 : 0, bx = Math.round(mx - 4.5) + sh, by = Math.round(my - 4.5);
+        cx.fillStyle = C.ink0; cx.fillRect(bx - 2, by - 2, 13, 13); cx.fillStyle = C.main; cx.fillRect(bx, by, 9, 9); return true;
+      }
+      var f, sq = 0, dy = 0, look = -1, lt = 0;
+      if (t < RT.sleep) { f = 0.43 + 0.57 * spr(t - RT.box, 6, 16); } else { f = 1 - 0.57 * spr(t - RT.sleep, 7, 14); }
+      if (t >= RT.hop0 && t < RT.hop1) dy = -Math.round(Math.sin(Math.PI * (t - RT.hop0) / (RT.hop1 - RT.hop0)) * 8);
+      if (t >= RT.hop1 && t < RT.hop1 + 0.5) { var d1 = t - RT.hop1; sq += 0.16 * Math.exp(-9 * d1) * Math.cos(24 * d1); }
+      if (t >= RT.look0 && t < RT.glitch) { look = Math.min(RT.nLook - 1, Math.floor((t - RT.look0) / RT.per)); lt = t - RT.look0 - look * RT.per; sq += 0.07 * Math.exp(-8 * lt) * Math.cos(20 * lt); }
+      var sx = f * (1 + sq), sy = f * (1 - sq), left = mx - 3.5 * U * sx, top = my - 4.5 * U * sy + dy;
+      var tx = 0, ty = 0;
+      if (look >= 0) { tx = robot.seq[look][0]; ty = robot.seq[look][1]; }
+      var ke = 1 - Math.exp(-dt * 16); robot.ex += (tx - robot.ex) * ke; robot.ey += (ty - robot.ey) * ke;
+      var wob = t > RT.hop1 ? Math.round(Math.sin(t * 5) * 1.5) : 0;
+      function R(c, r, w, h, col, ex, ox, oy) {
+        var x1 = Math.round(left + c * U * sx) + (ox || 0), y1 = Math.round(top + r * U * sy) + (oy || 0), x2 = Math.round(left + (c + w) * U * sx) + (ox || 0), y2 = Math.round(top + (r + h) * U * sy) + (oy || 0), e = ex || 0;
+        cx.fillStyle = col; cx.fillRect(x1 - e, y1 - e, x2 - x1 + e * 2, y2 - y1 + e * 2);
+      }
+      var gl = t >= RT.glitch && t < RT.sleep, gj = 0;
+      if (gl) {
+        gj = ((Math.random() * 5) | 0) - 2;
+        RP.forEach(function (q) { R(q[0], q[1], q[2], q[3], C.glitch, 0, -6 + gj, 0); R(q[0], q[1], q[2], q[3], C.tint, 0, 6 - gj, gj); });
+        if (Math.random() < 0.3) return true;
+      }
+      RP.forEach(function (q) { R(q[0], q[1], q[2], q[3], C.ink0, 2, gj * 2, 0); });
+      RP.forEach(function (q, i) { R(q[0], q[1], q[2], q[3], C.main, 0, gj * 2 + (i === 0 ? wob : 0), 0); });
+      R(1, 2, 5, 3, C.ink0, 0, gj * 2, 0);
+      if (t > 0.5) {
+        var closed = t < 0.58 || (t > 1.1 && t < 1.18) || (look >= 0 && lt < 0.07 && look % 2 === 1) || t >= RT.glitch, ew = Math.max(1, Math.round(U * sx));
+        [2, 4].forEach(function (col) {
+          var exx = Math.round(left + (col * U + robot.ex) * sx) + gj * 2, ey0 = top + (2 * U + 1.5 + robot.ey) * sy;
+          if (closed) cx.fillStyle = eyeC, cx.fillRect(exx, Math.round(ey0 + 2 * U * sy * 0.5 - 1), ew, 2);
+          else cx.fillStyle = eyeC, cx.fillRect(exx, Math.round(ey0), ew, Math.max(2, Math.round(2 * U * sy)));
+        });
+      }
+      return true;
+    }
     (function frame(now) {
       cx.clearRect(0, 0, cv.width, cv.height);
       if (mx > -50) { var sg = cx.createRadialGradient(mx, my, 0, mx, my, 24); sg.addColorStop(0, 'rgba(' + RGB.main + ',0.16)'); sg.addColorStop(1, 'rgba(' + RGB.main + ',0)'); cx.fillStyle = sg; cx.fillRect(mx - 24, my - 24, 48, 48); }
@@ -1244,7 +1295,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         cx.globalAlpha = 1 - ba; cx.fillStyle = k % 2 ? C.glitch : C.main; cx.fillRect(sn(bt.x + bt.vx * age * 6) - 3, sn(bt.y + bt.vy * age * 6) - 3, bs, bs);
       }
       cx.globalAlpha = 1;
-      if (spamArmed && now - lastClick > 400) { glitchUntil = now + 480; spamArmed = false; clicks = []; }
+      if (spamArmed && now - lastClick > 400) { if (!robot) startRobot(now); else robot.t0 = Math.max(robot.t0, now - 1500); spamArmed = false; clicks = []; }
       var S = hot ? 12 : 9, tx0 = Math.round(mx - S / 2), ty0 = Math.round(my - S / 2), tgt = { x: tx0, y: ty0, w: S, h: S };
       if (hotEl) {
         var fr = hotEl.getBoundingClientRect();
@@ -1253,7 +1304,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       }
       if (cr.w < 0) cr = { x: tgt.x, y: tgt.y, w: tgt.w, h: tgt.h };
       var k = hotEl ? 0.3 : 0.45; cr.x += (tgt.x - cr.x) * k; cr.y += (tgt.y - cr.y) * k; cr.w += (tgt.w - cr.w) * k; cr.h += (tgt.h - cr.h) * k;
-      if (mx > -50) {
+      if (mx > -50 && robot && drawRobot(now)) { /* robot is drawn */ } else if (mx > -50) {
         var framed = hotEl || Math.abs(cr.w - S) > 2 || Math.abs(cr.h - S) > 2;
         if (framed) {
           var fx0 = Math.round(cr.x), fy0 = Math.round(cr.y), fw = Math.round(cr.w), fh = Math.round(cr.h), t3 = 3;
