@@ -255,7 +255,7 @@ img, canvas { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .role .caret { display: none; } }
 .lede { max-width: 46ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 1.75rem; }
 .cta { display: flex; gap: 1.125rem; flex-wrap: wrap; }
-.card-id { padding: 1.125rem 1.25rem; align-self: end; }
+.card-id { padding: 1.125rem 1.25rem; align-self: end; border-color: var(--main); }
 .card-id h2 { margin: 0 0 0.75rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--main); text-transform: uppercase; display: flex; justify-content: space-between; }
 .card-id dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.375rem 1rem; font-size: 0.92rem; }
 .card-id dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
@@ -498,13 +498,14 @@ html.lbo, html.lbo body { overflow: hidden; }
 /* player card: hover reveals a photo that builds from the bottom up (fast in, slow settle), and drains away the same way */
 @media (hover: hover) and (pointer: fine) {
   .card-id { position: relative; }
-  .pimg { position: absolute; left: 0; bottom: calc(100% + 1.5rem); z-index: 6; width: 11.5rem; aspect-ratio: 1; pointer-events: none; overflow: hidden; background: var(--ink-0); border: var(--u) solid var(--line); box-shadow: var(--u) var(--u) 0 var(--ink-0), calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--line); clip-path: inset(100% 0 0 0); transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.84, 0); }
+  .pimg { position: absolute; left: 0; bottom: calc(100% + 1.5rem); z-index: 6; width: 11.5rem; aspect-ratio: 1; pointer-events: none; overflow: hidden; background: var(--ink-0); border: var(--u) solid var(--main); animation: pflick 3.2s steps(1, end) infinite; box-shadow: var(--u) var(--u) 0 var(--ink-0), calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--line); clip-path: inset(100% 0 0 0); transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.84, 0); }
   .pimg img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(0.92); }
   .pimg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(var(--main-rgb)); mix-blend-mode: multiply; opacity: 0.88; }
   .pimg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.26) 0 1px, transparent 1px 3px); }
   .card-id:hover .pimg, .card-id:focus-within .pimg { clip-path: inset(0); transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
 }
-@media (prefers-reduced-motion: reduce) { .pimg { transition: none !important; } }
+@keyframes pflick { 0%, 100% { border-color: var(--main); } 41% { border-color: rgb(var(--main-rgb) / 0.45); } 43% { border-color: var(--main); } 44% { border-color: rgb(var(--main-rgb) / 0.7); } 46% { border-color: var(--main); } 83% { border-color: rgb(var(--main-rgb) / 0.55); } 85% { border-color: var(--main); } }
+@media (prefers-reduced-motion: reduce) { .pimg { transition: none !important; animation: none !important; } }
 
 /* ===== CURSOR ===== */
 #cur { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; image-rendering: pixelated; }
@@ -1031,17 +1032,21 @@ html.lbo, html.lbo body { overflow: hidden; }
     paint();
     btn.addEventListener('click', function () { on = !on; try { localStorage.setItem('snd', on ? '1' : '0'); } catch (x) {} paint(); if (on) { blip(520, 520, 0.07, 0.04); blip(780, 780, 0.09, 0.04, 0.08); } });
     /* hover: one soft tick per entry. v2 (fuller, two-note) for the main controls, v1 (light) for the rest */
+    var thmT = 0, thmEl = document.getElementById('thm');
+    if (thmEl) { var arm = function () { thmT = performance.now(); }; thmEl.addEventListener('mouseenter', arm); thmEl.addEventListener('focusin', arm); }
     var lastH = 0, canHover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
     document.addEventListener('mouseover', function (e) {
       if (!on || !canHover || !e.target.closest) return;
-      var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp,.th,.chip,.qm-opt'); if (!t || t.id === 'snd') return;
+      var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp,.th,.chip,.qm-opt'); if (!t || t.id === 'snd' || t.closest('#shint')) return;
+      if (t.classList.contains('th') && performance.now() - thmT < 620) return; /* let the colour cards finish spreading first */
       if (t.contains(e.relatedTarget)) return;
       var n = performance.now(); if (n - lastH < 60) return; lastH = n;
-      if (t.closest('.hud-nav, .brand, #totop, #thm, #dock, #dockbtn')) { blip(420, 640, 0.05, 0.03); blip(840, 1050, 0.07, 0.03, 0.045); }
+      if (t.classList.contains('th')) blip(700, 820, 0.035, 0.018);
+      else if (t.closest('.hud-nav, .brand, #totop, #thm, #dock, #dockbtn')) { blip(420, 640, 0.05, 0.03); blip(840, 1050, 0.07, 0.03, 0.045); }
       else blip(700, 820, 0.035, 0.018);
     }, true);
     document.addEventListener('click', function (e) {
-      if (!on || !e.target.closest || e.target.closest('#snd')) return;
+      if (!on || !e.target.closest || e.target.closest('#snd, #shint')) return;
       var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp'); if (!t) return;
       var n = performance.now(); if (n - last < 50) return; last = n;
       if (t.classList.contains('sw')) blip(900, 1350, 0.07, 0.04); else if (t.hasAttribute('data-nav')) blip(330, 560, 0.1, 0.04); else blip(520, 760, 0.06, 0.04);
@@ -1303,7 +1308,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       var seq = [[-3, 0]], last = -1;
       for (var i = 1; i < RT.nLook; i++) { var n; do { n = (Math.random() * RLOOKS.length) | 0; } while (n === last || RLOOKS[n] === seq[i - 1]); seq.push(RLOOKS[n]); last = n; }
       var mood; do { mood = MOODS[(Math.random() * MOODS.length) | 0]; } while (mood === lastMood); lastMood = mood;
-      robot = { t0: now, last: now, ex: 0, ey: 0, seq: seq, mood: mood, es: 2.5 };
+      robot = { t0: now, last: now, ex: 0, ey: 0, seq: seq, mood: mood, es: 0.58 };
     }
     function spr(s, k, w) { return s <= 0 ? 0 : 1 - Math.exp(-k * s) * Math.cos(w * s); }
     /* body 9x9 cells (the pixel is the screen itself), antenna on top, no arms or legs. Eyes sit straight on the body. */
@@ -1314,13 +1319,10 @@ html.lbo, html.lbo body { overflow: hidden; }
       happy: [[1, 5], [2, 5], [3, 5], [1, 6], [3, 6], [1, 7], [3, 7], [5, 5], [6, 5], [7, 5], [5, 6], [7, 6], [5, 7], [7, 7]]
     };
     var MOODS = ['normal', 'angry', 'sad', 'happy', 'sleepy'], lastMood = 'normal';
-    function sleepH(te) { /* 3 open .. 0 shut. Close slowly, snap open, close slowly again, snap open */
-      if (te < 0) return 3;
-      if (te < 0.75) return 3 - Math.floor(te / 0.75 * 3.99);
-      if (te < 0.95) return 0;
-      if (te < 1.2) return 3;
-      if (te < 1.9) return 3 - Math.floor((te - 1.2) / 0.7 * 3.99);
-      if (te < 2.15) return 0;
+    function sleepH(te) { /* 3 open .. 0 shut. Close slowly, snap open, repeat */
+      var k = te % 1.7;
+      if (k < 1.0) return 3 - Math.floor(k / 1.0 * 3.99);
+      if (k < 1.2) return 0;
       return 3;
     }
     function drawRobot(now) {
@@ -1337,12 +1339,12 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (t >= RT.hop1 && t < RT.hop1 + 0.5) { var d1 = t - RT.hop1; sq += 0.16 * Math.exp(-9 * d1) * Math.cos(24 * d1); }
       if (t >= RT.look0 && t < RT.glitch) { look = Math.min(RT.nLook - 1, Math.floor((t - RT.look0) / RT.per)); lt = t - RT.look0 - look * RT.per; sq += 0.07 * Math.exp(-8 * lt) * Math.cos(20 * lt); }
       /* expression window */
-      var mood = robot.mood, es = robot.es, ee = es + (mood === 'sleepy' ? 2.4 : 1.7), em = mood !== 'normal' && t >= es && t < ee, te = t - es, shk = 0;
-      if (em && mood === 'angry') { shk = ((Math.random() * 3) | 0) - 1; }
-      if (em && mood === 'happy') { dy -= Math.round(Math.abs(Math.sin(te * 9)) * 4); }
+      var mood = robot.mood, es = robot.es, em = mood !== 'normal' && t >= es, te = t - es, shk = 0;
+      if (em && mood === 'angry' && t < RT.glitch && te % 1.9 < 0.35) { shk = ((Math.random() * 3) | 0) - 1; }
+      if (em && mood === 'happy' && t < RT.glitch && te % 2.1 < 0.7) { dy -= Math.round(Math.abs(Math.sin((te % 2.1) * 4.5)) * 4); }
       var sx = f * (1 + sq), sy = f * (1 - sq), left = mx - 4.5 * U * sx + shk, top = my - 6.5 * U * sy + dy;
       var tx = 0, ty = 0;
-      if (look >= 0 && !em) { tx = robot.seq[look][0]; ty = robot.seq[look][1]; }
+      if (look >= 0) { var lk = em ? 0.5 : 1; tx = robot.seq[look][0] * lk; ty = robot.seq[look][1] * lk; }
       var ke = 1 - Math.exp(-dt * 16); robot.ex += (tx - robot.ex) * ke; robot.ey += (ty - robot.ey) * ke;
       var wob = t > RT.hop1 ? Math.round(Math.sin(t * 5) * 1.5) : 0;
       function R(c, r, w, h, col, ex, ox, oy) {
@@ -1359,9 +1361,9 @@ html.lbo, html.lbo body { overflow: hidden; }
       RP.forEach(function (q, i) { R(q[0], q[1], q[2], q[3], C.main, 0, gj * 2 + (i === 0 ? wob : 0), 0); });
       if (t > 0.5) {
         var px = Math.round(robot.ex * sx) + gj * 2, py = Math.round(robot.ey * sy), cells = null;
-        var shut = t < 0.58 || (t > 1.1 && t < 1.18) || (look >= 0 && !em && lt < 0.07 && look % 2 === 1) || t >= RT.glitch;
+        var shut = t < 0.58 || (!em && ((t > 1.1 && t < 1.18) || (look >= 0 && lt < 0.07 && look % 2 === 1))) || (t >= RT.glitch && (!em || mood === 'sleepy'));
         if (shut) { R(3, 6, 1, 1, eyeC, 0, px, py + 1); R(5, 6, 1, 1, eyeC, 0, px, py + 1); }
-        else if (em && EYE[mood]) { EYE[mood].forEach(function (q) { R(q[0], q[1], 1, 1, eyeC, 0, gj * 2, 0); }); }
+        else if (em && EYE[mood]) { EYE[mood].forEach(function (q) { R(q[0], q[1], 1, 1, eyeC, 0, px, py); }); }
         else {
           var h = (em && mood === 'sleepy') ? sleepH(te) : 3;
           if (h === 0) { R(2, 7, 2, 1, eyeC, 0, px, py); R(5, 7, 2, 1, eyeC, 0, px, py); }
