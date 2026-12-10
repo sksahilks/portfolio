@@ -1030,6 +1030,16 @@ html.lbo, html.lbo body { overflow: hidden; }
     function paint() { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Sound effects on' : 'Sound effects off'); btn.title = on ? 'Sound on' : 'Sound off'; }
     paint();
     btn.addEventListener('click', function () { on = !on; try { localStorage.setItem('snd', on ? '1' : '0'); } catch (x) {} paint(); if (on) { blip(520, 520, 0.07, 0.04); blip(780, 780, 0.09, 0.04, 0.08); } });
+    /* hover: one soft tick per entry. v2 (fuller, two-note) for the main controls, v1 (light) for the rest */
+    var lastH = 0, canHover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    document.addEventListener('mouseover', function (e) {
+      if (!on || !canHover || !e.target.closest) return;
+      var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp,.th,.chip,.qm-opt'); if (!t || t.id === 'snd') return;
+      if (t.contains(e.relatedTarget)) return;
+      var n = performance.now(); if (n - lastH < 60) return; lastH = n;
+      if (t.closest('.hud-nav, .brand, #totop, #thm, #dock, #dockbtn')) { blip(420, 640, 0.05, 0.03); blip(840, 1050, 0.07, 0.03, 0.045); }
+      else blip(700, 820, 0.035, 0.018);
+    }, true);
     document.addEventListener('click', function (e) {
       if (!on || !e.target.closest || e.target.closest('#snd')) return;
       var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp'); if (!t) return;
