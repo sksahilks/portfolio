@@ -63,7 +63,7 @@ html[data-pal="c"] img[src$="/au.webp"] { background: #02071C; }
 html { scroll-behavior: smooth; background: var(--ink-0); }
 @media (min-width: 1600px) and (min-height: 900px) { html { font-size: min(1vw, calc(100vh / 56.25), 36px); } }
 body {
-  margin: 0; background: transparent; color: var(--cream);
+  margin: 0; background: var(--ink-0); color: var(--cream);
   font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
@@ -76,14 +76,6 @@ img, canvas { max-width: 100%; }
 
 /* background texture and scanlines */
 #home { position: relative; }
-/* hero backdrop: a faint, dotted light that drifts slowly. It is the lowest layer (above only the theme colour); mountains, name and content all sit over it. */
-.bgfx { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; -webkit-mask-image: radial-gradient(circle at 3px 3px, #000 1.5px, transparent 2.1px); mask-image: radial-gradient(circle at 3px 3px, #000 1.5px, transparent 2.1px); -webkit-mask-size: 6px 6px; mask-size: 6px 6px; }
-.bgfx i { position: absolute; left: -10%; top: -10%; width: 70%; height: 120%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--main-rgb), 0.3), rgba(var(--main-rgb), 0.1) 55%, transparent 100%); animation: bgd1 40s ease-in-out infinite alternate; will-change: transform; }
-.bgfx i + i { left: auto; right: -12%; top: 25%; width: 50%; height: 90%; background: radial-gradient(closest-side, rgba(var(--main-rgb), 0.18), transparent 100%); animation: bgd2 56s ease-in-out infinite alternate; }
-html[data-pal="c"] .bgfx { opacity: 0.55; }
-@keyframes bgd1 { 0% { transform: translate(-6%, 8%) scale(1); } 50% { transform: translate(22%, -10%) scale(1.12); } 100% { transform: translate(46%, 6%) scale(0.95); } }
-@keyframes bgd2 { 0% { transform: translate(8%, -6%) scale(1); } 100% { transform: translate(-42%, 12%) scale(1.1); } }
-@media (max-width: 900px), (hover: none), (prefers-reduced-motion: reduce) { .bgfx i { animation: none; } }
 .mtw { position: absolute; left: 0; width: 100%; overflow: hidden; pointer-events: none; z-index: 0; }
 .mtw.mt { top: 0; } .mtw.mb { bottom: 0; }
 .mtn { position: absolute; left: 0; top: 0; height: 100%; pointer-events: none; image-rendering: pixelated; will-change: transform; }
@@ -501,6 +493,17 @@ html.lbo, html.lbo body { overflow: hidden; }
 #lb-close { position: absolute; top: 1.125rem; right: 1.125rem; }
 @media (max-width: 900px) { .glance, .pair { grid-template-columns: minmax(0, 1fr); } .pair .fig.ph { max-width: 13.75rem; } }
 
+/* player card: hover reveals a photo that builds from the bottom up (fast in, slow settle), and drains away the same way */
+@media (hover: hover) and (pointer: fine) {
+  .card-id { position: relative; }
+  .pimg { position: absolute; left: 0; bottom: calc(100% + 1.5rem); z-index: 6; width: 11.5rem; aspect-ratio: 1; pointer-events: none; overflow: hidden; background: var(--ink-0); border: var(--u) solid var(--line); box-shadow: var(--u) var(--u) 0 var(--ink-0), calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--line); clip-path: inset(100% 0 0 0); transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.84, 0); }
+  .pimg img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(0.92); }
+  .pimg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(var(--main-rgb)); mix-blend-mode: multiply; opacity: 0.88; }
+  .pimg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.26) 0 1px, transparent 1px 3px); }
+  .card-id:hover .pimg, .card-id:focus-within .pimg { clip-path: inset(0); transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .pimg { transition: none !important; } }
+
 /* ===== CURSOR ===== */
 #cur { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; image-rendering: pixelated; }
 .has-cursor #cur { display: block; }
@@ -572,7 +575,6 @@ html.lbo, html.lbo body { overflow: hidden; }
 <!-- ============ HOME ============ -->
 <main id="home">
   <section class="hero scene-snap" id="top" data-scene="BOOT" data-n="01" aria-label="Introduction">
-    <div class="bgfx" aria-hidden="true"><i></i><i></i></div>
         <div class="wrap">
       <div>
         <p class="mono hello">Hi, I'm</p>
@@ -586,6 +588,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         </div>
       </div>
       <aside class="card-id pbox" aria-label="Quick facts">
+        <div class="pimg" aria-hidden="true"><img src="assets/me.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></div>
         <h2><span>Player 01</span><span class="live">Open to roles</span></h2>
         <dl>
           <dt>Name</dt><dd>Sahil S Kattimani</dd>
@@ -1250,7 +1253,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     var cv = document.getElementById('cur'), cx = cv.getContext('2d'), chip = document.getElementById('chip'), U = 3;
     function sizeCur() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
     sizeCur(); window.addEventListener('resize', sizeCur);
-    var cr = { x: 0, y: 0, w: -1, h: 0 }, hotEl = null, lightA = 0, lastMove = 0, mx = -100, my = -100, lx = -100, ly = -100, hasMoved = false, parts = [], bits = [], over = false, hot = false, splitUntil = 0, clicks = [], spamArmed = false, lastClick = 0, glitchUntil = 0;
+    var cr = { x: 0, y: 0, w: -1, h: 0 }, hotEl = null, lightA = 0, lastMove = 0, mx = -100, my = -100, lx = -100, ly = -100, hasMoved = false, parts = [], bits = [], over = false, hot = false, splitUntil = 0, hideCur = false, clicks = [], spamArmed = false, lastClick = 0, glitchUntil = 0;
     window.addEventListener('mousemove', function (e) {
       var dx = e.clientX - lx, dy = e.clientY - ly, dist = Math.hypot(dx, dy);
       if (!hasMoved) { lx = e.clientX; ly = e.clientY; hasMoved = true; dist = 0; }
@@ -1261,12 +1264,12 @@ html.lbo, html.lbo body { overflow: hidden; }
       }
       if (steps) { lx = e.clientX; ly = e.clientY; }
       mx = e.clientX; my = e.clientY; lastMove = performance.now();
-      var t = e.target; over = !!(t && t.closest && t.closest('[data-view]'));
+      var t = e.target; hideCur = !!(t && t.closest && t.closest('.card-id')); over = !!(t && t.closest && t.closest('[data-view]'));
       hot = !!(t && t.closest && t.closest('a,button,[data-view],.zoom,input,[role=tab],.sw,[role=link]'));
       hotEl = t && t.closest ? t.closest('.hud-nav a, .brand') : null;
       chip.classList.toggle('show', over); chip.style.left = mx + 'px'; chip.style.top = my + 'px';
     });
-    document.addEventListener('mouseleave', function () { mx = -100; my = -100; chip.classList.remove('show'); });
+    document.addEventListener('mouseleave', function () { mx = -100; my = -100; hideCur = false; chip.classList.remove('show'); });
     window.addEventListener('mousedown', function () {
       var now = performance.now(); splitUntil = now + 170;
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (d) { bits.push({ x: mx, y: my, vx: d[0] * 0.035, vy: d[1] * 0.035, t: now, life: 420 }); });
@@ -1327,7 +1330,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     }
     (function frame(now) {
       cx.clearRect(0, 0, cv.width, cv.height);
-      if (mx > -50) { var sg = cx.createRadialGradient(mx, my, 0, mx, my, 24); sg.addColorStop(0, 'rgba(' + RGB.main + ',0.16)'); sg.addColorStop(1, 'rgba(' + RGB.main + ',0)'); cx.fillStyle = sg; cx.fillRect(mx - 24, my - 24, 48, 48); }
+      if (mx > -50 && !hideCur) { var sg = cx.createRadialGradient(mx, my, 0, mx, my, 24); sg.addColorStop(0, 'rgba(' + RGB.main + ',0.16)'); sg.addColorStop(1, 'rgba(' + RGB.main + ',0)'); cx.fillStyle = sg; cx.fillRect(mx - 24, my - 24, 48, 48); }
       lightA += (((now - lastMove > 2000 && mx > -50) ? 1 : 0) - lightA) * 0.04;
       if (lightA > 0.01) { var lg = cx.createRadialGradient(mx, my, 0, mx, my, 190); lg.addColorStop(0, 'rgba(' + RGB.main + ',' + (0.14 * lightA) + ')'); lg.addColorStop(1, 'rgba(' + RGB.main + ',0)'); cx.fillStyle = lg; cx.fillRect(mx - 190, my - 190, 380, 380); }
       for (var i = parts.length - 1; i >= 0; i--) {
@@ -1350,7 +1353,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       }
       if (cr.w < 0) cr = { x: tgt.x, y: tgt.y, w: tgt.w, h: tgt.h };
       var k = hotEl ? 0.3 : 0.45; cr.x += (tgt.x - cr.x) * k; cr.y += (tgt.y - cr.y) * k; cr.w += (tgt.w - cr.w) * k; cr.h += (tgt.h - cr.h) * k;
-      if (mx > -50 && robot && drawRobot(now)) { /* robot is drawn */ } else if (mx > -50) {
+      if (hideCur) { /* over the player card: no cursor box, the trail still shows */ } else if (mx > -50 && robot && drawRobot(now)) { /* robot is drawn */ } else if (mx > -50) {
         var framed = hotEl || Math.abs(cr.w - S) > 2 || Math.abs(cr.h - S) > 2;
         if (framed) {
           var fx0 = Math.round(cr.x), fy0 = Math.round(cr.y), fw = Math.round(cr.w), fh = Math.round(cr.h), t3 = 3;
