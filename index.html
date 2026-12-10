@@ -63,7 +63,7 @@ html[data-pal="c"] img[src$="/au.webp"] { background: #02071C; }
 html { scroll-behavior: smooth; background: var(--ink-0); }
 @media (min-width: 1600px) and (min-height: 900px) { html { font-size: min(1vw, calc(100vh / 56.25), 36px); } }
 body {
-  margin: 0; background: var(--ink-0); color: var(--cream);
+  margin: 0; background: transparent; color: var(--cream);
   font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
@@ -76,6 +76,14 @@ img, canvas { max-width: 100%; }
 
 /* background texture and scanlines */
 #home { position: relative; }
+/* hero backdrop: a faint, dotted light that drifts slowly. It is the lowest layer (above only the theme colour); mountains, name and content all sit over it. */
+.bgfx { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; -webkit-mask-image: radial-gradient(circle at 3px 3px, #000 1.5px, transparent 2.1px); mask-image: radial-gradient(circle at 3px 3px, #000 1.5px, transparent 2.1px); -webkit-mask-size: 6px 6px; mask-size: 6px 6px; }
+.bgfx i { position: absolute; left: -10%; top: -10%; width: 70%; height: 120%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--main-rgb), 0.3), rgba(var(--main-rgb), 0.1) 55%, transparent 100%); animation: bgd1 40s ease-in-out infinite alternate; will-change: transform; }
+.bgfx i + i { left: auto; right: -12%; top: 25%; width: 50%; height: 90%; background: radial-gradient(closest-side, rgba(var(--main-rgb), 0.18), transparent 100%); animation: bgd2 56s ease-in-out infinite alternate; }
+html[data-pal="c"] .bgfx { opacity: 0.55; }
+@keyframes bgd1 { 0% { transform: translate(-6%, 8%) scale(1); } 50% { transform: translate(22%, -10%) scale(1.12); } 100% { transform: translate(46%, 6%) scale(0.95); } }
+@keyframes bgd2 { 0% { transform: translate(8%, -6%) scale(1); } 100% { transform: translate(-42%, 12%) scale(1.1); } }
+@media (max-width: 900px), (hover: none), (prefers-reduced-motion: reduce) { .bgfx i { animation: none; } }
 .mtw { position: absolute; left: 0; width: 100%; overflow: hidden; pointer-events: none; z-index: 0; }
 .mtw.mt { top: 0; } .mtw.mb { bottom: 0; }
 .mtn { position: absolute; left: 0; top: 0; height: 100%; pointer-events: none; image-rendering: pixelated; will-change: transform; }
@@ -564,6 +572,7 @@ html.lbo, html.lbo body { overflow: hidden; }
 <!-- ============ HOME ============ -->
 <main id="home">
   <section class="hero scene-snap" id="top" data-scene="BOOT" data-n="01" aria-label="Introduction">
+    <div class="bgfx" aria-hidden="true"><i></i><i></i></div>
         <div class="wrap">
       <div>
         <p class="mono hello">Hi, I'm</p>
