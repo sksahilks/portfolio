@@ -128,20 +128,25 @@ img, canvas { max-width: 100%; }
 #snd[aria-pressed="true"] { color: var(--main); }
 #snd .w { display: none; } #snd[aria-pressed="true"] .w { display: block; } #snd[aria-pressed="true"] .x { display: none; }
 #dock, #dockbtn { display: none; }
-/* theme switcher: glass pixel cards, overlapped like a fanned hand, spread on hover */
-#thm { position: fixed; top: 1rem; right: 6rem; z-index: 56; width: 3.95rem; height: 2.25rem; }
-.th { position: absolute; top: 0.125rem; right: calc(var(--i) * 0.65rem); z-index: calc(4 - var(--i)); width: 2rem; height: 2rem; padding: 0; cursor: pointer; border: 2px solid rgba(var(--r), 0.8); background: rgba(var(--r), 0.22); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); transition: right 0.24s steps(4), transform 0.1s steps(2), background 0.12s steps(2), box-shadow 0.12s steps(2); -webkit-tap-highlight-color: transparent; }
-.th[aria-pressed="true"] { z-index: 9; background: rgb(var(--r)); }
-#thm:hover .th, #thm:focus-within .th { right: calc(var(--i) * 2.4rem); box-shadow: 3px 3px 0 rgba(var(--r), 0.45); }
-#thm:hover .th[aria-pressed="true"], #thm:focus-within .th[aria-pressed="true"] { transform: translateY(-3px); box-shadow: 3px 6px 0 rgba(var(--r), 0.45); }
-.th:hover { background: rgba(var(--r), 0.45); } .th[aria-pressed="true"]:hover { background: rgb(var(--r)); }
-.th:active { transform: translate(2px, 2px) !important; box-shadow: none !important; }
-.th:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
-.th svg, .dk svg { display: none; position: absolute; inset: 0; margin: auto; width: 0.9rem; height: 0.9rem; color: #110703; }
-.th[aria-pressed="true"] svg, .dk[aria-pressed="true"] svg { display: block; }
-.th::before { content: attr(data-n); position: absolute; top: calc(100% + 0.5rem); right: 0; display: none; padding: 0.25rem 0.5rem; background: var(--ink-0); color: var(--main); border: 2px solid var(--line); font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-#thm:hover .th:hover::before, .th:focus-visible::before { display: block; }
-@media (prefers-reduced-motion: reduce) { .th { transition: none; } }
+/* theme switcher: a quiet "Theme" tab that opens into tall, half-overlapped colour cards */
+#thm { --ease: cubic-bezier(0.22, 1, 0.36, 1); position: fixed; top: 1rem; right: 5.75rem; z-index: 56; width: 5rem; height: 2.25rem; background: var(--ink-0); border: 2px solid var(--line); transition: border-color 0.3s var(--ease); }
+#thm:hover, #thm:focus-within { border-color: var(--muted); }
+#thm .tl { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity 0.25s var(--ease), transform 0.3s var(--ease); }
+#thm:hover .tl, #thm:focus-within .tl { opacity: 0; transform: translateY(-3px); }
+.th { position: absolute; top: calc(50% - 0.875rem); left: calc(0.95rem + var(--i) * 0.55rem); z-index: var(--z, 5); width: 1.1rem; height: 1.75rem; padding: 0; cursor: pointer; border: 2px solid var(--ink-0); background: rgb(var(--r)); opacity: 0; transform: translateX(-0.5rem) scale(0.92); transition: width 0.34s var(--ease), opacity 0.25s var(--ease), transform 0.34s var(--ease), box-shadow 0.25s var(--ease), z-index 0s 0.2s; -webkit-tap-highlight-color: transparent; }
+#thm:hover .th, #thm:focus-within .th { opacity: 1; transform: none; transition-delay: calc(var(--i) * 35ms), calc(var(--i) * 35ms), calc(var(--i) * 35ms), 0s, 0.2s; }
+.th[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--main); }
+.th:hover, .th:focus-visible { z-index: 30; width: 1.75rem; transition-delay: 0s; outline: none; }
+#thm:hover .th:hover ~ .th, #thm:focus-within .th:focus-visible ~ .th { transform: translateX(0.65rem); }
+.th:active { transform: scale(0.94); }
+.th:focus-visible { box-shadow: 0 0 0 2px var(--cream); }
+.th svg { display: none; position: absolute; inset: 0; margin: auto; width: 0.8rem; height: 0.8rem; color: #110703; }
+.th[aria-pressed="true"] svg { display: block; }
+.th::before { content: attr(data-n); position: absolute; top: calc(100% + 0.95rem); left: 0; padding: 0.25rem 0.5rem; background: var(--ink-0); color: var(--main); border: 2px solid var(--line); font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s var(--ease); }
+.th:hover::before, .th:focus-visible::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #thm, #thm .tl, .th { transition: none !important; } }
+.dk svg { display: none; position: absolute; inset: 0; margin: auto; width: 0.9rem; height: 0.9rem; color: #110703; }
+.dk[aria-pressed="true"] svg { display: block; }
 .dkth { display: none; }
 @media (max-width: 900px) {
   #snd { top: 3.875rem; right: 1rem; }
@@ -1366,12 +1371,16 @@ html.lbo, html.lbo body { overflow: hidden; }
     var row = document.createElement('div'); row.className = 'dkth'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Colour theme'); row.innerHTML = '<span>Theme</span>';
     T.forEach(function (t, i) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'th'; b.setAttribute('data-p', t[0]); b.setAttribute('data-n', t[1]); b.setAttribute('aria-label', t[1] + ' theme'); b.setAttribute('aria-pressed', 'false');
-      b.style.cssText = '--r:' + t[2] + ';--i:' + (3 - i); b.innerHTML = TICK; wrap.appendChild(b);
+      b.style.cssText = '--r:' + t[2] + ';--i:' + i; b.innerHTML = TICK; wrap.appendChild(b);
       var d = document.createElement('button'); d.type = 'button'; d.className = 'dk'; d.setAttribute('data-p', t[0]); d.setAttribute('aria-label', t[1] + ' theme'); d.setAttribute('aria-pressed', 'false'); d.style.cssText = '--r:' + t[2]; d.innerHTML = TICK; row.appendChild(d);
     });
-    document.body.appendChild(wrap); var dock = document.getElementById('dock'); if (dock) dock.appendChild(row);
+    var tl = document.createElement('span'); tl.className = 'tl'; tl.textContent = 'Theme'; tl.setAttribute('aria-hidden', 'true'); wrap.insertBefore(tl, wrap.firstChild); document.body.appendChild(wrap); var dock = document.getElementById('dock'); if (dock) dock.appendChild(row);
     function cur() { return document.documentElement.getAttribute('data-pal') || 'o'; }
-    function mark() { var k = cur(); Array.prototype.forEach.call(document.querySelectorAll('.th, .dk'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === k ? 'true' : 'false'); }); }
+    function mark() {
+      var k = cur(), ci = 0; T.forEach(function (t, i) { if (t[0] === k) ci = i; });
+      Array.prototype.forEach.call(document.querySelectorAll('.th, .dk'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === k ? 'true' : 'false'); });
+      Array.prototype.forEach.call(wrap.querySelectorAll('.th'), function (b, i) { b.style.setProperty('--z', 10 - Math.abs(i - ci)); });
+    }
     function setPal(k) {
       if (k === cur()) return;
       if (k === 'o') document.documentElement.removeAttribute('data-pal'); else document.documentElement.setAttribute('data-pal', k);
