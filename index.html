@@ -511,6 +511,13 @@ html.lbo, html.lbo body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .pimg { transition: none !important; animation: none !important; } }
 
 /* ===== CURSOR ===== */
+/* tap effect for touch screens (no cursor there): a small aiming reticle and four pixels burst out */
+.tap { position: fixed; z-index: 91; width: 0; height: 0; pointer-events: none; }
+.tap b { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border: 2px solid var(--main); animation: tapr 0.36s steps(4, end) forwards; }
+.tap i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; background: var(--main); animation: tapb 0.42s steps(5, end) forwards; }
+.tap i:nth-of-type(1) { --x: -20px; --y: -20px; } .tap i:nth-of-type(2) { --x: 20px; --y: -20px; background: var(--amber); } .tap i:nth-of-type(3) { --x: -20px; --y: 20px; background: var(--amber); } .tap i:nth-of-type(4) { --x: 20px; --y: 20px; }
+@keyframes tapr { from { transform: scale(1.8); opacity: 1; } to { transform: scale(0.55); opacity: 0; } }
+@keyframes tapb { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--x), var(--y)); opacity: 0; } }
 #cur { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; image-rendering: pixelated; }
 .has-cursor #cur { display: block; }
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-view] { cursor: none !important; }
@@ -950,6 +957,15 @@ html.lbo, html.lbo body { overflow: hidden; }
     tabsEl.appendChild(b);
   });
   showQuest('3d');
+
+  /* ---------- tap effect on touch screens ---------- */
+  if (!fine && !reduced) {
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || !lb.hidden || (e.target.closest && e.target.closest('a,button,input,textarea,select,label,video,.zoom,.sw,[role=tab],[role=link],#dock,#lb'))) return;
+      var d = document.createElement('div'); d.className = 'tap'; d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+      d.innerHTML = '<b></b><i></i><i></i><i></i><i></i>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 500);
+    }, true);
+  }
 
   /* ---------- lightbox ---------- */
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap'), lastZoom = null;
