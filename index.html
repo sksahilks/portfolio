@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="UI/UX | Visual Designer in Bangalore. Case Studies, About me and more.">
 <meta name="twitter:image" content="https://sksahilks.github.io/portfolio/assets/og.jpg">
 <meta name="theme-color" content="#110703">
-<script>(function(){var K=['o','a','b','c'],k,l=null;try{l=localStorage.getItem('pal')}catch(e){}var m=/[?&]pal=([oabc])/.exec(location.search),sp=null;try{sp=sessionStorage.getItem('palpick')}catch(e){}if(m)k=m[1];else if(sp&&/^[oabc]$/.test(sp))k=sp;else{do{k=K[(Math.random()*4)|0]}while(k===l)}try{localStorage.setItem('pal',k)}catch(e){}if(k!=='o')document.documentElement.setAttribute('data-pal',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.content={o:'#110703',a:'#07100A',b:'#070B1A',c:'#F3ECDD'}[k]})();</script>
+<script>(function(){var K=['o','a','b','c'],k,l=null;try{l=localStorage.getItem('pal')}catch(e){}var m=/[?&]pal=([oabc])/.exec(location.search),sp=null;if(m)k=m[1];else{do{k=K[(Math.random()*4)|0]}while(k===l)}try{localStorage.setItem('pal',k)}catch(e){}if(k!=='o')document.documentElement.setAttribute('data-pal',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.content={o:'#110703',a:'#07100A',b:'#070B1A',c:'#F3ECDD'}[k]})();</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="Portfolio of Sahil S Kattimani, a UI/UX and visual designer in Bangalore with a background in animation and VFX.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -397,9 +397,9 @@ img, canvas { max-width: 100%; }
 
 /* ===== CONTACT ===== */
 .contact { text-align: left; padding-top: clamp(3.25rem, 6vw, 4.5rem); }
-.big-mail { display: block; font-family: var(--title); font-weight: 700; font-size: clamp(1.7rem, 6.2vw, 4.6rem); line-height: 1.05; color: var(--main); text-decoration: none; overflow-wrap: anywhere; margin: 0.5rem 0 1.75rem; }
+.big-mail { display: block; font-family: var(--title); font-weight: 700; font-size: clamp(1.15rem, 3.6vw, 1.6rem); line-height: 1.2; color: var(--main); text-decoration: none; overflow-wrap: anywhere; margin: 0.5rem 0 0.75rem; }
 .big-mail:hover { color: var(--tint); }
-.big-tel { display: inline-block; font-family: var(--title); font-weight: 600; font-size: clamp(1.15rem, 3.6vw, 1.6rem); color: var(--cream); text-decoration: underline; text-underline-offset: 0.28em; text-decoration-thickness: 2px; margin: -0.9rem 0 1.75rem; }
+.big-tel { display: inline-block; font-family: var(--title); font-weight: 600; font-size: clamp(1.15rem, 3.6vw, 1.6rem); color: var(--cream); text-decoration: underline; text-underline-offset: 0.28em; text-decoration-thickness: 2px; margin: 0 0 1.75rem; }
 .big-tel:hover { color: var(--tint); }
 .contact h2 { font-family: var(--title); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0; }
 .links { display: flex; gap: 1.125rem; flex-wrap: wrap; align-items: center; }
@@ -496,12 +496,14 @@ html.lbo, html.lbo body { overflow: hidden; }
 #lb-close { position: absolute; top: 1.125rem; right: 1.125rem; }
 @media (max-width: 900px) { .glance, .pair { grid-template-columns: minmax(0, 1fr); } .pair .fig.ph { max-width: 13.75rem; } }
 
+.pimg { display: none; }
 /* player card: hover reveals a photo that builds from the bottom up (fast in, slow settle), and drains away the same way */
 @media (hover: hover) and (pointer: fine) {
   .card-id { position: relative; }
+  @media (min-width: 761px) { .pimg { display: block; } }
   .pimg { position: absolute; left: 0; bottom: calc(100% + 1.5rem); z-index: 6; width: 11.5rem; aspect-ratio: 1; pointer-events: none; overflow: hidden; background: var(--ink-0); border: var(--u) solid var(--main); box-shadow: var(--u) var(--u) 0 var(--ink-0), calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--line); clip-path: inset(100% 0 0 0); transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.84, 0); }
   .pimg img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(0.92); }
-  .pimg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(var(--main-rgb)); mix-blend-mode: multiply; opacity: 0.88; }
+  .pimg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(var(--main-rgb)); mix-blend-mode: multiply; opacity: 0.76; }
   .pimg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.26) 0 1px, transparent 1px 3px); }
   .card-id:hover .pimg, .card-id:focus-within .pimg { animation: pflick 1.6s steps(1, end) infinite; clip-path: inset(0); transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
 }
@@ -1046,8 +1048,11 @@ html.lbo, html.lbo body { overflow: hidden; }
       else if (t.closest('.hud-nav, .brand, #totop, #thm, #dock, #dockbtn')) { blip(420, 640, 0.05, 0.03); blip(840, 1050, 0.07, 0.03, 0.045); }
       else blip(700, 820, 0.035, 0.018);
     }, true);
+    var lastP = 0;
+    function pew() { blip(1500, 160, 0.17, 0.03); blip(900, 120, 0.2, 0.018, 0.02); }
     document.addEventListener('click', function (e) {
       if (!on || !e.target.closest || e.target.closest('#snd, #shint')) return;
+      if (!e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp,input,textarea,select,label,video,.th,.card-id')) { var np = performance.now(); if (np - lastP > 90) { lastP = np; pew(); } return; }
       var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp'); if (!t) return;
       var n = performance.now(); if (n - last < 50) return; last = n;
       if (t.classList.contains('sw')) blip(900, 1350, 0.07, 0.04); else if (t.hasAttribute('data-nav')) blip(330, 560, 0.1, 0.04); else blip(520, 760, 0.06, 0.04);
@@ -1445,7 +1450,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (k === cur()) return;
       if (k === 'o') document.documentElement.removeAttribute('data-pal'); else document.documentElement.setAttribute('data-pal', k);
       var mt = document.querySelector('meta[name=theme-color]'); T.forEach(function (t) { if (t[0] === k && mt) mt.content = t[3]; });
-      try { localStorage.setItem('pal', k); sessionStorage.setItem('palpick', k); } catch (x) {}
+      try { localStorage.setItem('pal', k); } catch (x) {}
       readTheme(); mark(); document.dispatchEvent(new Event('themechange'));
     }
     Array.prototype.forEach.call([wrap, row], function (g) { g.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button[data-p]') : null; if (b) setPal(b.getAttribute('data-p')); }); });
