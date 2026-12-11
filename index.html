@@ -1049,10 +1049,16 @@ html.lbo, html.lbo body { overflow: hidden; }
       else blip(700, 820, 0.035, 0.018);
     }, true);
     var lastP = 0;
+    /* name glitch: a short burst of random stepped tones, about as long as the 300ms visual glitch */
+    document.addEventListener('nameglitch', function () {
+      if (!on) return;
+      for (var i = 0; i < 7; i++) { var f = 180 + Math.random() * 1500; blip(f, f * (0.5 + Math.random() * 0.9), 0.04, 0.02, i * 0.042); }
+      blip(90, 60, 0.28, 0.025);
+    });
     function pew() { blip(1500, 160, 0.17, 0.03); blip(900, 120, 0.2, 0.018, 0.02); }
     document.addEventListener('click', function (e) {
       if (!on || !e.target.closest || e.target.closest('#snd, #shint')) return;
-      if (!e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp,input,textarea,select,label,video,.th,.card-id')) { var np = performance.now(); if (np - lastP > 90) { lastP = np; pew(); } return; }
+      if (!e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp,input,textarea,select,label,video,.th,.card-id,.hero h1')) { var np = performance.now(); if (np - lastP > 90) { lastP = np; pew(); } return; }
       var t = e.target.closest('a,button,[role=tab],[role=link],.zoom,.sw,.cmp'); if (!t) return;
       var n = performance.now(); if (n - last < 50) return; last = n;
       if (t.classList.contains('sw')) blip(900, 1350, 0.07, 0.04); else if (t.hasAttribute('data-nav')) blip(330, 560, 0.1, 0.04); else blip(520, 760, 0.06, 0.04);
@@ -1574,7 +1580,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       fx.restore();
     }
     window.addEventListener('mousemove', function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
-    h.addEventListener('click', function () { if (reduced || intro) return; cUntil = performance.now() + 300; cLast = 0; });
+    h.addEventListener('click', function () { if (reduced || intro) return; cUntil = performance.now() + 300; cLast = 0; document.dispatchEvent(new Event('nameglitch')); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
     var rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
     document.addEventListener('themechange', function () { stale = true; build(); });
