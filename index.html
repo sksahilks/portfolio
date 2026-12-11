@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="UI/UX | Visual Designer in Bangalore. Case Studies, About me and more.">
 <meta name="twitter:image" content="https://sksahilks.github.io/portfolio/assets/og.jpg">
 <meta name="theme-color" content="#110703">
-<script>(function(){var K=['o','a','b','c','d'],k,l=null;try{l=localStorage.getItem('pal')}catch(e){}var m=/[?&]pal=([oabcd])/.exec(location.search),sp=null;if(m)k=m[1];else{do{k=K[(Math.random()*5)|0]}while(k===l)}try{localStorage.setItem('pal',k)}catch(e){}if(k!=='o')document.documentElement.setAttribute('data-pal',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.content={o:'#110703',a:'#07100A',b:'#070B1A',c:'#F3ECDD',d:'#0D0718'}[k]})();</script>
+<script>(function(){var K=['o','a','b','d'],k,l=null;try{l=localStorage.getItem('pal')}catch(e){}var m=/[?&]pal=([oabd])/.exec(location.search),sp=null;if(m)k=m[1];else{do{k=K[(Math.random()*4)|0]}while(k===l)}try{localStorage.setItem('pal',k)}catch(e){}if(k!=='o')document.documentElement.setAttribute('data-pal',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.content={o:'#110703',a:'#07100A',b:'#070B1A',d:'#0D0718'}[k]})();</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="Portfolio of Sahil S Kattimani, a UI/UX and visual designer in Bangalore with a background in animation and VFX.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,11 +57,6 @@
 html[data-pal="a"] { --ink-0:#07100A; --ink-1:#0D1A11; --ink-2:#14261A; --line:#24432C; --main:#B6FF3C; --amber:#FF3D6E; --glitch:#FF3D6E; --tint:#DDFF9A; --cream:#E9F5DC; --muted:#8FA58A; --ink-rgb:7,16,10; --main-rgb:182,255,60; --text-rgb:233,245,220; --far-rgb:40,90,20; --div:#3E6B1E; color-scheme:dark; }
 html[data-pal="b"] { --ink-0:#070B1A; --ink-1:#0E1530; --ink-2:#172045; --line:#26356B; --main:#3DE0FF; --amber:#FF2E93; --glitch:#FFE600; --tint:#A8F0FF; --cream:#E8F1FF; --muted:#8A98BD; --ink-rgb:7,11,26; --main-rgb:61,224,255; --text-rgb:232,241,255; --far-rgb:20,70,110; --div:#1E5C7A; color-scheme:dark; }
 html[data-pal="d"] { --ink-0:#0D0718; --ink-1:#19102B; --ink-2:#251A3E; --line:#3A2B66; --main:#B69CFF; --amber:#FF65B8; --glitch:#FF65B8; --tint:#DCCEFF; --cream:#F0E9FF; --muted:#A294C7; --ink-rgb:13,7,24; --main-rgb:182,156,255; --text-rgb:240,233,255; --far-rgb:70,45,130; --div:#5B40A8; color-scheme:dark; }
-html[data-pal="c"] { --ink-0:#F3ECDD; --ink-1:#E9DFCB; --ink-2:#DDD1B8; --line:#BFB197; --main:#FF4B1F; --amber:#1F3FFF; --glitch:#1F3FFF; --tint:#FF9B7C; --cream:#17120D; --muted:#675C4D; --mt:#B82C0C; --onm:#17120D; --ink-rgb:243,236,221; --main-rgb:255,75,31; --text-rgb:23,18,13; --far-rgb:150,50,20; --div:#E98A6C; color-scheme:light; }
-html[data-pal="c"] img[src$="/ck.webp"] { background: #5C3323; }
-html[data-pal="c"] img[src$="/cx.webp"], html[data-pal="c"] img[src$="/au.webp"], html[data-pal="c"] img[src$="/ck.webp"] { box-sizing: content-box; padding: 0.6rem 0.9rem; border-radius: 0.125rem; }
-html[data-pal="c"] img[src$="/cx.webp"] { background: #070506; }
-html[data-pal="c"] img[src$="/au.webp"] { background: #02071C; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--ink-0); }
 @media (min-width: 1600px) and (min-height: 900px) { html { font-size: min(1vw, calc(100vh / 56.25), 36px); } }
@@ -139,7 +134,7 @@ img, canvas { max-width: 100%; }
 #dock, #dockbtn { display: none; }
 /* theme switcher: a quiet "Theme" tab; on hover it widens and four plain colour cards spread out from the left */
 #thm { --ease: cubic-bezier(0.65, 0, 0.35, 1); position: fixed; top: 1rem; right: 8.5rem; z-index: 56; width: 5rem; height: 2.25rem; background: var(--ink-0); border: 2px solid var(--line); transition: width 0.6s var(--ease), border-color 0.4s var(--ease); }
-#thm:hover, #thm:focus-within { width: 9.7rem; border-color: var(--muted); }
+#thm:hover, #thm:focus-within { width: 7.9rem; border-color: var(--muted); }
 #thm .tl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; pointer-events: none; transition: opacity 0.4s var(--ease); }
 #thm .tw { font-family: var(--mono); font-size: 0.64rem; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-left: 0.16em; }
 #thm .dots { display: flex; gap: 4px; }
@@ -1382,7 +1377,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     function drawRobot(now) {
       var t = (now - robot.t0) / 1000, dt = Math.min(0.05, (now - robot.last) / 1000); robot.last = now;
       if (t >= RT.end) { robot = null; return false; }
-      var pal = document.documentElement.getAttribute('data-pal'), eyeC = (pal === 'a' || pal === 'b' || pal === 'c' || pal === 'd') ? C.amber : C.tint;
+      var pal = document.documentElement.getAttribute('data-pal'), eyeC = (pal === 'a' || pal === 'b' || pal === 'd') ? C.amber : C.tint;
       if (t < RT.box || t > RT.sleep + 0.42) {
         var sh = t < RT.box ? ((Math.random() * 3) | 0) - 1 : 0, bx = Math.round(mx - 4.5) + sh, by = Math.round(my - 4.5);
         cx.fillStyle = C.ink0; cx.fillRect(bx - 2, by - 2, 13, 13); cx.fillStyle = C.main; cx.fillRect(bx, by, 9, 9); return true;
@@ -1478,7 +1473,7 @@ html.lbo, html.lbo body { overflow: hidden; }
 
   /* ---------- theme switcher ---------- */
   (function themeSwitch() {
-    var T = [['o', 'Orange', '255,177,108', '#110703'], ['a', 'Acid', '182,255,60', '#07100A'], ['b', 'Cyber', '61,224,255', '#070B1A'], ['c', 'Cream', '255,75,31', '#F3ECDD'], ['d', 'Ultraviolet', '182,156,255', '#0D0718']];
+    var T = [['o', 'Orange', '255,177,108', '#110703'], ['a', 'Acid', '182,255,60', '#07100A'], ['b', 'Cyber', '61,224,255', '#070B1A'], ['d', 'Ultraviolet', '182,156,255', '#0D0718']];
     var TICK = '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3zM4 5h1v1H4zM5 4h1v1H5zM6 3h1v1H6zM7 2h1v1H7z" fill="currentColor"/></svg>';
     var wrap = document.createElement('div'); wrap.id = 'thm'; wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Colour theme');
     var row = document.createElement('div'); row.className = 'dkth'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Colour theme'); row.innerHTML = '<span>Theme</span>';
