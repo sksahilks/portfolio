@@ -961,7 +961,13 @@ html.lbo, html.lbo body { overflow: hidden; }
     ns = Math.max(1, Math.min(6, ns)); var r = lbImg.getBoundingClientRect(), cx = r.left + r.width / 2 - Z.x, cy = r.top + r.height / 2 - Z.y;
     Z.x = (px - cx) - ns * (px - cx - Z.x) / Z.s; Z.y = (py - cy) - ns * (py - cy - Z.y) / Z.s; Z.s = ns; if (ns === 1) { Z.x = 0; Z.y = 0; } clampZ(); applyZ();
   }
-  function closeLb() { document.documentElement.classList.remove('lbo'); lb.hidden = true; lbImg.removeAttribute('src'); resetZ(); if (lastZoom) lastZoom.focus(); }
+  var lbPushed = false;
+  function closeLb(fromPop) {
+    document.documentElement.classList.remove('lbo'); lb.hidden = true; lbImg.removeAttribute('src'); resetZ(); if (lastZoom) lastZoom.focus();
+    if (lbPushed) { lbPushed = false; if (fromPop !== true) { try { history.back(); } catch (x) {} } } /* close button / Esc: drop the extra history entry */
+  }
+  /* Back button closes the picture first, then the next Back leaves the page */
+  window.addEventListener('popstate', function () { if (!lb.hidden) { lbPushed = false; closeLb(true); } });
   lb.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(e.clientX, e.clientY, Z.s * Math.exp(-e.deltaY * 0.0018)); }, { passive: false });
   lbImg.draggable = false; lbImg.addEventListener('dragstart', function (e) { e.preventDefault(); });
   lb.addEventListener('mousedown', function (e) { if (e.button === 1) e.preventDefault(); });
@@ -983,7 +989,7 @@ html.lbo, html.lbo body { overflow: hidden; }
   lbImg.addEventListener('pointerup', endP); lbImg.addEventListener('pointercancel', endP);
   document.addEventListener('click', function (e) {
     var z = e.target.closest && e.target.closest('.zoom');
-    if (z) { lastZoom = z; resetZ(); lbImg.src = z.getAttribute('data-src'); lbImg.alt = z.getAttribute('data-cap') || ''; lbCap.textContent = z.getAttribute('data-cap') || ''; lb.hidden = false; document.documentElement.classList.add('lbo'); document.getElementById('lb-close').focus(); return; }
+    if (z) { lastZoom = z; resetZ(); lbImg.src = z.getAttribute('data-src'); lbImg.alt = z.getAttribute('data-cap') || ''; lbCap.textContent = z.getAttribute('data-cap') || ''; lb.hidden = false; document.documentElement.classList.add('lbo'); try { history.pushState({ lb: 1 }, '', location.href); lbPushed = true; } catch (x) {} document.getElementById('lb-close').focus(); return; }
     if (e.target === lb || (e.target.closest && e.target.closest('#lb-close'))) closeLb();
   });
   document.addEventListener('keydown', function (e) {
