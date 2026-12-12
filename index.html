@@ -535,6 +535,13 @@ html.lbo, html.lbo body { overflow: hidden; }
 .has-cursor #chip.show { display: block; }
 
 /* ===== PAGE WIPE ===== */
+/* PIXELS LOADING screen: tiny inline canvas, theme-gradient fill, hides itself (CSS failsafe at 4s) */
+#ld { display: none; position: fixed; inset: 0; z-index: 300; background: var(--ink-0); place-items: center; }
+.ld-on #ld { display: grid; animation: ldf 0.01s linear 4s forwards; }
+#ld canvas { image-rendering: pixelated; }
+#ld.x { animation: ldx 0.24s steps(1) forwards; }
+@keyframes ldf { to { visibility: hidden; opacity: 0; } }
+@keyframes ldx { 0% { opacity: 1; } 25% { opacity: 0; } 45% { opacity: 1; transform: translateX(6px); } 65% { opacity: 0; } 80% { opacity: 1; transform: translateX(-4px); } 100% { opacity: 0; visibility: hidden; } }
 #wipe { position: fixed; inset: 0; z-index: 80; pointer-events: none; display: grid; overflow: hidden; align-content: start; justify-content: start; }
 #wipe i { opacity: 0; transition: opacity 0s linear var(--d); }
 #wipe.on i { opacity: 1; }
@@ -559,6 +566,35 @@ html.lbo, html.lbo body { overflow: hidden; }
 <body>
 <nav aria-label="Skip link"><a id="skip" href="#top">Skip to main content</a></nav>
 
+<div id="ld" aria-hidden="true"><canvas></canvas></div>
+<script>
+(function(){var D=document,H=D.documentElement,L=D.getElementById('ld'),cv=L.firstChild,
+TH=window.THEMES=[['o','Orange','255,177,108','#110703'],['a','Acid','182,255,60','#07100A'],['b','Cyber','61,224,255','#070B1A'],['d','Ultraviolet','182,156,255','#0D0718'],['e','Deep Teal','127,214,196','#0B1A1C']],
+first=1,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{first=!sessionStorage.getItem('ld');sessionStorage.setItem('ld','1')}catch(e){}
+window.LD_DONE=0;function done(){window.LD_DONE=1;D.dispatchEvent(new Event('ldone'))}
+if(rm){L.remove();done();return}
+H.classList.add('ld-on');
+var G=TH.map(function(t){return t[2].split(',').map(Number)}),
+F={P:[30,17,17,30,16,16,16],I:[31,4,4,4,4,4,31],X:[17,17,10,4,10,17,17],E:[31,16,16,30,16,16,31],L:[16,16,16,16,16,16,31],S:[15,16,16,14,1,1,30],O:[14,17,17,17,17,17,14],A:[14,17,17,31,17,17,17],D:[30,17,17,17,17,17,30],N:[17,25,21,19,17,17,17],G:[14,17,16,23,17,17,14]},
+W=['PIXELS','LOADING'],N=41,x=cv.getContext('2d'),cs=getComputedStyle(H),line=cs.getPropertyValue('--line').trim(),tint=cs.getPropertyValue('--tint').trim(),
+c,dpr,cc=[],i;
+for(i=0;i<N;i++){var q=i/(N-1)*(G.length-1),k=Math.min(G.length-2,q|0),f=q-k;cc.push('rgb('+[0,1,2].map(function(m){return Math.round(G[k][m]+(G[k+1][m]-G[k][m])*f)}).join()+')')}
+function size(){dpr=Math.min(devicePixelRatio||1,2);c=Math.max(3,Math.min(7,Math.floor(innerWidth*.72/N)));cv.width=N*c*dpr;cv.height=17*c*dpr;cv.style.width=N*c+'px';cv.style.height=17*c+'px'}
+function draw(p){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,N*c,17*c);var lit=p*N;
+W.forEach(function(w,r){var sx=((N-(w.length*6-1))/2)|0,y0=r*10;
+for(var a=0;a<w.length;a++){var g=F[w[a]];for(var j=0;j<7;j++)for(var b=0;b<5;b++){if(!(g[j]>>(4-b)&1))continue;var cx=sx+a*6+b;
+x.fillStyle=cx<lit-1.5?cc[cx]:cx<lit?(Math.random()<.75?tint:cc[cx]):line;x.fillRect(cx*c,(y0+j)*c,c-1,c-1)}}})}
+var dur=first?1000:400,cap=2500,t0=0,ready=0,fin=0;
+function go(){(D.fonts?D.fonts.ready:Promise.resolve()).then(function(){ready=1},function(){ready=1})}
+D.readyState==='loading'?D.addEventListener('DOMContentLoaded',go):go();
+function out(){if(fin)return;fin=1;draw(1);L.classList.add('x');setTimeout(function(){L.remove();H.classList.remove('ld-on');done()},240)}
+function fr(now){if(fin)return;if(!t0)t0=now;var e=now-t0,pt=Math.min(1,e/dur);draw(ready?pt:Math.min(pt,.9));
+if((ready&&pt>=1)||e>=cap)return out();requestAnimationFrame(fr)}
+size();draw(0);requestAnimationFrame(fr);setTimeout(function(){out()},cap+400);
+addEventListener('pointerdown',out,{once:true});addEventListener('keydown',out,{once:true});
+})();
+</script>
 <script>document.documentElement.classList.add('js');</script>
 <canvas id="cur" aria-hidden="true"></canvas>
 <div class="hud" role="presentation">
@@ -1474,7 +1510,7 @@ html.lbo, html.lbo body { overflow: hidden; }
 
   /* ---------- theme switcher ---------- */
   (function themeSwitch() {
-    var T = [['o', 'Orange', '255,177,108', '#110703'], ['a', 'Acid', '182,255,60', '#07100A'], ['b', 'Cyber', '61,224,255', '#070B1A'], ['d', 'Ultraviolet', '182,156,255', '#0D0718'], ['e', 'Deep Teal', '127,214,196', '#0B1A1C']];
+    var T = window.THEMES; /* one shared list: the loader reads it too */
     var TICK = '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3zM4 5h1v1H4zM5 4h1v1H5zM6 3h1v1H6zM7 2h1v1H7z" fill="currentColor"/></svg>';
     var wrap = document.createElement('div'); wrap.id = 'thm'; wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Colour theme');
     var row = document.createElement('div'); row.className = 'dkth'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Colour theme'); row.innerHTML = '<span>Theme</span>';
@@ -1513,6 +1549,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     var PAT = [[0.1, 0.05, 0.07, 0.06, 0.05, 0.04, 0.08], [0.16, 0.04, 0.1, 0.05, 0.07, 0.04, 0.05, 0.05, 0.03]];
     function flick(pat, t) { if (t < 0) return false; var a = 0; for (var i = 0; i < pat.length; i++) { a += pat[i]; if (t < a) return i % 2 === 1; } return true; }
     function drawIntro(now) {
+      if (!window.LD_DONE) return;
       if (!t0) t0 = now;
       var t = (now - t0) / 1000, CW = W + PAD * 2, CH = H + PAD * 2, l, i, d;
       fx.setTransform(dpr, 0, 0, dpr, 0, 0);
