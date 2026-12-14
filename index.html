@@ -137,7 +137,7 @@ img, canvas { max-width: 100%; }
 #thm { --ease: cubic-bezier(0.65, 0, 0.35, 1); position: fixed; top: 1rem; right: 8.5rem; z-index: 56; width: 5rem; height: 2.25rem; background: var(--ink-0); border: 2px solid var(--line); transition: width 0.6s var(--ease), border-color 0.4s var(--ease); }
 #thm:hover, #thm:focus-within { width: 9.7rem; border-color: var(--muted); }
 #thm .tl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; pointer-events: none; transition: opacity 0.4s var(--ease); }
-#thm .tw { font-family: var(--mono); font-size: 0.64rem; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-left: 0.16em; }
+#thm .tw { font-family: var(--mono); font-size: 0.7rem; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-left: 0.16em; }
 #thm .dots { display: flex; gap: 4px; }
 #thm .dots i { width: 4px; height: 4px; background: rgb(var(--r)); opacity: 0.45; }
 #thm .dots i.on { opacity: 1; box-shadow: 0 0 0 1px var(--ink-0), 0 0 0 2px rgb(var(--r)); }
@@ -299,7 +299,7 @@ img, canvas { max-width: 100%; }
 .sq-mason > figure { break-inside: avoid; margin: 0 0 1.25rem; }
 .sq-comic { max-width: 35rem; }
 .sq figure { margin: 0; }
-.sq figcaption { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sq figcaption { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .sq figcaption em { font-style: normal; color: var(--mt); margin-left: 0.5rem; }
 .sq .zoom img { display: block; width: 100%; height: auto; border: var(--u) solid var(--line); }
 .mat .zoom { background: #F3ECDD; padding: 8%; border: var(--u) solid var(--line); }
@@ -311,7 +311,7 @@ img, canvas { max-width: 100%; }
 .cmp .knob::after { content: ""; position: absolute; top: 50%; left: 50%; width: 1.125rem; height: 1.125rem; transform: translate(-50%, -50%); background: var(--main); box-shadow: 0.25rem 0.25rem 0 var(--amber), 0 0 0 3px var(--ink-0); }
 .cmp.drag .knob { animation: knobg 0.2s steps(2) infinite; }
 @keyframes knobg { 50% { transform: translateX(2px); background: var(--amber); } }
-.cmp .lab { position: absolute; bottom: 0.5rem; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink-0); color: var(--mt); padding: 3px 0.4375rem; pointer-events: none; }
+.cmp .lab { position: absolute; bottom: 0.5rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink-0); color: var(--mt); padding: 3px 0.4375rem; pointer-events: none; }
 .cmp .lab.l { left: 0.5rem; } .cmp .lab.r { right: 0.5rem; }
 .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; pointer-events: none; }
 .cmp input::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100%; }
@@ -462,7 +462,7 @@ footer { border-top: var(--u) solid var(--ink-2); padding-block: 1.375rem 5.5rem
 .fig img { display: block; width: 100%; height: auto; border: var(--u) solid var(--line); background: var(--ink-0); }
 .fig.ph img { border: 0; background: none; }
 .fig.wf img { border: var(--u) solid var(--line); background: var(--cream); }
-.fig figcaption { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fig figcaption { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .fig.tall { max-width: 26.25rem; }
 .fig.small { max-width: 35rem; }
 .phones { display: flex; gap: 1.125rem; overflow-x: auto; padding-bottom: 0.625rem; scroll-snap-type: x proximity; }
@@ -493,7 +493,7 @@ html.lbo, html.lbo body { overflow: hidden; }
 .sw { cursor: pointer; }
 .sw:hover i, .sw:focus-visible i { border-color: var(--main); }
 .sw:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
-.sw .cp { display: block; color: var(--mt); opacity: 0; font-size: 0.64rem; margin-top: 2px; transition: opacity 0.15s; }
+.sw .cp { display: block; color: var(--mt); opacity: 0; font-size: 0.72rem; margin-top: 2px; transition: opacity 0.15s; }
 .sw:hover .cp, .sw:focus-visible .cp { opacity: 1; }
 #toast { position: fixed; left: 50%; bottom: 1.75rem; transform: translate(-50%, 1.5rem); z-index: 120; background: var(--ink-0); color: var(--cream); border: 3px solid var(--main); padding: 0.625rem 1rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s; display: flex; align-items: center; gap: 0.625rem; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
