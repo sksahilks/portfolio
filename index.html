@@ -774,6 +774,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       meta: [['Role', 'Research, UX strategy, ideation'], ['Team', '3 designers: Rithik Manuel, Goury Nanda V and me'], ['When', 'Apr to May 2026, 5 weeks'], ['Mentor', 'B. Karthick']],
       glance: [['Problem', 'Students learning on YouTube get fragmented journeys. Recommendations pull attention away, and nothing marks progress or an end.'], ['Solution', 'You set an intent. Curixa builds a finite playlist with structure, progress and a clear stopping point.'], ['Result', 'A high-fidelity mobile concept: two modes, five core features, and a full flow from setting an intent to finishing a journey.']],
       mine: 'I led the concept, problem framing and research, shaped the product strategy, and guided the UI layout.',
+      nextUp: ['Test the five-step flow with 5 to 8 students and measure how many finish a journey and where they drop off.', 'Compare the two modes in one session to see which students choose, and why.', 'Check whether learners trust an AI-built journey, for example by showing sources and letting them edit it.'],
       secs: [
         ['Problem and research', 'Students need structure, not less content',
           stats([['14', 'research papers'], ['44', 'survey responses'], ['5', 'student interviews'], ['3', 'faculty interviews']]) +
@@ -808,6 +809,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       meta: [['Role', 'End-to-end UX and UI'], ['Team', 'Solo'], ['When', 'Feb 2026, 2 weeks'], ['Mentor', 'Rajavel Manoharan']],
       glance: [['Problem', 'Audio software expects EQ knowledge that everyday listeners do not have, so they give up and accept poor sound.'], ['Solution', 'Smart Mode detects the device and tunes sound in one tap. Advanced Mode keeps full EQ and routing for power users.'], ['Result', 'A high-fidelity Figma prototype, with a feature set cut from 82 to 69 items through three rounds of card sorting.']],
       mine: 'Solo project. I did the research, card sorting, information architecture, flows, wireframes, high-fidelity UI and the prototype.',
+      nextUp: ['Usability-test Smart Mode with 5 everyday listeners and measure the time to a sound they like, to check the one-tap goal.', 'Test Advanced Mode with 3 power users to see if EQ and routing are easy to find.', 'Run a tree test on the 69-item structure to confirm the card sorting result.'],
       secs: [
         ['Problem', 'Good sound should not need an engineering degree',
           ticks(['Confusing EQ settings: parametric EQ, bands and gain mean little to most listeners.', 'Too many manual adjustments, so people give up.', 'The same audio sounds different on headphones, laptop and external speakers.', 'No guidance such as "best for headphones".']) +
@@ -841,6 +843,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       meta: [['Role', 'User app: research, IA, UI'], ['Team', '2 designers'], ['When', 'Dec 2025, 4 weeks'], ['Mentor', 'Shalini']],
       glance: [['Problem', 'Deciding what to cook is harder than cooking, especially when time, ingredients and energy are limited.'], ['Solution', 'One app that suggests meals around time, diet and what is in the kitchen, with step-by-step guides, video and chef chat.'], ['Result', 'A mobile app design covering every user-side screen, from home and recipes to saved items and support.']],
       mine: 'I owned the user-facing app: research, personas, journey mapping, information architecture and every user-side screen.',
+      nextUp: ['Test the decision-first home with 5 home cooks and compare how fast they pick a meal against a plain recipe list.', 'Check whether video guides and chef chat help or add clutter when someone is short on time.', 'Try the flow with limited ingredients to see if the suggestions still feel useful.'],
       secs: [
         ['Problem and research', 'Eight articles and a 21-person survey',
           stats([['8', 'research articles'], ['21', 'survey respondents'], ['65%', 'lack time to cook daily'], ['52%', 'are mindful of their diet']]) +
@@ -1126,6 +1129,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     h += '<img class="proj-cover" src="assets/' + p.cover + '.webp" alt="' + p.name + ' preview">';
     h += '<p class="mine"><span class="mono">My contribution</span>' + p.mine + '</p>';
     h += p.secs.map(function (s) { return '<section class="cols"><div><h3>' + s[0] + '</h3></div><div class="pbody"><h4>' + s[1] + '</h4>' + s[2] + '</div></section>'; }).join('');
+    if (p.nextUp) h += '<section class="cols"><div><h3>Next steps</h3></div><div class="pbody"><h4>What I would do next</h4>' + ticks(p.nextUp) + '</div></section>';
     h += '<div class="read pbox"><p>Want the full detail? Open the complete case study' + (p.proto ? ' or try the interactive prototype' : '') + '.</p><div class="read-btns">' + (p.proto ? '<a class="btn" href="' + p.proto + '" target="_blank" rel="noopener">Figma prototype &#8599;</a>' : '') + '<a class="btn ' + (p.proto ? 'ghost' : '') + '" href="' + p.pdf + '" target="_blank" rel="noopener">Full case study (PDF) &#8599;</a></div></div>';
     h += '<div class="next"><h2>Next project</h2><div class="cards" id="next-cards"></div></div>';
     h += '<footer><span class="mono">&copy; 2026 Sahil S Kattimani &middot; Bangalore, India</span><a class="mono" href="#contact">Contact &#8594;</a></footer>';
