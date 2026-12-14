@@ -215,9 +215,9 @@ img, canvas { max-width: 100%; }
 @keyframes flick { 0% { opacity: 0; } 25% { opacity: 1; color: var(--mt); } 50% { opacity: 0; } 75% { opacity: 1; color: var(--mt); } 100% { opacity: 1; } }
 .scene-head p { margin: 0; color: var(--muted); max-width: 40ch; }
 
-/* reveal on scroll: short and smooth (the old 5-step version looked like ~11fps) */
-.rv { transition: transform 0.38s cubic-bezier(.2,.7,.2,1), opacity 0.3s ease-out; }
-.js .rv:not(.in) { opacity: 0; transform: translateY(1rem); }
+/* reveal on scroll: same fade-up as the old stepped one, now a smooth 60fps transition */
+.rv { transition: transform 0.45s cubic-bezier(.22,.61,.36,1), opacity 0.45s linear; }
+.js .rv:not(.in) { opacity: 0; transform: translateY(1.75rem); }
 
 /* ===== HERO ===== */
 .hero { min-height: 100svh; display: flex; align-items: center; position: relative; overflow: clip; padding-block: 7.5rem 5rem; }
