@@ -215,9 +215,9 @@ img, canvas { max-width: 100%; }
 @keyframes flick { 0% { opacity: 0; } 25% { opacity: 1; color: var(--mt); } 50% { opacity: 0; } 75% { opacity: 1; color: var(--mt); } 100% { opacity: 1; } }
 .scene-head p { margin: 0; color: var(--muted); max-width: 40ch; }
 
-/* reveal on scroll: stepped, pixel-like */
-.rv { transition: transform 0.45s steps(5), opacity 0.45s steps(5); }
-.js .rv:not(.in) { opacity: 0; transform: translateY(1.75rem); }
+/* reveal on scroll: short and smooth (the old 5-step version looked like ~11fps) */
+.rv { transition: transform 0.38s cubic-bezier(.2,.7,.2,1), opacity 0.3s ease-out; }
+.js .rv:not(.in) { opacity: 0; transform: translateY(1rem); }
 
 /* ===== HERO ===== */
 .hero { min-height: 100svh; display: flex; align-items: center; position: relative; overflow: clip; padding-block: 7.5rem 5rem; }
@@ -669,7 +669,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         </div>
         <div class="kit pbox rv">
           <h3>Inventory: tools</h3>
-          <div class="tools"><div class="tool"><svg viewBox="0 0 38 57" width="22" height="32" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/></svg><span>Figma</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#001E36"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#31A8FF" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#31A8FF">Ps</text></svg><span>Photoshop</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#330000"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#FF9A00" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#FF9A00">Ai</text></svg><span>Illustrator</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#00005B"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#D291FF" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#D291FF">Ae</text></svg><span>After Effects</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#00005B"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#9999FF" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#9999FF">Pr</text></svg><span>Premiere Pro</span></div><div class="tool"><img src="assets/tools/maya.png" width="32" height="32" alt="" loading="lazy"><span>Autodesk Maya</span></div></div>
+          <div class="tools"><div class="tool"><svg viewBox="0 0 38 57" width="22" height="32" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/></svg><span>Figma</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#001E36"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#31A8FF" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#31A8FF">Ps</text></svg><span>Photoshop</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#330000"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#FF9A00" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#FF9A00">Ai</text></svg><span>Illustrator</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#00005B"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#D291FF" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#D291FF">Ae</text></svg><span>After Effects</span></div><div class="tool"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#00005B"/><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#9999FF" stroke-width="1.5"/><text x="16" y="22" text-anchor="middle" font-family="Space Grotesk, DM Sans, sans-serif" font-weight="700" font-size="16" fill="#9999FF">Pr</text></svg><span>Premiere Pro</span></div><div class="tool"><img src="assets/tools/maya.png" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Autodesk Maya</span></div></div>
           <h3>Research</h3>
           <div class="chips"><span>User research</span><span>Usability testing</span><span>Card sorting</span><span>Empathy mapping</span><span>Journey mapping</span><span>Competitive analysis</span></div>
           <h3>Design</h3>
@@ -747,7 +747,7 @@ html.lbo, html.lbo body { overflow: hidden; }
   /* ---------- content ---------- */
   var PROTO_AURISYNC = 'https://www.figma.com/proto/ZPszv4hGk6QaTSzCAdqiHO/Case-Study?node-id=1-735&p=f&viewport=-289%2C392%2C0.32&t=gqpCp9AZGtTi4bHP-1&scaling=contain&content-scaling=fixed&page-id=0%3A1';
   function ea(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
-  function fig(src, cap, cls) { var ca = ea(cap); return '<figure class="fig ' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/' + src + '.webp" data-cap="' + ca + '" aria-label="Enlarge image: ' + ca + '"><img src="assets/' + src + '.webp" alt="' + ca + '" loading="lazy"></button><figcaption>' + cap + '</figcaption></figure>'; }
+  function fig(src, cap, cls) { var ca = ea(cap); return '<figure class="fig ' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/' + src + '.webp" data-cap="' + ca + '" aria-label="Enlarge image: ' + ca + '"><img src="assets/' + src + '.webp" alt="' + ca + '" loading="lazy" decoding="async"></button><figcaption>' + cap + '</figcaption></figure>'; }
   function phones(list) { return '<div class="phones">' + list.map(function (p) { return fig(p[0], p[1], 'ph'); }).join('') + '</div>'; }
   function stats(list) { return '<div class="stats">' + list.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>'; }
   function ticks(list) { return '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
@@ -870,10 +870,10 @@ html.lbo, html.lbo body { overflow: hidden; }
     { id: 'comic', label: 'Comics', text: 'Made for Sparkle 2023, a national animation and multimedia event at St Aloysius College, Mangaluru.' }
   ];
   function cmp(k, label) {
-    return '<figure><div class="cmp"><img src="assets/sq/' + k + '-render.webp" alt="' + label + ', render" loading="lazy"><img class="w" src="assets/sq/' + k + '-wire.webp" alt="' + label + ', wireframe" loading="lazy"><span class="knob"></span><span class="lab l mono">Render</span><span class="lab r mono">Wireframe</span><input type="range" min="0" max="100" value="72" aria-label="Reveal the wireframe of ' + label + '"></div><figcaption>' + label + '</figcaption></figure>';
+    return '<figure><div class="cmp"><img src="assets/sq/' + k + '-render.webp" alt="' + label + ', render" loading="lazy" decoding="async"><img class="w" src="assets/sq/' + k + '-wire.webp" alt="' + label + ', wireframe" loading="lazy" decoding="async"><span class="knob"></span><span class="lab l mono">Render</span><span class="lab r mono">Wireframe</span><input type="range" min="0" max="100" value="72" aria-label="Reveal the wireframe of ' + label + '"></div><figcaption>' + label + '</figcaption></figure>';
   }
   function zimg(k, cap, tag, cls) {
-    return '<figure class="' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/sq/' + k + '.webp" data-cap="' + cap + '" aria-label="Enlarge: ' + cap + '"><img src="assets/sq/' + k + '.webp" alt="' + cap + '" loading="lazy"></button><figcaption>' + cap + (tag ? '<em>' + tag + '</em>' : '') + '</figcaption></figure>';
+    return '<figure class="' + (cls || '') + '"><button class="zoom" type="button" data-src="assets/sq/' + k + '.webp" data-cap="' + cap + '" aria-label="Enlarge: ' + cap + '"><img src="assets/sq/' + k + '.webp" alt="' + cap + '" loading="lazy" decoding="async"></button><figcaption>' + cap + (tag ? '<em>' + tag + '</em>' : '') + '</figcaption></figure>';
   }
   function vid(id, k, w, h, cap) {
     return '<div class="vbox" style="aspect-ratio:' + w + ' / ' + h + '"><video id="' + id + '" muted loop playsinline preload="none" poster="assets/sq/' + k + '-poster.webp" src="assets/sq/' + k + '.mp4" aria-label="' + cap + '"></video><button class="vt" type="button" data-for="' + id + '">Play</button></div>';
@@ -938,7 +938,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     var a = document.createElement('a');
     a.className = 'card pbox rv'; a.href = '#' + key; a.setAttribute('data-view', '');
     a.innerHTML = '<img class="cover" src="assets/' + p.cover + '.webp" alt="' + p.name + ' project preview">' +
-      '<div class="body"><div class="top"><h3><img class="lg" src="' + logoSrc(p) + '" alt="' + p.name + '" loading="lazy"></h3><span class="mono">' + p.year + '</span></div><p>' + p.short + '</p><ul class="tags">' + p.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><span class="open">Open project &#8599;</span></div>';
+      '<div class="body"><div class="top"><h3><img class="lg" src="' + logoSrc(p) + '" alt="' + p.name + '" loading="lazy" decoding="async"></h3><span class="mono">' + p.year + '</span></div><p>' + p.short + '</p><ul class="tags">' + p.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><span class="open">Open project &#8599;</span></div>';
     return a;
   }
   ORDER.forEach(function (k) { cardsEl.appendChild(cardHTML(k)); });
@@ -1210,7 +1210,7 @@ html.lbo, html.lbo body { overflow: hidden; }
   function observeReveals(root) {
     var els = root.querySelectorAll('.rv');
     if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add('in'); }); return; }
-    if (!revealIO) revealIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); headGlitch(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    if (!revealIO) revealIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); headGlitch(e.target); } }); }, { rootMargin: '0px 0px 10% 0px' });
     Array.prototype.forEach.call(els, function (e) { if (!e.classList.contains('in')) revealIO.observe(e); });
     setTimeout(function () { Array.prototype.forEach.call(els, function (e) { var r = e.getBoundingClientRect(); if (r.top < window.innerHeight) e.classList.add('in'); }); }, 600);
   }
