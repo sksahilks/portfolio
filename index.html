@@ -169,6 +169,8 @@ img, canvas { max-width: 100%; }
   footer { padding-bottom: 5.5rem; }
   #toast { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); max-width: 92vw; }
   #dockbtn { display: grid; place-items: center; position: fixed; z-index: 57; right: max(0.875rem, env(safe-area-inset-right, 0px)); bottom: max(0.875rem, env(safe-area-inset-bottom, 0px)); width: 3.25rem; height: 3.25rem; padding: 0; background: var(--main); color: var(--onm); border: 3px solid var(--main); box-shadow: 0.25rem 0.25rem 0 var(--amber); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #dockbtn { transition: transform 0.25s var(--ease); }
+  #dockbtn.away { transform: translateY(calc(100% + 1.5rem)); }
   #dockbtn svg { width: 1.5rem; height: 1.5rem; display: block; }
   #dockbtn .cl { display: none; }
   #dockbtn[aria-expanded="true"] { background: var(--ink-1); color: var(--mt); }
@@ -261,6 +263,9 @@ img, canvas { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .role .caret { display: none; } }
 .lede { max-width: 46ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 1.75rem; }
 .cta { display: flex; gap: 1.125rem; flex-wrap: wrap; }
+.cases { margin: 1.25rem 0 0; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--muted); }
+.cases a { color: var(--mt); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.cases a:hover, .cases a:focus-visible { text-decoration-thickness: 2px; }
 .card-id { padding: 1.125rem 1.25rem; align-self: end; transition: border-color 0.25s; }
 .card-id:hover, .card-id:focus-within { border-color: var(--main); }
 .card-id h2 { margin: 0 0 0.75rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--mt); text-transform: uppercase; display: flex; justify-content: space-between; }
@@ -605,6 +610,7 @@ html.lbo, html.lbo body { overflow: hidden; }
           <a class="btn" href="#work">View work &#8595;</a>
           <a class="btn ghost" href="#contact">Contact</a>
         </div>
+        <p class="cases mono">3 case studies: <a href="#curixa">Curixa</a> &middot; <a href="#aurisync">AuriSync</a> &middot; <a href="#cookit">CookIT</a></p>
       </div>
       <aside class="card-id pbox" aria-label="Quick facts">
         <div class="pimg" aria-hidden="true"><img src="assets/me.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></div>
@@ -1659,6 +1665,13 @@ html.lbo, html.lbo body { overflow: hidden; }
     document.addEventListener('click', function (e) { if (d.classList.contains('open') && !d.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.classList.contains('open')) { set(false); b.focus(); } });
     window.addEventListener('hashchange', function () { set(false); });
+    /* hide the button while scrolling down (it covers text), bring it back on scroll up, near the top or at the end */
+    var ly = window.scrollY;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, dy = y - ly; if (Math.abs(dy) < 8) return; ly = y;
+      var end = y + window.innerHeight >= document.documentElement.scrollHeight - 60;
+      b.classList.toggle('away', dy > 0 && y > 300 && !end && !d.classList.contains('open') && document.activeElement !== b);
+    }, { passive: true });
   })();
 
   /* ---------- quick message: three questions, then a ready-to-send email ---------- */
