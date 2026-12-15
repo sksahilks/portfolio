@@ -273,6 +273,7 @@ img, canvas { max-width: 100%; }
 .card-id dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .card-id dd { margin: 0; }
 .card-id { cursor: pointer; }
+.card-id dd { cursor: text; user-select: text; -webkit-user-select: text; }
 .cid-open { display: inline-block; margin-top: 0.875rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mt); text-decoration: none; transition: transform 0.2s; }
 .card-id:hover .cid-open, .cid-open:focus-visible { transform: translateX(0.25rem); text-decoration: underline; text-underline-offset: 0.3em; }
 .live { color: var(--mt); }
@@ -1663,7 +1664,17 @@ html.lbo, html.lbo body { overflow: hidden; }
   /* player card: a click anywhere on it opens About */
   (function cardLink() {
     var c = document.querySelector('.card-id'); if (!c) return;
-    c.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) return; location.hash = '#about'; });
+    var fine = matchMedia('(pointer: fine)').matches, tm = 0;
+    function sel() { var g = window.getSelection && window.getSelection(); return g && String(g).length > 0; }
+    c.addEventListener('mousedown', function (e) { if (e.detail > 1) clearTimeout(tm); });
+    c.addEventListener('dblclick', function () { clearTimeout(tm); });
+    c.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) return;
+      if (sel()) return;                       /* the visitor was selecting text to copy it */
+      clearTimeout(tm);
+      if (!fine) { location.hash = '#about'; return; }
+      tm = setTimeout(function () { if (!sel()) location.hash = '#about'; }, 260);  /* wait: a double-click selects a word */
+    });
   })();
 
   /* ---------- phone menu: expandable button, bottom right ---------- */
