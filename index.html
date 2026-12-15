@@ -272,6 +272,17 @@ img, canvas { max-width: 100%; }
 .card-id dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.375rem 1rem; font-size: 0.92rem; }
 .card-id dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .card-id dd { margin: 0; }
+/* small step diagram used in case studies */
+.flow { list-style: none; margin: 1.25rem 0; padding: 0; display: flex; gap: 1.5rem; }
+.flow li { position: relative; flex: 1 1 0; min-width: 0; border: var(--u) solid var(--line); background: var(--ink-1); padding: 0.75rem 0.875rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.flow li .mono { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--mt); }
+.flow li b { font-size: 0.95rem; color: var(--cream); }
+.flow li small { font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.3rem; top: 50%; transform: translateY(-50%); width: 1.1rem; text-align: center; color: var(--mt); font-family: var(--mono); line-height: 1; }
+@media (max-width: 700px) {
+  .flow { flex-direction: column; gap: 1.5rem; }
+  .flow li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -1.35rem; transform: translateX(-50%); }
+}
 .card-id { cursor: pointer; }
 .card-id dd { cursor: text; user-select: text; -webkit-user-select: text; }
 .cid-open { display: inline-block; margin-top: 0.875rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mt); text-decoration: none; transition: transform 0.2s; }
@@ -762,6 +773,7 @@ html.lbo, html.lbo body { overflow: hidden; }
   function phones(list) { return '<div class="phones">' + list.map(function (p) { return fig(p[0], p[1], 'ph'); }).join('') + '</div>'; }
   function stats(list) { return '<div class="stats">' + list.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>'; }
   function ticks(list) { return '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
+  function flow(steps) { return '<ol class="flow">' + steps.map(function (t, i) { return '<li><span class="mono">0' + (i + 1) + '</span><b>' + t[0] + '</b><small>' + t[1] + '</small></li>'; }).join('') + '</ol>'; }
   function pair(a, b) { return '<div class="pair">' + a + b + '</div>'; }
   function system(sw, fonts, note) {
     return '<div class="ds"><h5 class="mono">Typography and colour</h5><div class="sws">' + sw.map(function (c) { return '<div class="sw" role="button" tabindex="0" data-hex="' + c[1] + '" aria-label="Copy colour code ' + c[1] + ' (' + c[0] + ')"><i style="background:' + c[1] + '"></i><span><b>' + c[0] + '</b>' + c[1] + '<em class="cp">Click to copy</em></span></div>'; }).join('') + '</div>' +
@@ -788,6 +800,7 @@ html.lbo, html.lbo body { overflow: hidden; }
           callout('People prefer guidance over restriction. Learners get fragmented journeys because recommendations pull attention away and nothing marks an end.')],
         ['Key decision', 'One mode became two',
           '<p>Comparing YouTube, Instagram and Duolingo showed that no platform offers bounded, goal-oriented discovery. So Curixa has Structured Learning for goals and Bounded Exploration for curiosity. Both are finite, and both start from the intent you set.</p>' +
+          flow([['Set an intent', 'What you want to learn or explore'], ['Pick a mode', 'Structured Learning or Bounded Exploration'], ['Finish the journey', 'A finite playlist with a clear ending']]) +
           pair('<div class="mode"><span class="mono">Mode 1</span><b>Structured Learning</b><p>Skill-building, goal-oriented, with a clear completion.</p></div>', '<div class="mode"><span class="mono">Mode 2</span><b>Bounded Exploration</b><p>Curiosity-driven, flexible and finite.</p></div>') +
           '<p>Features were cut to five: content journeys, intent setup, completion states, progress tracking and bounded exploration.</p>'],
         ['Curation', 'AI keeps the journey finite',
@@ -826,7 +839,8 @@ html.lbo, html.lbo body { overflow: hidden; }
           ticks(['Effortless: open the app, auto-detect, "All Set".', 'Light tweak: re-test the sound and see the updated result.', 'Manual control: open Advanced, adjust the EQ, return home.']) +
           fig('au-sitemap', 'Sitemap, built from the card sorting results (click to enlarge)', 'tall')],
         ['Concept', 'How auto-detection would work',
-          '<p>Shaped with my mentor: the app detects the device, samples background noise through the mic, and uses a loopback check to compare what plays with what is heard. It is a design concept in a prototype, not a working audio engine.</p>'],
+          '<p>Shaped with my mentor: the app detects the device, samples background noise through the mic, and uses a loopback check to compare what plays with what is heard. It is a design concept in a prototype, not a working audio engine.</p>' +
+          flow([['Detect the device', 'Which headphones or speakers are connected'], ['Sample the room', 'The mic listens to background noise'], ['Loopback check', 'Compare what plays with what is heard'], ['Tune the sound', 'Set automatically, with Advanced on request']])],
         ['Final design', 'Smart Mode by default, Advanced on request',
           fig('au-smart', '1. Home: one detected device, one clear "All Set" state', 'wide') + fig('au-advanced2', '2. Advanced: equalizer presets, a 6-band custom equalizer, tone, output, noise control and utilities', 'wide') + fig('au-devices', '3. Devices detected: pick the device to pair', 'wide') + fig('au-advanced', '4. Connected device: noise suppression, spatial audio, quick adjusts and equalizer', 'wide') + fig('au-settings', '5. Settings: power and performance, app information, privacy, languages and support', 'wide') +
           system([['Theme blue', '#4E9BFF'], ['Highlight', '#FAEEBF'], ['Deep navy', '#02071C'], ['Navy', '#05142E'], ['White', '#FFFFFF']], [['Inter', 'Inter, sans-serif', 'Titles: SemiBold · Body: Regular']], 'Theme blue and highlight are the brand colours; tints, shades and fades of them are used across the screens, with black and white.')],
