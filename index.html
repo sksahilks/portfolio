@@ -87,8 +87,8 @@ img, canvas { max-width: 100%; }
 
 /* HUD */
 .hud { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
-/* phones: the browser bar hides/shows while scrolling and resizes a bottom-anchored fixed layer late, so the corners jumped. Pin the layer to the normal (bar visible) screen height from the top, so it never reacts to the bar. */
-@supports (height: 100svh) { .hud { bottom: auto; height: 100svh; } }
+/* phones: the browser bar hides/shows while scrolling and resizes a bottom-anchored fixed layer late, so the corners jumped up then settled. Pin the layer to the largest viewport from the top instead. */
+@supports (height: 100lvh) { .hud { bottom: auto; height: 100lvh; } }
 .hud > * { pointer-events: auto; }
 .hud-top {
   position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
