@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="assets/fonts/roboto-slab-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Sahil S Kattimani | UI/UX | Visual Designer</title>
@@ -579,6 +580,18 @@ html.lbo, html.lbo body { overflow: hidden; }
   .js .rv:not(.in) { opacity: 1; transform: none; }
 }
 </style>
+<script>
+/* Google Analytics (visit counts only: no ad signals). Skipped on localhost and for the site owner (?noga=1 once on your own devices, ?noga=0 to undo). */
+(function () {
+  var id = 'G-P4FCF28G06';
+  try { if (/[?&]noga=1/.test(location.search)) localStorage.setItem('noga', '1'); if (/[?&]noga=0/.test(location.search)) localStorage.removeItem('noga'); if (localStorage.getItem('noga')) return; } catch (e) {}
+  if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+  window.dataLayer = window.dataLayer || []; function g() { dataLayer.push(arguments); } window.gtag = g;
+  g('js', new Date()); g('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(t);
+  addEventListener('hashchange', function () { g('event', 'route_view', { route: location.hash || '#top' }); });
+})();
+</script>
 </head>
 <body>
 <nav aria-label="Skip link"><a id="skip" href="#top">Skip to main content</a></nav>
@@ -732,7 +745,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         </div>
       </div>
       <footer>
-        <span class="mono">&copy; 2026 Sahil S Kattimani &middot; Bangalore, India<span class="xm" hidden> &middot; Happy holidays</span></span>
+        <span class="mono">&copy; 2026 Sahil S Kattimani &middot; Bangalore, India &middot; Anonymous visit stats (Google Analytics)<span class="xm" hidden> &middot; Happy holidays</span></span>
         <span class="mono">UI/UX | Visual Designer</span>
       </footer>
     </div>
