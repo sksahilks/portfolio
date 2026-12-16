@@ -1132,11 +1132,24 @@ html.lbo, html.lbo body { overflow: hidden; }
       else blip(700, 820, 0.035, 0.018);
     }, true);
     var lastP = 0;
-    /* name glitch: a short burst of random stepped tones, about as long as the 300ms visual glitch */
+    /* name click: TV static, then crackles and a rising hiss as the lights come back (about 2.6s, matching the visual) */
+    var NB = null;
+    function noiseBuf(a) { if (!NB) { NB = a.createBuffer(1, a.sampleRate, a.sampleRate); var d = NB.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return NB; }
+    function nz(delay, dur, f0, f1, q, vol, chop) {
+      var a = ctx(); if (!a) return; var t = a.currentTime + delay, s = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain();
+      s.buffer = noiseBuf(a); s.loop = true; bp.type = 'bandpass'; bp.Q.value = q; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      if (chop) { for (var x = 0; x < dur; x += 0.02 + Math.random() * 0.03) g.gain.setValueAtTime(vol * (Math.random() < 0.35 ? 0.15 : 1), t + x); }
+      else { g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+      g.gain.setValueAtTime(0.0001, t + dur);
+      s.connect(bp); bp.connect(g); g.connect(a.destination); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+    }
     document.addEventListener('nameglitch', function () {
       if (!on) return;
-      for (var i = 0; i < 7; i++) { var f = 180 + Math.random() * 1500; blip(f, f * (0.5 + Math.random() * 0.9), 0.04, 0.02, i * 0.042); }
-      blip(90, 60, 0.28, 0.025);
+      nz(0, 0.3, 2400, 600, 0.7, 0.05, true); blip(58, 52, 0.3, 0.02);
+      for (var i = 0; i < 20; i++) nz(0.5 + Math.pow(Math.random(), 0.8) * 1.9, 0.006 + Math.random() * 0.012, 1500 + Math.random() * 3500, 900, 1.2, 0.045, false);
+      nz(0.6, 1.9, 1200, 5000, 0.5, 0.012, false);
+      blip(2400, 3200, 0.03, 0.012, 2.35);
     });
     function pew() { blip(1500, 160, 0.17, 0.03); blip(900, 120, 0.2, 0.018, 0.02); }
     document.addEventListener('click', function (e) {
@@ -1654,7 +1667,9 @@ html.lbo, html.lbo body { overflow: hidden; }
       fx.setTransform(1, 0, 0, 1, 0, 0);
       if (t > IEND) { intro = false; document.dispatchEvent(new Event('nameon')); }
     }
-    var stale = false;
+    var stale = false, rowsArr = [];
+    /* the name is drawn from our own 5x7 pixel letters (each pixel = 2x2 lights), so every letter has the same stroke, spacing and centring */
+    var GL = { A: [14, 17, 17, 31, 17, 17, 17], H: [17, 17, 17, 31, 17, 17, 17], I: [31, 4, 4, 4, 4, 4, 31], K: [17, 18, 20, 24, 20, 18, 17], L: [16, 16, 16, 16, 16, 16, 31], M: [17, 27, 21, 21, 17, 17, 17], N: [17, 25, 21, 19, 17, 17, 17], S: [15, 16, 16, 14, 1, 1, 30], T: [31, 4, 4, 4, 4, 4, 4] };
     function build() {
       h.style.fontSize = ''; var avail = h.parentElement.clientWidth, mw = 0, fs0 = parseFloat(getComputedStyle(h).fontSize);
       Array.prototype.forEach.call(h.querySelectorAll('.nl'), function (sp) { mw = Math.max(mw, sp.getBoundingClientRect().width); });
@@ -1663,48 +1678,66 @@ html.lbo, html.lbo body { overflow: hidden; }
       var nW = Math.round(r0.width), nH = Math.round(r0.height); if (!nW || !nH) { stale = true; return; } W = nW; H = nH; stale = false;
       [cvn, txt, lay].forEach(function (c) { c.width = (W + PAD * 2) * dpr; c.height = (H + PAD * 2) * dpr; });
       cvn.style.width = (W + PAD * 2) + 'px'; cvn.style.height = (H + PAD * 2) + 'px';
-      tk.setTransform(dpr, 0, 0, dpr, 0, 0); tk.clearRect(0, 0, W + PAD * 2, H + PAD * 2);
-      var fs = parseFloat(cs.fontSize); tk.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; tk.fillStyle = C.main; tk.textBaseline = 'alphabetic';
-      if ('letterSpacing' in tk && cs.letterSpacing !== 'normal') tk.letterSpacing = cs.letterSpacing;
-      var nls = h.querySelectorAll('.nl'); lineB = nls.length > 1 ? ((nls[0].getBoundingClientRect().bottom + nls[1].getBoundingClientRect().top) / 2 - r0.top + PAD) : 1e9;
-      Array.prototype.forEach.call(nls, function (sp) {
-        var ln = sp.textContent.toUpperCase(), rc = sp.getBoundingClientRect(), m = tk.measureText(ln), asc = m.fontBoundingBoxAscent || fs * 0.8, dsc = m.fontBoundingBoxDescent || fs * 0.2;
-        tk.fillText(ln, rc.left - r0.left + PAD, rc.top - r0.top + (rc.height - (asc + dsc)) / 2 + asc + PAD);
-      });
-      var pitch = Math.max(4, Math.round(fs / 20)), mk = tk.getImageData(0, 0, txt.width, txt.height).data;
       tk.setTransform(dpr, 0, 0, dpr, 0, 0); tk.clearRect(0, 0, W + PAD * 2, H + PAD * 2); tk.fillStyle = C.main;
-      dots = []; dotR = pitch * 0.43;
-      for (var gy = 0; gy < H + PAD * 2; gy += pitch) for (var gx = 0; gx < W + PAD * 2; gx += pitch) {
-        var sx = Math.round((gx + pitch / 2) * dpr), sy = Math.round((gy + pitch / 2) * dpr);
-        if (sx < txt.width && sy < txt.height && mk[(sy * txt.width + sx) * 4 + 3] > 120) { tk.beginPath(); tk.arc(gx + pitch / 2, gy + pitch / 2, pitch * 0.43, 0, 6.2832); tk.fill(); dots.push({ x: gx + pitch / 2, y: gy + pitch / 2, l: gy + pitch / 2 < lineB ? 0 : 1, o: (gx / (W + PAD * 2)) * 0.6 + Math.random() * 0.4 }); }
-      }
+      var fs = parseFloat(cs.fontSize), nls = h.querySelectorAll('.nl');
+      lineB = nls.length > 1 ? ((nls[0].getBoundingClientRect().bottom + nls[1].getBoundingClientRect().top) / 2 - r0.top + PAD) : 1e9;
+      var maxD = 1; Array.prototype.forEach.call(nls, function (sp) { var c = 0, t = sp.textContent.toUpperCase(); for (var k = 0; k < t.length; k++) c += t[k] === ' ' ? 4 : 6; maxD = Math.max(maxD, (c - 1) * 2); });
+      var pitch = Math.max(3, Math.min(fs * 0.72 / 14, (avail || W) * 0.98 / maxD));
+      dots = []; rowsArr = []; dotR = pitch * 0.43; var rowMap = {};
+      Array.prototype.forEach.call(nls, function (sp, li) {
+        var ln = sp.textContent.toUpperCase(), rc = sp.getBoundingClientRect(), x0 = rc.left - r0.left + PAD, y0 = rc.top - r0.top + (rc.height - 14 * pitch) / 2 + PAD, cx = 0;
+        for (var k = 0; k < ln.length; k++) {
+          var g = GL[ln[k]]; if (ln[k] === ' ') { cx += 4; continue; } if (!g) { cx += 6; continue; }
+          for (var gy = 0; gy < 7; gy++) for (var gx = 0; gx < 5; gx++) { if (!((g[gy] >> (4 - gx)) & 1)) continue;
+            for (var dy = 0; dy < 2; dy++) for (var dx = 0; dx < 2; dx++) {
+              var px = x0 + ((cx + gx) * 2 + dx) * pitch + pitch / 2, py = y0 + (gy * 2 + dy) * pitch + pitch / 2, ry = li * 100 + gy * 2 + dy;
+              var d = { x: px, y: py, l: li, o: (px / (W + PAD * 2)) * 0.6 + Math.random() * 0.4, ko: 0, ro: 0, sd: 0 };
+              dots.push(d); (rowMap[ry] = rowMap[ry] || []).push(d);
+              tk.beginPath(); tk.arc(px, py, dotR, 0, 6.2832); tk.fill();
+            } }
+          cx += 6;
+        }
+      });
+      Object.keys(rowMap).sort(function (a, b) { return a - b; }).forEach(function (k) { rowsArr.push(rowMap[k]); });
       glow.width = txt.width; glow.height = txt.height; var gk = glow.getContext('2d'); gk.clearRect(0, 0, glow.width, glow.height); gk.shadowColor = 'rgba(' + RGB.main + ',0.35)'; gk.shadowBlur = 24 * dpr; gk.drawImage(txt, 0, 0);
-      cell = pitch * 2; cells = [];
-      var id = mk;
-      for (var y = 0; y < H + PAD * 2; y += cell) for (var x = 0; x < W + PAD * 2; x += cell) {
-        var px = Math.round((x + cell / 2) * dpr), py = Math.round((y + cell / 2) * dpr), ok = false;
-        for (var oy = 0; oy < 2 && !ok; oy++) for (var ox = 0; ox < 2 && !ok; ox++) { var qx = Math.round((x + ox * cell * 0.9) * dpr), qy = Math.round((y + oy * cell * 0.9) * dpr); if (qx < txt.width && qy < txt.height && id[(qy * txt.width + qx) * 4 + 3] > 20) ok = true; }
-        if (ok) cells.push({ x: x, y: y, dx: 0, dy: 0 });
+      if (dots.length) h.classList.add('fx'); else h.classList.add('rd');
+    }
+    var gLast = 0, gGap = 100, gOff = [], rl = null;
+    /* constant glitch: every ~0.1s pick 2-3 rows of lights; they randomly switch off along the whole row, the rows above and below only a little */
+    function gUpdate(now) {
+      if (now - gLast < gGap) return; gLast = now; gGap = 80 + Math.random() * 140; gOff = [];
+      var n = 2 + ((Math.random() * 2) | 0), R = rowsArr.length; if (!R) return;
+      for (var k = 0; k < n; k++) {
+        var ri = (Math.random() * R) | 0;
+        rowsArr[ri].forEach(function (d) { if (Math.random() < 0.5) gOff.push(d); });
+        [ri - 1, ri + 1].forEach(function (j) { if (rowsArr[j]) rowsArr[j].forEach(function (d) { if (Math.random() < 0.12) gOff.push(d); }); });
       }
-      if (cells.length) h.classList.add('fx'); else h.classList.add('rd');
+    }
+    function eraseDots(list) { var sz = Math.ceil((dotR * 2 + 2) * dpr); list.forEach(function (q) { fx.clearRect(Math.floor((q.x - dotR - 1) * dpr), Math.floor((q.y - dotR - 1) * dpr), sz, sz); }); }
+    /* click: lights go out, then come back at random with a flicker, like a TV answering a remote */
+    function drawRelight(t) {
+      fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.globalAlpha = 0.07; fx.fillStyle = C.main; fx.beginPath();
+      dots.forEach(function (q) { fx.moveTo(q.x + dotR, q.y); fx.arc(q.x, q.y, dotR, 0, 6.2832); }); fx.fill(); fx.globalAlpha = 1;
+      var tr = t - 0.3, n = 0, fresh = [], lit = [];
+      dots.forEach(function (q) { var age = tr - q.ro; if (age < 0) return; if (age < 0.24 && ((age * 61 + q.sd) % 1) > 0.55) return; n++; (age < 0.09 ? fresh : lit).push(q); });
+      fx.save(); fx.setTransform(1, 0, 0, 1, 0, 0); fx.globalAlpha = n / (dots.length || 1); fx.drawImage(glow, 0, 0); fx.restore(); fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fx.fillStyle = C.main; fx.beginPath(); lit.forEach(function (q) { fx.moveTo(q.x + dotR, q.y); fx.arc(q.x, q.y, dotR, 0, 6.2832); }); fx.fill();
+      fx.fillStyle = C.tint; fx.beginPath(); fresh.forEach(function (q) { fx.moveTo(q.x + dotR * 1.15, q.y); fx.arc(q.x, q.y, dotR * 1.15, 0, 6.2832); }); fx.fill();
+      fx.setTransform(1, 0, 0, 1, 0, 0);
     }
     function draw(now) {
-      if (!W || !cells.length) return;
-      var t = reduced ? 0 : now / 1000, CW = W + PAD * 2, CH = H + PAD * 2, r = h.getBoundingClientRect(), px = ptr.x - r.left + PAD, py = ptr.y - r.top + PAD;
-      var R = cell * 8, maxShift = Math.max(3, cell * 0.28), live = !reduced && fine && px > -R && py > -R && px < CW + R && py < CH + R;
+      if (!W || !dots.length) return;
+      var t = reduced ? 0 : now / 1000, CW = W + PAD * 2, CH = H + PAD * 2;
       fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, cvn.width, cvn.height);
-      if (intro) drawIntro(now); else fx.drawImage(glow, 0, 0);
-      if (!intro && !reduced && fine) {
-        var mv = [];
-        for (var i = 0; i < cells.length; i++) {
-          var c = cells[i], tx = 0, ty = 0;
-          if (live) { var ddx = c.x + cell / 2 - px, ddy = c.y + cell / 2 - py, d = Math.hypot(ddx, ddy); if (d < R) { var f = Math.pow(1 - d / R, 2) * maxShift; tx = ddx / (d || 1) * f; ty = ddy / (d || 1) * f; } }
-          c.dx += (tx - c.dx) * 0.16; c.dy += (ty - c.dy) * 0.16;
-          if (Math.abs(c.dx) >= 0.3 || Math.abs(c.dy) >= 0.3) mv.push(c);
+      if (intro) drawIntro(now);
+      else {
+        var tt = rl ? (now - rl.t0) / 1000 : 0; if (rl && tt > 2.75) rl = null;
+        if (rl && tt >= 0.3) drawRelight(tt);
+        else {
+          fx.drawImage(glow, 0, 0);
+          if (rl) { var pr = tt / 0.3; eraseDots(dots.filter(function (q) { return q.ko < pr; })); }
+          else if (!reduced) { gUpdate(now); eraseDots(gOff); }
         }
-        var sw = Math.round(cell * dpr);
-        mv.forEach(function (c) { fx.clearRect(Math.round(c.x * dpr), Math.round(c.y * dpr), sw, sw); });
-        mv.forEach(function (c) { var sx = Math.round(c.x * dpr), sy = Math.round(c.y * dpr); fx.drawImage(txt, sx, sy, sw, sw, sx + Math.round(c.dx * dpr), sy + Math.round(c.dy * dpr), sw, sw); });
       }
       ly2.setTransform(dpr, 0, 0, dpr, 0, 0); ly2.globalCompositeOperation = 'source-over'; ly2.clearRect(0, 0, CW, CH);
       var P = 7, speed = 5, shift = (t * speed) % P;
@@ -1738,7 +1771,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       fx.restore();
     }
     window.addEventListener('mousemove', function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
-    h.addEventListener('click', function () { if (reduced || intro) return; cUntil = performance.now() + 300; cLast = 0; document.dispatchEvent(new Event('nameglitch')); });
+    h.addEventListener('click', function () { if (reduced || intro) return; var n = performance.now(); cUntil = n + 300; cLast = 0; rl = { t0: n }; dots.forEach(function (q) { q.ko = Math.random(); q.ro = 0.15 + Math.pow(Math.random(), 1.25) * 1.9; q.sd = Math.random(); }); document.dispatchEvent(new Event('nameglitch')); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
     var rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
     document.addEventListener('themechange', function () { stale = true; build(); });
