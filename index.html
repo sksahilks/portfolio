@@ -122,6 +122,7 @@ img, canvas { max-width: 100%; }
 .card.gl .cover { animation: cover-glitch 0.3s steps(1) 1; }
 #skip { position: fixed; left: 0.75rem; top: -60px; z-index: 200; background: var(--main); color: var(--onm); padding: 0.625rem 0.875rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 #skip:focus { top: 0.75rem; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
 #snd { position: fixed; top: 1rem; right: 5.75rem; z-index: 56; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; background: var(--ink-0); color: var(--muted); border: 3px solid var(--line); padding: 0; cursor: pointer; }
 #shr { position: fixed; top: 1rem; right: 3rem; z-index: 56; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; background: var(--ink-0); color: var(--muted); border: 3px solid var(--line); padding: 0; cursor: pointer; transition: color 0.12s ease-out, border-color 0.12s ease-out; }
 #shr:hover, #shr:focus-visible, #shr.ok { color: var(--mt); border-color: var(--main); }
@@ -728,7 +729,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         </div>
       </div>
       <footer>
-        <span class="mono">&copy; 2026 Sahil S Kattimani &middot; Bangalore, India</span>
+        <span class="mono">&copy; 2026 Sahil S Kattimani &middot; Bangalore, India<span class="xm" hidden> &middot; Happy holidays</span></span>
         <span class="mono">UI/UX | Visual Designer</span>
       </footer>
     </div>
@@ -752,6 +753,8 @@ html.lbo, html.lbo body { overflow: hidden; }
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Christmas touches: on from 15 Dec to 2 Jan (?xmas=1 forces on, ?xmas=0 off) */
+  var XM = (function () { var q = location.search, n = new Date(), m = n.getMonth(), d = n.getDate(); if (/[?&]xmas=1/.test(q)) return true; if (/[?&]xmas=0/.test(q)) return false; return (m === 11 && d >= 15) || (m === 0 && d <= 2); })();
   var fine = window.matchMedia('(pointer: fine)').matches;
   var CS = getComputedStyle(document.documentElement);
   function tok(n) { return CS.getPropertyValue(n).trim(); }
@@ -1299,6 +1302,7 @@ html.lbo, html.lbo body { overflow: hidden; }
           if (al <= 0) continue;
           var d = r / h, y = m.top ? r * B : H - (r + 1) * B;
           x.fillStyle = 'rgba(' + Math.round(MN[0] + (FAR[0] - MN[0]) * d) + ',' + Math.round(MN[1] + (FAR[1] - MN[1]) * d) + ',' + Math.round(MN[2] + (FAR[2] - MN[2]) * d) + ',' + ((0.18 - d * 0.1) * al).toFixed(3) + ')';
+          if (XM && !m.top && h >= 5 && r === Math.min(full, h - 1)) x.fillStyle = 'rgba(255,255,255,' + (0.34 * al) + ')';
           x.fillRect(i * B, y, B, B);
         }
       }
@@ -1311,6 +1315,31 @@ html.lbo, html.lbo body { overflow: hidden; }
     var mtOn = true, mtLast = 0, mtGap = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4 ? 120 : 80;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { mtOn = e[0].isIntersecting; }, { rootMargin: '80px' }).observe(document.getElementById('home'));
     (function mtLoop(t) { if (mtOn && !document.hidden && t - mtLast > mtGap) { mtLast = t; paintMtn(t); } requestAnimationFrame(mtLoop); })(0);
+  }
+
+  /* ---------- christmas: light pixel snow on the home page only ---------- */
+  if (XM) {
+    Array.prototype.forEach.call(document.querySelectorAll('.xm'), function (e) { e.hidden = false; });
+    if (!reduced) {
+      var sc = document.createElement('canvas'); sc.id = 'snow'; sc.setAttribute('aria-hidden', 'true'); document.body.appendChild(sc);
+      var sx2 = sc.getContext('2d'), fl = [], SW = 0, SH = 0, sLast = 0;
+      function snowSize() { SW = sc.width = window.innerWidth; SH = sc.height = window.innerHeight; }
+      snowSize(); window.addEventListener('resize', snowSize);
+      for (var si = 0, sn = window.innerWidth < 700 ? 14 : 26; si < sn; si++) fl.push({ x: Math.random(), y: Math.random(), s: Math.random() < 0.4 ? 5 : 3, v: 14 + Math.random() * 22, p: Math.random() * 6.28, a: 0.35 + Math.random() * 0.35 });
+      (function snowLoop(t) {
+        requestAnimationFrame(snowLoop);
+        var onProj = /^#(curixa|aurisync|cookit)/.test(location.hash);
+        sc.style.display = onProj ? 'none' : 'block';
+        if (onProj || document.hidden || t - sLast < 33) return;
+        var dt = Math.min(0.1, (t - sLast) / 1000); sLast = t;
+        sx2.clearRect(0, 0, SW, SH); sx2.fillStyle = C.tint;
+        fl.forEach(function (f) {
+          f.y += f.v * dt / SH; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+          sx2.globalAlpha = f.a; sx2.fillRect(Math.round(f.x * SW + Math.sin(t / 1400 + f.p) * 12), Math.round(f.y * SH), f.s, f.s);
+        });
+        sx2.globalAlpha = 1;
+      })(0);
+    }
   }
 
   /* ---------- scroll pixels: a few pixels in the side gutters follow the scroll, then rest ---------- */
@@ -1434,6 +1463,10 @@ html.lbo, html.lbo body { overflow: hidden; }
       }
       RP.forEach(function (q) { R(q[0], q[1], q[2], q[3], C.ink0, 2, gj * 2, 0); });
       RP.forEach(function (q, i) { R(q[0], q[1], q[2], q[3], C.main, 0, gj * 2 + (i === 0 ? wob : 0), 0); });
+      if (XM) { /* tiny santa hat */
+        R(3, 0, 3, 1, '#E5484D', 0, gj * 2 + wob, 0); R(2, 1, 5, 1, '#E5484D', 0, gj * 2, 0);
+        R(0, 2, 9, 1, '#F4F4F4', 0, gj * 2, 0); R(5, -1, 1, 1, '#F4F4F4', 0, gj * 2 + wob, 0);
+      }
       if (t > 0.5) {
         var px = Math.round(robot.ex * sx) + gj * 2, py = Math.round(robot.ey * sy), cells = null;
         var shut = t < 0.58 || (!em && ((t > 1.1 && t < 1.18) || (look >= 0 && lt < 0.07 && look % 2 === 1))) || (t >= RT.glitch && (!em || mood === 'sleepy'));
