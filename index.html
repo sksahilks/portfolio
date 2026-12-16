@@ -123,6 +123,9 @@ img, canvas { max-width: 100%; }
 #skip { position: fixed; left: 0.75rem; top: -60px; z-index: 200; background: var(--main); color: var(--onm); padding: 0.625rem 0.875rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 #skip:focus { top: 0.75rem; }
 #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+#fw { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+#nymsg { position: fixed; z-index: 55; left: 50%; transform: translateX(-50%); bottom: 1.1rem; padding: 0.4rem 0.8rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--mt); background: rgba(var(--ink-rgb), 0.72); border: var(--u) solid var(--line); text-shadow: 0 0 10px rgba(var(--main-rgb), 0.45); pointer-events: none; }
+@media (min-width: 901px) { #nymsg { bottom: auto; top: 1.25rem; } }
 #snd { position: fixed; top: 1rem; right: 5.75rem; z-index: 56; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; background: var(--ink-0); color: var(--muted); border: 3px solid var(--line); padding: 0; cursor: pointer; }
 #shr { position: fixed; top: 1rem; right: 3rem; z-index: 56; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; background: var(--ink-0); color: var(--muted); border: 3px solid var(--line); padding: 0; cursor: pointer; transition: color 0.12s ease-out, border-color 0.12s ease-out; }
 #shr:hover, #shr:focus-visible, #shr.ok { color: var(--mt); border-color: var(--main); }
@@ -755,6 +758,8 @@ html.lbo, html.lbo body { overflow: hidden; }
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Christmas touches: on from 15 Dec to 2 Jan (?xmas=1 forces on, ?xmas=0 off) */
   var XM = (function () { var q = location.search, n = new Date(), m = n.getMonth(), d = n.getDate(); if (/[?&]xmas=1/.test(q)) return true; if (/[?&]xmas=0/.test(q)) return false; return (m === 11 && d >= 15) || (m === 0 && d <= 2); })();
+  /* New Year fireworks: 31 Dec to 2 Jan, ending together with the Christmas touches (?ny=1 forces on, ?ny=0 off) */
+  var NY = (function () { var q = location.search, n = new Date(), m = n.getMonth(), d = n.getDate(); if (/[?&]ny=1/.test(q)) return true; if (/[?&]ny=0/.test(q)) return false; return XM && ((m === 11 && d === 31) || (m === 0 && d <= 2)); })();
   var fine = window.matchMedia('(pointer: fine)').matches;
   var CS = getComputedStyle(document.documentElement);
   function tok(n) { return CS.getPropertyValue(n).trim(); }
@@ -1318,9 +1323,9 @@ html.lbo, html.lbo body { overflow: hidden; }
   }
 
   /* ---------- christmas: light pixel snow on the home page only ---------- */
-  if (XM) {
-    Array.prototype.forEach.call(document.querySelectorAll('.xm'), function (e) { e.hidden = false; });
-    if (!reduced) {
+  if (XM || NY) {
+    Array.prototype.forEach.call(document.querySelectorAll('.xm'), function (e) { e.hidden = false; if (NY) e.textContent = ' \u00b7 Happy New Year 2027'; });
+    if (XM && !reduced) {
       var sc = document.createElement('canvas'); sc.id = 'snow'; sc.setAttribute('aria-hidden', 'true'); document.body.appendChild(sc);
       var sx2 = sc.getContext('2d'), fl = [], SW = 0, SH = 0, sLast = 0;
       function snowSize() { SW = sc.width = window.innerWidth; SH = sc.height = window.innerHeight; }
@@ -1338,6 +1343,50 @@ html.lbo, html.lbo body { overflow: hidden; }
           sx2.globalAlpha = f.a; sx2.fillRect(Math.round(f.x * SW + Math.sin(t / 1400 + f.p) * 12), Math.round(f.y * SH), f.s, f.s);
         });
         sx2.globalAlpha = 1;
+      })(0);
+    }
+  }
+
+  /* ---------- new year: pixel firework bursts + a constant greeting (home page only) ---------- */
+  if (NY) {
+    var nm = document.createElement('div'); nm.id = 'nymsg'; nm.className = 'mono'; nm.textContent = 'Happy New Year 2027'; document.body.appendChild(nm);
+    if (!reduced) {
+      var fc = document.createElement('canvas'); fc.id = 'fw'; fc.setAttribute('aria-hidden', 'true'); document.body.appendChild(fc);
+      var fx = fc.getContext('2d'), FW = 0, FH = 0, rk = [], sp = [], nextL = 1.2, fLast = 0, fT = 0, G3 = 3;
+      function fwSize() { FW = fc.width = window.innerWidth; FH = fc.height = window.innerHeight; }
+      fwSize(); window.addEventListener('resize', fwSize);
+      function launch() {
+        var x = FW * (0.12 + Math.random() * 0.76), apex = FH * (0.16 + Math.random() * 0.3);
+        rk.push({ x0: x, x1: x + (Math.random() - 0.5) * FW * 0.12, y0: FH + 6, y1: apex, T: 1.0 + Math.random() * 0.5, t: 0, tr: [] });
+      }
+      function burst(x, y) {
+        var pal = [C.main, C.amber, C.tint, C.glitch, '#FFFFFF'], c1 = pal[(Math.random() * pal.length) | 0], c2 = pal[(Math.random() * pal.length) | 0], n = 40 + ((Math.random() * 16) | 0);
+        for (var i = 0; i < n; i++) {
+          var an = Math.PI * 2 * i / n + Math.random() * 0.15, ring = i % 2, v = (ring ? 100 : 175) * (0.85 + Math.random() * 0.3);
+          sp.push({ x: x, y: y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, life: 1.9 + Math.random() * 0.9, age: 0, c: ring ? c2 : c1 });
+        }
+      }
+      function sq(x, y, s, col, a) { fx.globalAlpha = a; fx.fillStyle = col; fx.fillRect(Math.round(x / G3) * G3 - (s >> 1), Math.round(y / G3) * G3 - (s >> 1), s, s); }
+      (function fwLoop(t) {
+        requestAnimationFrame(fwLoop);
+        var onProj = /^#(curixa|aurisync|cookit)/.test(location.hash); fc.style.display = nm.style.display = onProj ? 'none' : 'block';
+        if (onProj || document.hidden) { fLast = t; return; }
+        var dt = Math.min(0.05, (t - (fLast || t)) / 1000); fLast = t; fT += dt;
+        if (fT > nextL) { launch(); if (Math.random() < 0.3) launch(); nextL = fT + 1.8 + Math.random() * 1.8; }
+        fx.clearRect(0, 0, FW, FH);
+        rk = rk.filter(function (r) {
+          r.t += dt; var u = Math.min(1, r.t / r.T), e = 1 - (1 - u) * (1 - u), x = r.x0 + (r.x1 - r.x0) * e, y = r.y0 + (r.y1 - r.y0) * e;
+          r.tr.push([x, y]); if (r.tr.length > 14) r.tr.shift();
+          r.tr.forEach(function (p, i) { sq(p[0], p[1], i > 9 ? 3 : 2, C.tint, (i / r.tr.length) * 0.6); });
+          sq(x, y, 15, C.main, 0.07); sq(x, y, 9, C.main, 0.16); sq(x, y, 5, '#FFFFFF', 1);
+          if (u >= 1) { burst(x, y); return false; } return true;
+        });
+        sp = sp.filter(function (q) {
+          q.age += dt; if (q.age >= q.life) return false;
+          q.vy += 55 * dt; q.vx *= 1 - 0.9 * dt; q.vy *= 1 - 0.5 * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+          var k = 1 - q.age / q.life; sq(q.x, q.y, k > 0.45 ? 4 : 3, q.c, Math.pow(k, 1.1)); return true;
+        });
+        fx.globalAlpha = 1;
       })(0);
     }
   }
