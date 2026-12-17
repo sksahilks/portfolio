@@ -1949,7 +1949,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     setTimeout(finish, DUR + 250 + 650 + 520);
   })();
 
-  /* ---------- role typer: a light pixel font; every letter switches on line by line, then switches off again ---------- */
+  /* ---------- role typer: classic type-and-delete, drawn in a light one-dot pixel font ---------- */
   (function roleType() {
     var ty = document.querySelector('.role .ty'), cr = document.querySelector('.role .caret'); if (!ty || !cr) return;
     var words = ['UI/UX Designer', 'Visual Designer', 'Interaction Designer'], wi = 0, started = false;
@@ -1979,11 +1979,14 @@ html.lbo, html.lbo body { overflow: hidden; }
       cx.globalAlpha = 1;
     }
     function run(mode, w, done) {
-      var n = w.length, t0 = performance.now(), total = mode === 'on' ? (n - 1) * LS + 9 * RS + 40 : (n - 1) * EL + 9 * ER + 40;
-      cr.classList.remove('bl'); measure();
+      var n = w.length, t0 = performance.now(), ts = [], acc = 0, i;
+      for (i = 0; i < n; i++) { ts.push(acc); acc += mode === 'on' ? 80 + Math.random() * 70 : 42; }
+      var total = acc + 10; cr.classList.remove('bl'); measure();
+      /* classic typewriter: letters appear whole, one at a time, and are deleted one at a time */
       (function f(now) {
         var t = now - t0;
-        render(w, n, function (i) { if (mode === 'on') return Math.max(0, (t - i * LS) / RS); return Math.max(0, 9 - Math.max(0, (t - (n - 1 - i) * EL)) / ER); });
+        var vis = 0; for (var k = 0; k < n; k++) if (mode === 'on' ? t >= ts[k] : t < ts[n - 1 - k]) vis++;
+        render(w, vis, function () { return 9; });
         if (t < total) raf = requestAnimationFrame(f); else done();
       })(t0);
     }
