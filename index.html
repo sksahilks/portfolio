@@ -1962,7 +1962,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     };
     var cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.style.display = 'block'; ty.textContent = ''; ty.appendChild(cv);
     var P = 4, dpr = 1, col = '#fff', RS = 24, LS = 46, ER = 14, EL = 22, raf = 0;
-    function measure() { var fs = parseFloat(getComputedStyle(ty.parentNode).fontSize) || 32; P = Math.max(2.5, fs * 0.115); dpr = Math.min(window.devicePixelRatio || 1, 2); col = getComputedStyle(ty).color; }
+    function measure() { var fs = parseFloat(getComputedStyle(ty.parentNode).fontSize) || 32; P = Math.max(2.5, fs * 0.115); dpr = Math.min(window.devicePixelRatio || 1, 2); col = getComputedStyle(ty).color; cv.style.height = Math.ceil(9 * P) + 'px'; }
     function adv(ch) { return ch === ' ' ? 3 : 6; }
     /* st(i): how many rows of letter i are lit (0..9, fractional = fading in); mode 'on' or 'off' */
     function render(w, n, litOf) {
@@ -1992,11 +1992,11 @@ html.lbo, html.lbo body { overflow: hidden; }
     }
     function cycle() {
       var w = words[wi];
-      run('on', w, function () { cr.classList.add('bl'); setTimeout(function () { run('off', w, function () { cv.width = 1; cv.style.width = '0'; cr.classList.add('bl'); wi = (wi + 1) % words.length; setTimeout(cycle, 380); }); }, 2200); });
+      run('on', w, function () { cr.classList.add('bl'); setTimeout(function () { run('off', w, function () { cv.width = 1; cv.style.width = '0'; cv.style.height = Math.ceil(9 * P) + 'px'; cr.classList.add('bl'); wi = (wi + 1) % words.length; setTimeout(cycle, 380); }); }, 2200); });
     }
     function go() { if (started) return; started = true; cycle(); }
     var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(measure, 150); });
-    cr.classList.add('bl'); measure();
+    cr.classList.add('bl'); measure(); cv.width = 1; cv.height = 1; cv.style.width = '0px'; cv.style.height = Math.ceil(9 * P) + 'px';
     document.addEventListener('nameon', function () { setTimeout(go, 250); });
     if (window.__bootHold) document.addEventListener('bootdone', function () { setTimeout(go, 4200); }, { once: true }); else setTimeout(go, 4200);
   })();
