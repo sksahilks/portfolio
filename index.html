@@ -1962,7 +1962,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     };
     var cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.style.display = 'block'; ty.textContent = ''; ty.appendChild(cv);
     var P = 4, dpr = 1, col = '#fff', RS = 24, LS = 46, ER = 14, EL = 22, raf = 0;
-    function measure() { var fs = parseFloat(getComputedStyle(ty.parentNode).fontSize) || 32; P = Math.max(2.5, fs * 0.115); dpr = Math.min(window.devicePixelRatio || 1, 2); col = getComputedStyle(ty).color; cv.style.height = Math.ceil(9 * P) + 'px'; }
+    function measure() { var fs = parseFloat(getComputedStyle(ty.parentNode).fontSize) || 32; P = Math.max(2.5, fs * 0.115); dpr = Math.min(window.devicePixelRatio || 1, 2); col = getComputedStyle(ty).color; cv.style.height = Math.ceil(9 * P) + 'px'; cv.style.position = 'relative'; cv.style.top = P + 'px'; cr.style.height = (8 * P) + 'px'; cr.style.width = (4 * P) + 'px'; }
     function adv(ch) { return ch === ' ' ? 3 : 6; }
     /* st(i): how many rows of letter i are lit (0..9, fractional = fading in); mode 'on' or 'off' */
     function render(w, n, litOf) {
