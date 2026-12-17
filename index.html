@@ -219,19 +219,6 @@ html::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 @media (max-width: 900px) { #wires { display: none; } }
 @media (prefers-reduced-motion: reduce) { #wires .wp.on { animation: none; stroke-dasharray: none; opacity: 0.35; } #wires .core { animation: none; } }
 
-.role .ty .c { position: relative; display: inline-block; white-space: pre; }
-.role .ty .c::before, .role .ty .c::after { content: attr(data-c); position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
-.role .ty .c::before { clip-path: inset(0 0 50% 0); } .role .ty .c::after { clip-path: inset(50% 0 0 0); }
-.role .ty .c.n { animation: tyg 0.26s steps(1) 1; }
-.role .ty .c.n::before { animation: tyt 0.26s steps(1) 1; } .role .ty .c.n::after { animation: tyb 0.26s steps(1) 1; }
-.role .ty .c.x { animation: tyo 0.23s steps(1) forwards; }
-.role .ty .c.x::before { animation: tyxt 0.23s steps(1) forwards; } .role .ty .c.x::after { animation: tyxb 0.23s steps(1) forwards; }
-@keyframes tyg { 0%, 74% { color: transparent; } 75%, 100% { color: inherit; } }
-@keyframes tyt { 0% { opacity: 1; transform: translateX(-0.3em); } 35% { opacity: 1; transform: translateX(-0.12em); } 74% { opacity: 1; transform: translateX(0.05em); } 75%, 100% { opacity: 0; transform: none; } }
-@keyframes tyb { 0% { opacity: 1; transform: translateX(0.3em); } 35% { opacity: 1; transform: translateX(0.12em); } 74% { opacity: 1; transform: translateX(-0.05em); } 75%, 100% { opacity: 0; transform: none; } }
-@keyframes tyo { 0% { color: inherit; } 1%, 100% { color: transparent; } }
-@keyframes tyxt { 0% { opacity: 1; transform: none; } 35% { opacity: 1; transform: translateX(-0.12em); } 70% { opacity: 1; transform: translateX(-0.3em); } 100% { opacity: 0; transform: translateX(-0.3em); } }
-@keyframes tyxb { 0% { opacity: 1; transform: none; } 35% { opacity: 1; transform: translateX(0.12em); } 70% { opacity: 1; transform: translateX(0.3em); } 100% { opacity: 0; transform: translateX(0.3em); } }
 
 /* boot intro (once per visit): logo and loading bar in the middle, corner brackets gather around them, then fly to the corners and the lights come on */
 #boot { position: fixed; inset: 0; z-index: 300; display: none; pointer-events: auto; }
@@ -1154,7 +1141,6 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (Math.random() < 0.42) continue;
       var q = document.createElement('i'), cx = i * S + S / 2, dist = Math.abs(cx - x) + Math.abs(j * S + S / 2 - y) * 0.6;
       q.style.left = (i * S) + 'px'; q.style.top = (j * S) + 'px';
-      if (Math.random() < 0.22) { q.className = 'g'; q.textContent = G[(Math.random() * G.length) | 0]; }
       w.appendChild(q);
       (function (q, dist) { var an = q.animate([{ opacity: 0 }, { opacity: 0.35 + Math.random() * 0.65, offset: 0.3 }, { opacity: 0 }], { duration: 300 + Math.random() * 160, delay: dist * 1.1, easing: 'ease-out', fill: 'both' }); an.onfinish = function () { if (q.parentNode) q.parentNode.removeChild(q); }; })(q, dist);
     }
@@ -1963,66 +1949,53 @@ html.lbo, html.lbo body { overflow: hidden; }
     setTimeout(finish, DUR + 250 + 650 + 520);
   })();
 
-  /* ---------- role typer: types, waits, erases, next phrase ---------- */
+  /* ---------- role typer: a light pixel font; every letter switches on line by line, then switches off again ---------- */
   (function roleType() {
     var ty = document.querySelector('.role .ty'), cr = document.querySelector('.role .caret'); if (!ty || !cr) return;
     var words = ['UI/UX Designer', 'Visual Designer', 'Interaction Designer'], wi = 0, started = false;
     if (reduced) { ty.textContent = 'UI/UX | Visual Designer'; ty.removeAttribute('aria-hidden'); document.querySelector('.role .rs').style.display = 'none'; return; }
-    function sleep(ms, f) { setTimeout(f, ms); }
-    function type(i) {
-      var w = words[wi]; cr.classList.remove('bl');
-      if (i <= w.length) { if (i === 0) ty.textContent = ''; else addCh(w.charAt(i - 1)); sleep(80 + Math.random() * 70, function () { type(i + 1); }); return; }
-      cr.classList.add('bl'); sleep(2200, function () { cr.classList.remove('bl'); erase(); });
+    /* 5 wide x 9 tall letters (7 for capitals, 2 more for descenders), one dot thick */
+    var GL = {
+      U: [17, 17, 17, 17, 17, 17, 14], I: [14, 4, 4, 4, 4, 4, 14], '/': [1, 2, 2, 4, 8, 8, 16], X: [17, 17, 10, 4, 10, 17, 17], D: [30, 17, 17, 17, 17, 17, 30], V: [17, 17, 17, 17, 17, 10, 4],
+      e: [0, 0, 14, 17, 31, 16, 14], s: [0, 0, 15, 16, 14, 1, 30], i: [4, 0, 12, 4, 4, 4, 14], g: [0, 0, 15, 17, 17, 17, 15, 1, 14], n: [0, 0, 22, 25, 17, 17, 17], r: [0, 0, 22, 25, 16, 16, 16],
+      u: [0, 0, 17, 17, 17, 19, 13], a: [0, 0, 14, 1, 15, 17, 15], l: [12, 4, 4, 4, 4, 4, 14], t: [8, 8, 30, 8, 8, 9, 6], c: [0, 0, 14, 17, 16, 17, 14], o: [0, 0, 14, 17, 17, 17, 14]
+    };
+    var cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.style.display = 'block'; ty.textContent = ''; ty.appendChild(cv);
+    var P = 4, dpr = 1, col = '#fff', RS = 24, LS = 46, ER = 14, EL = 22, raf = 0;
+    function measure() { var fs = parseFloat(getComputedStyle(ty.parentNode).fontSize) || 32; P = Math.max(2.5, fs * 0.115); dpr = Math.min(window.devicePixelRatio || 1, 2); col = getComputedStyle(ty).color; }
+    function adv(ch) { return ch === ' ' ? 3 : 6; }
+    /* st(i): how many rows of letter i are lit (0..9, fractional = fading in); mode 'on' or 'off' */
+    function render(w, n, litOf) {
+      var cols = 0, i, k, ch; for (i = 0; i < n; i++) cols += adv(w.charAt(i));
+      var W = Math.max(1, Math.ceil((cols > 0 ? cols - 1 : 0) * P)), H = Math.ceil(9 * P);
+      cv.width = Math.ceil(W * dpr); cv.height = Math.ceil(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = col; var x = 0, d = P * 0.82, off = (P - d) / 2;
+      for (i = 0; i < n; i++) {
+        ch = w.charAt(i); var g = GL[ch], lit = litOf(i);
+        if (g) for (k = 0; k < g.length; k++) { var a = Math.max(0, Math.min(1, lit - k)); if (a <= 0 || !g[k]) continue; cx.globalAlpha = a;
+          for (var b = 0; b < 5; b++) if ((g[k] >> (4 - b)) & 1) cx.fillRect(Math.round((x + b) * P + off), Math.round(k * P + off), Math.ceil(d), Math.ceil(d)); }
+        x += adv(ch);
+      }
+      cx.globalAlpha = 1;
     }
-    function erase() {
-      var cs = ty.children, n = cs.length, i;
-      for (i = 0; i < n; i++) { cs[i].style.animationDelay = ((n - 1 - i) * 24) + 'ms'; cs[i].classList.add('x'); }
-      sleep((n - 1) * 24 + 230, function () { ty.textContent = ''; cr.classList.add('bl'); wi = (wi + 1) % words.length; sleep(380, function () { type(0); }); });
+    function run(mode, w, done) {
+      var n = w.length, t0 = performance.now(), total = mode === 'on' ? (n - 1) * LS + 9 * RS + 40 : (n - 1) * EL + 9 * ER + 40;
+      cr.classList.remove('bl'); measure();
+      (function f(now) {
+        var t = now - t0;
+        render(w, n, function (i) { if (mode === 'on') return Math.max(0, (t - i * LS) / RS); return Math.max(0, 9 - Math.max(0, (t - (n - 1 - i) * EL)) / ER); });
+        if (t < total) raf = requestAnimationFrame(f); else done();
+      })(t0);
     }
-    /* each letter arrives as two slices (top and bottom half) that slide in from opposite sides and snap together; on erase they slice apart and vanish */
-    function addCh(c) { var sp = document.createElement('span'); sp.className = 'c n'; sp.setAttribute('data-c', c); sp.textContent = c; ty.appendChild(sp); }
-    function go() { if (started) return; started = true; type(0); }
-    cr.classList.add('bl');
-    document.addEventListener('nameon', function () { sleep(250, go); });
-    if (window.__bootHold) document.addEventListener('bootdone', function () { sleep(4200, go); }, { once: true }); else sleep(4200, go);
-  })();
-
-
-  /* ---------- menu wires (desktop): traces from each menu item into a stabilizer, one wire to the divider ---------- */
-  (function wires() {
-    var hud = document.querySelector('.hud'), nav = document.querySelector('.hud-nav'), dv = document.getElementById('divl'); if (!hud || !nav || !dv) return;
-    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), links = [], trunk = [];
-    svg.id = 'wires'; svg.setAttribute('aria-hidden', 'true'); hud.appendChild(svg);
-    function el(n, at, par) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); (par || svg).appendChild(e); return e; }
-    function build() {
-      while (svg.firstChild) svg.removeChild(svg.firstChild); links = []; trunk = [];
-      if (window.innerWidth <= 900) return;
-      var W = window.innerWidth, H = window.innerHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var as = Array.prototype.slice.call(nav.querySelectorAll('a')); if (!as.length) return;
-      var pts = as.map(function (a) { var r = a.getBoundingClientRect(); return { a: a, x: r.left + a.offsetWidth * 1.14 + 6, y: r.top + r.height / 2 }; });
-      var yc = (pts[0].y + pts[pts.length - 1].y) / 2, maxX = Math.max.apply(null, pts.map(function (q) { return q.x; })), xs = maxX + 14;
-      var dr = dv.getBoundingClientRect(), t = yc / H, dx = dr.left + (2 + 32 * t * (1 - t) + 20) / 60 * dr.width;
-      if (dx - (xs + 10) < 20) return;
-      var n = pts.length;
-      pts.forEach(function (q, i) {
-        var k = i - (n - 1) / 2, ty = yc + k * 4, dd = Math.abs(k), sg = q.y < ty ? 1 : -1, r = 4, d;
-        /* straight run, soft bend, straight vertical, soft bend, straight into the stabilizer; inner wires bend earlier so none cross */
-        if (Math.abs(ty - q.y) < 2 * r + 1) d = 'M' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' H' + xs.toFixed(1);
-        else { var xb = xs - 6 * (2.2 - Math.min(dd, 2)) - 3; d = 'M' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' H' + (xb - r).toFixed(1) + ' Q' + xb.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + xb.toFixed(1) + ' ' + (q.y + sg * r).toFixed(1) + ' V' + (ty - sg * r).toFixed(1) + ' Q' + xb.toFixed(1) + ' ' + ty.toFixed(1) + ' ' + (xb + r).toFixed(1) + ' ' + ty.toFixed(1) + ' H' + xs.toFixed(1); }
-        links.push({ a: q.a, p: el('path', { d: d, 'class': 'w' }), u: el('path', { d: d, 'class': 'wp', pathLength: 100 }) });
-      });
-      el('rect', { x: xs, y: yc - 11, width: 10, height: 22, 'class': 'stab' });
-      el('rect', { x: xs + 3, y: yc - 2, width: 4, height: 4, 'class': 'core' });
-      var td = 'M' + (xs + 10).toFixed(1) + ' ' + yc.toFixed(1) + ' H' + dx.toFixed(1);
-      trunk = [el('path', { d: td, 'class': 'w on' }), el('path', { d: td, 'class': 'wp on', pathLength: 100 })];
-      el('rect', { x: dx - 1.5, y: yc - 1.5, width: 3, height: 3, 'class': 'tip' });
-      mark();
+    function cycle() {
+      var w = words[wi];
+      run('on', w, function () { cr.classList.add('bl'); setTimeout(function () { run('off', w, function () { cv.width = 1; cv.style.width = '0'; cr.classList.add('bl'); wi = (wi + 1) % words.length; setTimeout(cycle, 380); }); }, 2200); });
     }
-    function mark() { links.forEach(function (l) { var on = l.a.classList.contains('on'); l.p.classList.toggle('on', on); l.u.classList.toggle('on', on); }); }
-    new MutationObserver(mark).observe(nav, { attributes: true, attributeFilter: ['class'], subtree: true });
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
-    build(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
-    setTimeout(function () { build(); svg.classList.add('ready'); }, 1200);
+    function go() { if (started) return; started = true; cycle(); }
+    var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(measure, 150); });
+    cr.classList.add('bl'); measure();
+    document.addEventListener('nameon', function () { setTimeout(go, 250); });
+    if (window.__bootHold) document.addEventListener('bootdone', function () { setTimeout(go, 4200); }, { once: true }); else setTimeout(go, 4200);
   })();
 
   /* player card: a click anywhere on it opens About */
