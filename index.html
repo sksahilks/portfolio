@@ -1798,6 +1798,13 @@ html.lbo, html.lbo body { overflow: hidden; }
       fx.restore();
     }
     window.addEventListener('mousemove', function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
+    /* if the graphics driver resets, the offscreen canvases go blank: notice and rebuild */
+    function rebuildSoon() { setTimeout(function () { if (homeEl.style.display !== 'none') build(); else stale = true; }, 50); }
+    [cvn, txt, lay, glow].forEach(function (c) { c.addEventListener('contextrestored', rebuildSoon); });
+    setInterval(function () {
+      if (!dots.length || !W || document.hidden || intro) return;
+      try { var d = dots[0], px = tk.getImageData(Math.round((d.x - 1) * dpr), Math.round((d.y - 1) * dpr), 3, 3).data, ok = false; for (var i = 3; i < px.length; i += 4) if (px[i] > 0) ok = true; if (!ok) rebuildSoon(); } catch (e) { rebuildSoon(); }
+    }, 1500);
     var hov = false; h.addEventListener('mouseenter', function () { hov = true; }); h.addEventListener('mouseleave', function () { hov = false; });
     h.addEventListener('click', function () { if (reduced || intro) return; var n = performance.now(); cUntil = n + 300; cLast = 0; rl = { t0: n }; dots.forEach(function (q) { q.ko = Math.random(); q.ro = 0.15 + Math.pow(Math.random(), 1.25) * 1.9; q.sd = Math.random(); }); document.dispatchEvent(new Event('nameglitch')); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
