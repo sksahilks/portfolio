@@ -219,6 +219,24 @@ html::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 @media (max-width: 900px) { #wires { display: none; } }
 @media (prefers-reduced-motion: reduce) { #wires .wp.on { animation: none; stroke-dasharray: none; opacity: 0.35; } #wires .core { animation: none; } }
 
+/* boot intro (once per visit): logo and loading bar in the middle, corner brackets gather around them, then fly to the corners and the lights come on */
+#boot { position: fixed; inset: 0; z-index: 300; display: none; pointer-events: auto; }
+html.booting #boot { display: block; }
+html.booting, html.booting body { overflow: hidden; }
+#boot .bt-bg { position: absolute; inset: 0; background: var(--ink-0); }
+#boot .corner, #boot .bt-brand, #boot .bt-mid { opacity: 0; transition: opacity 0.35s ease; }
+#boot.in .corner, #boot.in .bt-brand, #boot.in .bt-mid { opacity: 1; }
+#boot .corner { z-index: 2; opacity: 0; } #boot.in .corner { opacity: 0.8; }
+#boot .bt-brand { position: absolute; z-index: 2; transform-origin: 0 0; }
+#boot .bt-mid { position: absolute; left: 50%; top: calc(50% + 2.6rem); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.6rem; z-index: 2; }
+#boot .bt-bar { width: 11rem; height: 0.5rem; border: 1px solid var(--line); padding: 1px; }
+#boot .bt-fill { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--main) 0 5px, transparent 5px 7px); }
+#boot .bt-pct { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--muted); }
+#boot.mv .bt-mid { opacity: 0; transition: opacity 0.25s ease; }
+#boot.mv .corner, #boot.mv .bt-brand { transition: transform 0.75s cubic-bezier(0.65, 0, 0.3, 1), opacity 0.2s; }
+#boot.lt .bt-bg { animation: btlt 0.5s linear forwards; }
+@keyframes btlt { 0% { opacity: 1; } 12% { opacity: 0.35; } 24% { opacity: 0.9; } 40% { opacity: 0.2; } 55% { opacity: 0.6; } 75% { opacity: 0.1; } 100% { opacity: 0; } }
+
 /* shared pixel treatments */
 .pbox { background: var(--ink-1); border: var(--u) solid var(--line); box-shadow: var(--u) var(--u) 0 var(--ink-0), calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--line); }
 .btn {
@@ -617,7 +635,16 @@ html.lbo, html.lbo body { overflow: hidden; }
 <body>
 <nav aria-label="Skip link"><a id="skip" href="#top">Skip to main content</a></nav>
 
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+(function () { try { var q = location.search, h = location.hash, r = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false; try { seen = sessionStorage.getItem('boot1') === '1'; } catch (e) {}
+  var go = /[?&]boot=1/.test(q) || (!/[?&]boot=0/.test(q) && !r && !seen && (h === '' || h === '#' || h === '#top'));
+  if (go) { document.documentElement.classList.add('booting'); window.__bootHold = true; } } catch (e) {} })();</script>
+<div id="boot" aria-hidden="true">
+  <div class="bt-bg"></div>
+  <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+  <div class="brand bt-brand"><i></i><span><b>SAHIL.EXE</b><small>SCN 01 // BOOT</small></span></div>
+  <div class="bt-mid"><div class="bt-bar"><span class="bt-fill"></span></div><div class="bt-pct">LOADING 0%</div></div>
+</div>
 <canvas id="cur" aria-hidden="true"></canvas>
 <div class="hud" role="presentation">
   <svg id="divl" viewBox="-20 0 60 100" preserveAspectRatio="none" aria-hidden="true"><defs>
@@ -1783,7 +1810,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (!W || !dots.length) return;
       var t = reduced ? 0 : now / 1000, CW = W + PAD * 2, CH = H + PAD * 2;
       fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, cvn.width, cvn.height);
-      if (intro) drawIntro(now);
+      if (intro) { if (!window.__bootHold) drawIntro(now); }
       else {
         var tt = rl ? (now - rl.t0) / 1000 : 0; if (rl && tt > 2.75) rl = null;
         if (rl && tt >= 0.3) drawRelight(tt);
@@ -1852,6 +1879,39 @@ html.lbo, html.lbo body { overflow: hidden; }
     setTimeout(function () { if (!h.classList.contains('fx')) h.classList.add('rd'); }, 3000);
   })();
 
+  /* ---------- boot intro: runs once per visit (see the check right after <body>) ---------- */
+  (function boot() {
+    var b = document.getElementById('boot'); if (!b) return;
+    if (!document.documentElement.classList.contains('booting')) { b.parentNode.removeChild(b); return; }
+    var done = false, sent = false, fill = b.querySelector('.bt-fill'), pct = b.querySelector('.bt-pct'), logo = b.querySelector('.bt-brand'), cs = b.querySelectorAll('.corner');
+    function finish() {
+      if (done) return; done = true; document.documentElement.classList.remove('booting'); send();
+      try { sessionStorage.setItem('boot1', '1'); } catch (e) {}
+      if (b.parentNode) b.parentNode.removeChild(b);
+    }
+    function send() { window.__bootHold = false; if (!sent) { sent = true; document.dispatchEvent(new Event('bootdone')); } }
+    setTimeout(finish, 6000);
+    var real = document.querySelector('.hud-top .brand'), rc = document.querySelectorAll('.hud > .corner');
+    if (!real || rc.length < 4) { finish(); return; }
+    var W = window.innerWidth, H = window.innerHeight, cx = W / 2, cy = H / 2, r = real.getBoundingClientRect();
+    logo.style.left = r.left + 'px'; logo.style.top = r.top + 'px'; var sc = 1.55;
+    logo.style.transform = 'translate(' + (cx - r.left - r.width * sc / 2) + 'px,' + (cy - 14 - r.top - r.height * sc / 2) + 'px) scale(' + sc + ')';
+    var bw = Math.min(W - 40, 280), bh = 150, tx = [cx - bw / 2, cx + bw / 2, cx - bw / 2, cx + bw / 2], ty = [cy - bh / 2 - 10, cy - bh / 2 - 10, cy + bh / 2 - 10, cy + bh / 2 - 10];
+    for (var i = 0; i < 4; i++) { var q = rc[i].getBoundingClientRect(), dx = tx[i] - q.left - (i % 2 ? q.width : 0), dy = ty[i] - q.top - (i > 1 ? q.height : 0); cs[i].style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; }
+    requestAnimationFrame(function () { b.classList.add('in'); });
+    var t0 = performance.now(), DUR = 1100;
+    (function step(now) {
+      if (done) return; var t = Math.min(1, (now - t0) / DUR), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, v = Math.round(e * 100);
+      fill.style.width = v + '%'; pct.textContent = 'LOADING ' + v + '%';
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+    setTimeout(function () {
+      b.classList.add('mv'); logo.style.transform = 'none'; for (var i = 0; i < 4; i++) cs[i].style.transform = 'none';
+    }, DUR + 250);
+    setTimeout(function () { b.classList.add('lt'); send(); }, DUR + 250 + 650);
+    setTimeout(finish, DUR + 250 + 650 + 520);
+  })();
+
   /* ---------- role typer: types, waits, erases, next phrase ---------- */
   (function roleType() {
     var ty = document.querySelector('.role .ty'), cr = document.querySelector('.role .caret'); if (!ty || !cr) return;
@@ -1870,7 +1930,7 @@ html.lbo, html.lbo body { overflow: hidden; }
     function go() { if (started) return; started = true; type(0); }
     cr.classList.add('bl');
     document.addEventListener('nameon', function () { sleep(250, go); });
-    sleep(4200, go);
+    if (window.__bootHold) document.addEventListener('bootdone', function () { sleep(4200, go); }, { once: true }); else sleep(4200, go);
   })();
 
 
