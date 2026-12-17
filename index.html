@@ -1668,34 +1668,53 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (t > IEND) { intro = false; document.dispatchEvent(new Event('nameon')); }
     }
     var stale = false, rowsArr = [];
-    /* the name is drawn from our own 5x7 pixel letters (each pixel = 2x2 lights), so every letter has the same stroke, spacing and centring */
-    var GL = { A: [14, 17, 17, 31, 17, 17, 17], H: [17, 17, 17, 31, 17, 17, 17], I: [31, 4, 4, 4, 4, 4, 31], K: [17, 18, 20, 24, 20, 18, 17], L: [16, 16, 16, 16, 16, 16, 31], M: [17, 27, 21, 21, 17, 17, 17], N: [17, 25, 21, 19, 17, 17, 17], S: [15, 16, 16, 14, 1, 1, 30], T: [31, 4, 4, 4, 4, 4, 4] };
+    /* the name keeps the site's pixel-slab font, but every letter sits in an identical cell and is sampled on the same dot grid, so strokes, centring and spacing match */
+    var sc = document.createElement('canvas'), sk = sc.getContext('2d', { willReadFrequently: true });
     function build() {
-      h.style.fontSize = ''; var avail = h.parentElement.clientWidth, mw = 0, fs0 = parseFloat(getComputedStyle(h).fontSize);
-      Array.prototype.forEach.call(h.querySelectorAll('.nl'), function (sp) { mw = Math.max(mw, sp.getBoundingClientRect().width); });
-      if (mw > avail && avail > 0) h.style.fontSize = Math.floor(fs0 * avail / mw * 0.97) + 'px';
-      var cs = getComputedStyle(h), r0 = h.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      h.style.fontSize = ''; var avail = h.parentElement.clientWidth, fs0 = parseFloat(getComputedStyle(h).fontSize), cs, fs, pitch, cols, cw0, nls = h.querySelectorAll('.nl'), lines = [], tries = 0, total;
+      Array.prototype.forEach.call(nls, function (sp) { lines.push(sp.textContent.toUpperCase()); });
+      function measure() {
+        cs = getComputedStyle(h); fs = parseFloat(cs.fontSize); pitch = Math.max(3, fs / 20);
+        sk.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; cw0 = {};
+        lines.join('').split('').forEach(function (ch) { if (ch === ' ' || cw0[ch]) return; var m = sk.measureText(ch); cw0[ch] = Math.round((m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / pitch) + 2; });
+        var spc = 5, best = 0;
+        lines.forEach(function (ln) { var c = 0; for (var k = 0; k < ln.length; k++) c += ln[k] === ' ' ? spc : cw0[ln[k]]; best = Math.max(best, c); });
+        return best * pitch;
+      }
+      total = measure();
+      while (total > avail * 0.98 && avail > 0 && tries++ < 4) { h.style.fontSize = (fs * avail * 0.98 / total) + 'px'; total = measure(); }
+      var r0 = h.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
       var nW = Math.round(r0.width), nH = Math.round(r0.height); if (!nW || !nH) { stale = true; return; } W = nW; H = nH; stale = false;
       [cvn, txt, lay].forEach(function (c) { c.width = (W + PAD * 2) * dpr; c.height = (H + PAD * 2) * dpr; });
       cvn.style.width = (W + PAD * 2) + 'px'; cvn.style.height = (H + PAD * 2) + 'px';
       tk.setTransform(dpr, 0, 0, dpr, 0, 0); tk.clearRect(0, 0, W + PAD * 2, H + PAD * 2); tk.fillStyle = C.main;
-      var fs = parseFloat(cs.fontSize), nls = h.querySelectorAll('.nl');
       lineB = nls.length > 1 ? ((nls[0].getBoundingClientRect().bottom + nls[1].getBoundingClientRect().top) / 2 - r0.top + PAD) : 1e9;
-      var maxD = 1; Array.prototype.forEach.call(nls, function (sp) { var c = 0, t = sp.textContent.toUpperCase(); for (var k = 0; k < t.length; k++) c += t[k] === ' ' ? 4 : 6; maxD = Math.max(maxD, (c - 1) * 2); });
-      var pitch = Math.max(3, Math.min(fs * 0.72 / 14, (avail || W) * 0.98 / maxD));
-      dots = []; rowsArr = []; dotR = pitch * 0.43; var rowMap = {};
+      sk.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; var hm = sk.measureText('H'), capH = hm.actualBoundingBoxAscent, rowsCap = Math.max(1, Math.round(capH / pitch)), rowsAll = rowsCap + 2, spc = 5, maxCols = 0; Object.keys(cw0).forEach(function (k) { maxCols = Math.max(maxCols, cw0[k]); }); cols = maxCols;
+      var cw = Math.ceil(cols * pitch * dpr), ch = Math.ceil(rowsAll * pitch * dpr); sc.width = cw; sc.height = ch;
+      dots = []; rowsArr = []; dotR = pitch * 0.43; var rowMap = {}, cache = {};
+      function glyph(c) {
+        if (cache[c]) return cache[c]; var gc = cw0[c];
+        sk.setTransform(dpr, 0, 0, dpr, 0, 0); sk.clearRect(0, 0, cw, ch); sk.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; sk.fillStyle = '#000'; sk.textBaseline = 'alphabetic';
+        var m = sk.measureText(c), x = gc * pitch / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 ; /* ink centred in the cell */
+        sk.fillText(c, x, pitch + rowsCap * pitch);
+        var d = sk.getImageData(0, 0, cw, ch).data, out = [];
+        for (var gy = 0; gy < rowsAll; gy++) for (var gx = 0; gx < gc; gx++) {
+          var sx = Math.round((gx + 0.5) * pitch * dpr), sy = Math.round((gy + 0.5) * pitch * dpr);
+          if (d[(sy * cw + sx) * 4 + 3] > 120) out.push([gx, gy]);
+        }
+        return (cache[c] = out);
+      }
       Array.prototype.forEach.call(nls, function (sp, li) {
-        var ln = sp.textContent.toUpperCase(), rc = sp.getBoundingClientRect(), x0 = rc.left - r0.left + PAD, y0 = rc.top - r0.top + (rc.height - 14 * pitch) / 2 + PAD, cx = 0;
+        var ln = lines[li], rc = sp.getBoundingClientRect(), x0 = rc.left - r0.left + PAD, y0 = rc.top - r0.top + (rc.height - rowsAll * pitch) / 2 + PAD, cx = 0;
         for (var k = 0; k < ln.length; k++) {
-          var g = GL[ln[k]]; if (ln[k] === ' ') { cx += 4; continue; } if (!g) { cx += 6; continue; }
-          for (var gy = 0; gy < 7; gy++) for (var gx = 0; gx < 5; gx++) { if (!((g[gy] >> (4 - gx)) & 1)) continue;
-            for (var dy = 0; dy < 2; dy++) for (var dx = 0; dx < 2; dx++) {
-              var px = x0 + ((cx + gx) * 2 + dx) * pitch + pitch / 2, py = y0 + (gy * 2 + dy) * pitch + pitch / 2, ry = li * 100 + gy * 2 + dy;
-              var d = { x: px, y: py, l: li, o: (px / (W + PAD * 2)) * 0.6 + Math.random() * 0.4, ko: 0, ro: 0, sd: 0 };
-              dots.push(d); (rowMap[ry] = rowMap[ry] || []).push(d);
-              tk.beginPath(); tk.arc(px, py, dotR, 0, 6.2832); tk.fill();
-            } }
-          cx += 6;
+          if (ln[k] === ' ') { cx += spc; continue; }
+          glyph(ln[k]).forEach(function (q) {
+            var px = x0 + (cx + q[0] + 0.5) * pitch, py = y0 + (q[1] + 0.5) * pitch, ry = li * 100 + q[1];
+            var d = { x: px, y: py, l: li, o: (px / (W + PAD * 2)) * 0.6 + Math.random() * 0.4, ko: 0, ro: 0, sd: 0 };
+            dots.push(d); (rowMap[ry] = rowMap[ry] || []).push(d);
+            tk.beginPath(); tk.arc(px, py, dotR, 0, 6.2832); tk.fill();
+          });
+          cx += cw0[ln[k]];
         }
       });
       Object.keys(rowMap).sort(function (a, b) { return a - b; }).forEach(function (k) { rowsArr.push(rowMap[k]); });
