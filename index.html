@@ -1732,10 +1732,11 @@ html.lbo, html.lbo body { overflow: hidden; }
         [ri - 1, ri + 1].forEach(function (j) { if (rowsArr[j]) rowsArr[j].forEach(function (d) { if (Math.random() < 0.12) gOff.push(d); }); });
       }
     }
+    function ghost(list) { fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.globalAlpha = 0.2; fx.fillStyle = C.main; fx.beginPath(); list.forEach(function (q) { fx.moveTo(q.x + dotR, q.y); fx.arc(q.x, q.y, dotR, 0, 6.2832); }); fx.fill(); fx.globalAlpha = 1; fx.setTransform(1, 0, 0, 1, 0, 0); }
     function eraseDots(list) { var sz = Math.ceil((dotR * 2 + 2) * dpr); list.forEach(function (q) { fx.clearRect(Math.floor((q.x - dotR - 1) * dpr), Math.floor((q.y - dotR - 1) * dpr), sz, sz); }); }
     /* click: lights go out, then come back at random with a flicker, like a TV answering a remote */
     function drawRelight(t) {
-      fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.globalAlpha = 0.07; fx.fillStyle = C.main; fx.beginPath();
+      fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.globalAlpha = 0.2; fx.fillStyle = C.main; fx.beginPath();
       dots.forEach(function (q) { fx.moveTo(q.x + dotR, q.y); fx.arc(q.x, q.y, dotR, 0, 6.2832); }); fx.fill(); fx.globalAlpha = 1;
       var tr = t - 0.3, n = 0, fresh = [], lit = [];
       dots.forEach(function (q) { var age = tr - q.ro; if (age < 0) return; if (age < 0.24 && ((age * 61 + q.sd) % 1) > 0.55) return; n++; (age < 0.09 ? fresh : lit).push(q); });
@@ -1754,15 +1755,18 @@ html.lbo, html.lbo body { overflow: hidden; }
         if (rl && tt >= 0.3) drawRelight(tt);
         else {
           fx.drawImage(glow, 0, 0);
-          if (rl) { var pr = tt / 0.3; eraseDots(dots.filter(function (q) { return q.ko < pr; })); }
-          else if (!reduced && (fine ? hov : (now % 5000) < 600)) { gUpdate(now); eraseDots(gOff); }
+          if (rl) { var pr = tt / 0.3, off = dots.filter(function (q) { return q.ko < pr; }); eraseDots(off); ghost(off); }
+          
         }
       }
       ly2.setTransform(dpr, 0, 0, dpr, 0, 0); ly2.globalCompositeOperation = 'source-over'; ly2.clearRect(0, 0, CW, CH);
-      var P = 7, shift = 0;
+      var P = 7, speed = 5, shift = (t * speed) % P;
       ly2.strokeStyle = 'rgba(' + RGB.ink + ',0.46)'; ly2.lineWidth = 2.5; ly2.beginPath();
       for (var v = PAD - P * 2 - shift; v < PAD + H + P * 2; v += P) { ly2.moveTo(0, v); ly2.lineTo(CW, v); }
       ly2.stroke();
+      var by = PAD + H - ((t * 28) % (H + 120)) + 40, gr = ly2.createLinearGradient(0, by - 50, 0, by + 50);
+      gr.addColorStop(0, 'rgba(' + RGB.text + ',0)'); gr.addColorStop(0.5, 'rgba(' + RGB.text + ',0.24)'); gr.addColorStop(1, 'rgba(' + RGB.text + ',0)');
+      ly2.fillStyle = gr; ly2.fillRect(0, by - 50, CW, 100);
       ly2.globalCompositeOperation = 'destination-in'; ly2.setTransform(1, 0, 0, 1, 0, 0); ly2.drawImage(txt, 0, 0);
       fx.drawImage(lay, 0, 0);
       if (now < cUntil) corrupt(now, CW, CH);
@@ -1802,13 +1806,13 @@ html.lbo, html.lbo body { overflow: hidden; }
   /* ---------- role typer: types, waits, erases, next phrase ---------- */
   (function roleType() {
     var ty = document.querySelector('.role .ty'), cr = document.querySelector('.role .caret'); if (!ty || !cr) return;
-    var words = ['UI/UX Designer', 'Visual Designer'], wi = 0, started = false;
+    var words = ['UI/UX Designer', 'Visual Designer', 'Interaction Designer'], wi = 0, started = false;
     if (reduced) { ty.textContent = 'UI/UX | Visual Designer'; ty.removeAttribute('aria-hidden'); document.querySelector('.role .rs').style.display = 'none'; return; }
     function sleep(ms, f) { setTimeout(f, ms); }
     function type(i) {
       var w = words[wi]; cr.classList.remove('bl');
       if (i <= w.length) { ty.textContent = w.slice(0, i); sleep(70 + Math.random() * 70, function () { type(i + 1); }); return; }
-      cr.classList.add('bl'); sleep(1500, function () { cr.classList.remove('bl'); erase(w.length); });
+      cr.classList.add('bl'); sleep(2200, function () { cr.classList.remove('bl'); erase(w.length); });
     }
     function erase(i) {
       if (i >= 0) { ty.textContent = words[wi].slice(0, i); sleep(42, function () { erase(i - 1); }); return; }
