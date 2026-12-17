@@ -558,7 +558,7 @@ html.lbo, html.lbo body { overflow: hidden; }
 @keyframes tapb { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--x), var(--y)); opacity: 0; } }
 #cur { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; image-rendering: pixelated; }
 .has-cursor #cur { display: block; }
-.has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-view] { cursor: none !important; }
+.has-cursor, .has-cursor *:not(input):not(.card-id dd) { cursor: none !important; }
 #chip {
   position: fixed; left: 0; top: 0; z-index: 91; pointer-events: none; display: none; background: var(--main); color: var(--onm);
   font-family: var(--title); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; padding: 0.5rem 0.875rem; box-shadow: 0.25rem 0.25rem 0 var(--amber);
