@@ -1726,7 +1726,18 @@ html.lbo, html.lbo body { overflow: hidden; }
       });
       Object.keys(rowMap).sort(function (a, b) { return a - b; }).forEach(function (k) { rowsArr.push(rowMap[k]); });
       glow.width = txt.width; glow.height = txt.height; var gk = glow.getContext('2d'); gk.clearRect(0, 0, glow.width, glow.height); gk.shadowColor = 'rgba(' + RGB.main + ',0.35)'; gk.shadowBlur = 24 * dpr; gk.drawImage(txt, 0, 0);
+      tintCopy(tR, '#ff2a55'); tintCopy(tB, '#19e3ff');
       if (dots.length) h.classList.add('fx'); else h.classList.add('rd');
+    }
+    /* hover: red and cyan copies of the name split apart on a spring, so they overshoot and settle when the pointer leaves */
+    var tR = document.createElement('canvas'), tB = document.createElement('canvas'), spX = 0, spV = 0, spT = 0;
+    function tintCopy(c, col) { c.width = txt.width; c.height = txt.height; var k = c.getContext('2d'); k.drawImage(txt, 0, 0); k.globalCompositeOperation = 'source-in'; k.fillStyle = col; k.fillRect(0, 0, c.width, c.height); }
+    function splitDraw(now) {
+      var dt = Math.min(0.05, spT ? (now - spT) / 1000 : 0.016); spT = now;
+      var tgt = hov && fine ? 1 : 0; spV += ((tgt - spX) * 190 - spV * 8.5) * dt; spX += spV * dt;
+      if (Math.abs(spX) < 0.004 && Math.abs(spV) < 0.01 && !tgt) { spX = 0; spV = 0; return; }
+      var off = spX * dotR * 2.4 * dpr; fx.globalAlpha = 0.8;
+      fx.drawImage(tR, -off, 0); fx.drawImage(tB, off, 0); fx.globalAlpha = 1;
     }
     var gLast = 0, gGap = 100, gOff = [], rl = null;
     /* constant glitch: every ~0.1s pick 2-3 rows of lights; they randomly switch off along the whole row, the rows above and below only a little */
@@ -1761,6 +1772,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         var tt = rl ? (now - rl.t0) / 1000 : 0; if (rl && tt > 2.75) rl = null;
         if (rl && tt >= 0.3) drawRelight(tt);
         else {
+          if (!reduced) splitDraw(now);
           fx.drawImage(glow, 0, 0);
           if (rl) { var pr = tt / 0.3, off = dots.filter(function (q) { return q.ko < pr; }); eraseDots(off); ghost(off); }
           
