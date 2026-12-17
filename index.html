@@ -726,7 +726,7 @@ html.lbo, html.lbo body { overflow: hidden; }
         <p class="mono">Press start</p>
         <h2 id="contact-h">Have a project or a role in mind?</h2>
         <p class="mono open-lbl">Open to roles as</p>
-        <ul class="chips open-roles" aria-label="Roles I am open to"><li><span>UI/UX Designer</span></li><li><span>UX Researcher</span></li><li><span>Interaction Designer</span></li><li><span>Information Architect</span></li><li><span>UX Writer / Content Designer</span></li><li><span>Visual Designer</span></li><li><span>Graphic Designer</span></li><li><span>Video Editor</span></li></ul>
+        <ul class="chips open-roles" aria-label="Roles I am open to"><li><span>UI/UX Designer</span></li><li><span>UX Researcher</span></li><li><span>Interaction Designer</span></li><li><span>Information Architect</span></li><li><span>UX Writer / Content Designer</span></li><li><span>Visual Designer</span></li><li><span>Design Systems</span></li><li><span>Graphic Designer</span></li><li><span>Video Editor</span></li></ul>
         <div class="qm pbox" id="qm" role="group" aria-labelledby="qm-t">
           <p class="mono qm-k">Quick message <span>takes about 10 seconds</span></p>
           <div class="qm-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
@@ -1755,17 +1755,14 @@ html.lbo, html.lbo body { overflow: hidden; }
         else {
           fx.drawImage(glow, 0, 0);
           if (rl) { var pr = tt / 0.3; eraseDots(dots.filter(function (q) { return q.ko < pr; })); }
-          else if (!reduced) { gUpdate(now); eraseDots(gOff); }
+          else if (!reduced && (fine ? hov : (now % 5000) < 600)) { gUpdate(now); eraseDots(gOff); }
         }
       }
       ly2.setTransform(dpr, 0, 0, dpr, 0, 0); ly2.globalCompositeOperation = 'source-over'; ly2.clearRect(0, 0, CW, CH);
-      var P = 7, speed = 5, shift = (t * speed) % P;
+      var P = 7, shift = 0;
       ly2.strokeStyle = 'rgba(' + RGB.ink + ',0.46)'; ly2.lineWidth = 2.5; ly2.beginPath();
       for (var v = PAD - P * 2 - shift; v < PAD + H + P * 2; v += P) { ly2.moveTo(0, v); ly2.lineTo(CW, v); }
       ly2.stroke();
-      var by = PAD + H - ((t * 28) % (H + 120)) + 40, gr = ly2.createLinearGradient(0, by - 50, 0, by + 50);
-      gr.addColorStop(0, 'rgba(' + RGB.text + ',0)'); gr.addColorStop(0.5, 'rgba(' + RGB.text + ',0.24)'); gr.addColorStop(1, 'rgba(' + RGB.text + ',0)');
-      ly2.fillStyle = gr; ly2.fillRect(0, by - 50, CW, 100);
       ly2.globalCompositeOperation = 'destination-in'; ly2.setTransform(1, 0, 0, 1, 0, 0); ly2.drawImage(txt, 0, 0);
       fx.drawImage(lay, 0, 0);
       if (now < cUntil) corrupt(now, CW, CH);
@@ -1790,6 +1787,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       fx.restore();
     }
     window.addEventListener('mousemove', function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
+    var hov = false; h.addEventListener('mouseenter', function () { hov = true; }); h.addEventListener('mouseleave', function () { hov = false; });
     h.addEventListener('click', function () { if (reduced || intro) return; var n = performance.now(); cUntil = n + 300; cLast = 0; rl = { t0: n }; dots.forEach(function (q) { q.ko = Math.random(); q.ro = 0.15 + Math.pow(Math.random(), 1.25) * 1.9; q.sd = Math.random(); }); document.dispatchEvent(new Event('nameglitch')); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
     var rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
