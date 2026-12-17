@@ -209,12 +209,12 @@ html::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 #wires { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.8s ease 1s; }
 #wires.ready { opacity: 1; }
 #wires .w { fill: none; stroke: var(--main); stroke-width: 1; stroke-opacity: 0.16; transition: stroke-opacity 1s ease; }
-#wires .w.on { stroke-opacity: 0.66; }
+#wires .w.on { stroke-opacity: 0.57; }
 #wires .wp { fill: none; stroke: var(--tint); stroke-width: 1.6; stroke-dasharray: 10 90; stroke-dashoffset: 10; opacity: 0; transition: opacity 0.9s ease; }
-#wires .wp.on { opacity: 0.74; animation: wpm 3.2s linear infinite; }
+#wires .wp.on { opacity: 0.64; animation: wpm 3.2s linear infinite; }
 #wires .stab { fill: var(--ink-0); stroke: var(--main); stroke-opacity: 0.45; stroke-width: 1; }
-#wires .core { fill: var(--main); opacity: 0.45; animation: blink 2.4s steps(2) infinite; }
-#wires .tip { fill: var(--tint); opacity: 0.74; }
+#wires .core { fill: var(--main); opacity: 0.39; animation: blink 2.4s steps(2) infinite; }
+#wires .tip { fill: var(--tint); opacity: 0.64; }
 @keyframes wpm { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -90; } }
 @media (max-width: 900px) { #wires { display: none; } }
 @media (prefers-reduced-motion: reduce) { #wires .wp.on { animation: none; stroke-dasharray: none; opacity: 0.35; } #wires .core { animation: none; } }
