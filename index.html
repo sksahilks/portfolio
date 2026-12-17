@@ -1825,7 +1825,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (!lineBox.length) return false; var r = h.getBoundingClientRect(), x = cx - r.left + PAD, y = cy - r.top + PAD, m = dotR * 3;
       return lineBox.some(function (b) { return x >= b.x0 - m && x <= b.x1 + m && y >= b.y0 - m && y <= b.y1 + m; });
     }
-    window.addEventListener('mousemove', function (e) { hov = onName(e.clientX, e.clientY); h.style.cursor = hov ? 'pointer' : ''; });
+    window.addEventListener('mousemove', function (e) { hov = onName(e.clientX, e.clientY); });
     document.addEventListener('mouseleave', function () { hov = false; });
     h.addEventListener('click', function (e) { if (reduced || intro || !onName(e.clientX, e.clientY)) return; var n = performance.now(); cUntil = n + 300; cLast = 0; rl = { t0: n }; dots.forEach(function (q) { q.ko = Math.random(); q.ro = 0.15 + Math.pow(Math.random(), 1.25) * 1.9; q.sd = Math.random(); }); document.dispatchEvent(new Event('nameglitch')); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
