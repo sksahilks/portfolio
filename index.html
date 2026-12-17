@@ -205,6 +205,20 @@ html::-webkit-scrollbar-thumb { background: var(--main); border: 3px solid var(-
 html::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 @supports (-moz-appearance: none) { html { scrollbar-width: thin; scrollbar-color: var(--main) var(--ink-0); } }
 
+/* circuit wires: each menu item runs a thin trace into a small stabilizer, one wire from there touches the divider; the current page's trace glows and a pulse runs along it */
+#wires { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.8s ease 1s; }
+#wires.ready { opacity: 1; }
+#wires .w { fill: none; stroke: var(--main); stroke-width: 1; stroke-opacity: 0.16; transition: stroke-opacity 1s ease; }
+#wires .w.on { stroke-opacity: 0.8; }
+#wires .wp { fill: none; stroke: var(--tint); stroke-width: 1.6; stroke-dasharray: 10 90; stroke-dashoffset: 10; opacity: 0; transition: opacity 0.9s ease; }
+#wires .wp.on { opacity: 0.9; animation: wpm 3.2s linear infinite; }
+#wires .stab { fill: var(--ink-0); stroke: var(--main); stroke-opacity: 0.45; stroke-width: 1; }
+#wires .core { fill: var(--main); opacity: 0.55; animation: blink 2.4s steps(2) infinite; }
+#wires .tip { fill: var(--tint); opacity: 0.9; }
+@keyframes wpm { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -90; } }
+@media (max-width: 900px) { #wires { display: none; } }
+@media (prefers-reduced-motion: reduce) { #wires .wp.on { animation: none; stroke-dasharray: none; opacity: 0.35; } #wires .core { animation: none; } }
+
 /* shared pixel treatments */
 .pbox { background: var(--ink-1); border: var(--u) solid var(--line); box-shadow: var(--u) var(--u) 0 var(--ink-0), calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--line); }
 .btn {
@@ -1857,6 +1871,41 @@ html.lbo, html.lbo body { overflow: hidden; }
     cr.classList.add('bl');
     document.addEventListener('nameon', function () { sleep(250, go); });
     sleep(4200, go);
+  })();
+
+
+  /* ---------- menu wires (desktop): traces from each menu item into a stabilizer, one wire to the divider ---------- */
+  (function wires() {
+    var hud = document.querySelector('.hud'), nav = document.querySelector('.hud-nav'), dv = document.getElementById('divl'); if (!hud || !nav || !dv) return;
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), links = [], trunk = [];
+    svg.id = 'wires'; svg.setAttribute('aria-hidden', 'true'); hud.appendChild(svg);
+    function el(n, at, par) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); (par || svg).appendChild(e); return e; }
+    function build() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild); links = []; trunk = [];
+      if (window.innerWidth <= 900) return;
+      var W = window.innerWidth, H = window.innerHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var as = Array.prototype.slice.call(nav.querySelectorAll('a')); if (!as.length) return;
+      var pts = as.map(function (a) { var r = a.getBoundingClientRect(); return { a: a, x: r.left + a.offsetWidth * 1.14 + 6, y: r.top + r.height / 2 }; });
+      var yc = (pts[0].y + pts[pts.length - 1].y) / 2, maxX = Math.max.apply(null, pts.map(function (q) { return q.x; })), xs = maxX + 14;
+      var dr = dv.getBoundingClientRect(), t = yc / H, dx = dr.left + (2 + 32 * t * (1 - t) + 20) / 60 * dr.width;
+      if (dx - (xs + 10) < 20) return;
+      var n = pts.length;
+      pts.forEach(function (q, i) {
+        var ty = yc + (i - (n - 1) / 2) * 4, d = 'M' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' H' + (xs - 9).toFixed(1) + ' L' + xs.toFixed(1) + ' ' + ty.toFixed(1);
+        links.push({ a: q.a, p: el('path', { d: d, 'class': 'w' }), u: el('path', { d: d, 'class': 'wp', pathLength: 100 }) });
+      });
+      el('rect', { x: xs, y: yc - 11, width: 10, height: 22, 'class': 'stab' });
+      el('rect', { x: xs + 3, y: yc - 2, width: 4, height: 4, 'class': 'core' });
+      var td = 'M' + (xs + 10).toFixed(1) + ' ' + yc.toFixed(1) + ' H' + dx.toFixed(1);
+      trunk = [el('path', { d: td, 'class': 'w on' }), el('path', { d: td, 'class': 'wp on', pathLength: 100 })];
+      el('rect', { x: dx - 1.5, y: yc - 1.5, width: 3, height: 3, 'class': 'tip' });
+      mark();
+    }
+    function mark() { links.forEach(function (l) { var on = l.a.classList.contains('on'); l.p.classList.toggle('on', on); l.u.classList.toggle('on', on); }); }
+    new MutationObserver(mark).observe(nav, { attributes: true, attributeFilter: ['class'], subtree: true });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+    build(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    setTimeout(function () { build(); svg.classList.add('ready'); }, 1200);
   })();
 
   /* player card: a click anywhere on it opens About */
