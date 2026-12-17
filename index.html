@@ -209,12 +209,12 @@ html::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 #wires { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.8s ease 1s; }
 #wires.ready { opacity: 1; }
 #wires .w { fill: none; stroke: var(--main); stroke-width: 1; stroke-opacity: 0.16; transition: stroke-opacity 1s ease; }
-#wires .w.on { stroke-opacity: 0.8; }
+#wires .w.on { stroke-opacity: 0.66; }
 #wires .wp { fill: none; stroke: var(--tint); stroke-width: 1.6; stroke-dasharray: 10 90; stroke-dashoffset: 10; opacity: 0; transition: opacity 0.9s ease; }
-#wires .wp.on { opacity: 0.9; animation: wpm 3.2s linear infinite; }
+#wires .wp.on { opacity: 0.74; animation: wpm 3.2s linear infinite; }
 #wires .stab { fill: var(--ink-0); stroke: var(--main); stroke-opacity: 0.45; stroke-width: 1; }
-#wires .core { fill: var(--main); opacity: 0.55; animation: blink 2.4s steps(2) infinite; }
-#wires .tip { fill: var(--tint); opacity: 0.9; }
+#wires .core { fill: var(--main); opacity: 0.45; animation: blink 2.4s steps(2) infinite; }
+#wires .tip { fill: var(--tint); opacity: 0.74; }
 @keyframes wpm { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -90; } }
 @media (max-width: 900px) { #wires { display: none; } }
 @media (prefers-reduced-motion: reduce) { #wires .wp.on { animation: none; stroke-dasharray: none; opacity: 0.35; } #wires .core { animation: none; } }
@@ -1891,7 +1891,10 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (dx - (xs + 10) < 20) return;
       var n = pts.length;
       pts.forEach(function (q, i) {
-        var ty = yc + (i - (n - 1) / 2) * 4, d = 'M' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' H' + (xs - 9).toFixed(1) + ' L' + xs.toFixed(1) + ' ' + ty.toFixed(1);
+        var k = i - (n - 1) / 2, ty = yc + k * 4, dd = Math.abs(k), sg = q.y < ty ? 1 : -1, r = 4, d;
+        /* straight run, soft bend, straight vertical, soft bend, straight into the stabilizer; inner wires bend earlier so none cross */
+        if (Math.abs(ty - q.y) < 2 * r + 1) d = 'M' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' H' + xs.toFixed(1);
+        else { var xb = xs - 6 * (2.2 - Math.min(dd, 2)) - 3; d = 'M' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' H' + (xb - r).toFixed(1) + ' Q' + xb.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + xb.toFixed(1) + ' ' + (q.y + sg * r).toFixed(1) + ' V' + (ty - sg * r).toFixed(1) + ' Q' + xb.toFixed(1) + ' ' + ty.toFixed(1) + ' ' + (xb + r).toFixed(1) + ' ' + ty.toFixed(1) + ' H' + xs.toFixed(1); }
         links.push({ a: q.a, p: el('path', { d: d, 'class': 'w' }), u: el('path', { d: d, 'class': 'wp', pathLength: 100 }) });
       });
       el('rect', { x: xs, y: yc - 11, width: 10, height: 22, 'class': 'stab' });
