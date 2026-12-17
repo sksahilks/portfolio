@@ -1674,7 +1674,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       fx.setTransform(1, 0, 0, 1, 0, 0);
       if (t > IEND) { intro = false; document.dispatchEvent(new Event('nameon')); }
     }
-    var stale = false, rowsArr = [];
+    var stale = false, rowsArr = [], lineBox = [];
     /* the name keeps the site's pixel-slab font, but every letter sits in an identical cell and is sampled on the same dot grid, so strokes, centring and spacing match */
     var sc = document.createElement('canvas'), sk = sc.getContext('2d', { willReadFrequently: true });
     function build() {
@@ -1698,7 +1698,7 @@ html.lbo, html.lbo body { overflow: hidden; }
       lineB = nls.length > 1 ? ((nls[0].getBoundingClientRect().bottom + nls[1].getBoundingClientRect().top) / 2 - r0.top + PAD) : 1e9;
       sk.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; var hm = sk.measureText('H'), capH = hm.actualBoundingBoxAscent, rowsCap = Math.max(1, Math.round(capH / pitch)), rowsAll = rowsCap + 2, spc = 5, maxCols = 0; Object.keys(cw0).forEach(function (k) { maxCols = Math.max(maxCols, cw0[k]); }); cols = maxCols;
       var cw = Math.ceil(cols * pitch * dpr), ch = Math.ceil(rowsAll * pitch * dpr); sc.width = cw; sc.height = ch;
-      dots = []; rowsArr = []; dotR = pitch * 0.43; var rowMap = {}, cache = {};
+      dots = []; rowsArr = []; lineBox = []; dotR = pitch * 0.43; var rowMap = {}, cache = {};
       function glyph(c) {
         if (cache[c]) return cache[c]; var gc = cw0[c];
         sk.setTransform(dpr, 0, 0, dpr, 0, 0); sk.clearRect(0, 0, cw, ch); sk.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; sk.fillStyle = '#000'; sk.textBaseline = 'alphabetic';
@@ -1712,12 +1712,14 @@ html.lbo, html.lbo body { overflow: hidden; }
         return (cache[c] = out);
       }
       Array.prototype.forEach.call(nls, function (sp, li) {
+        var lb = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; lineBox.push(lb);
         var ln = lines[li], rc = sp.getBoundingClientRect(), x0 = rc.left - r0.left + PAD, y0 = rc.top - r0.top + (rc.height - rowsAll * pitch) / 2 + PAD, cx = 0;
         for (var k = 0; k < ln.length; k++) {
           if (ln[k] === ' ') { cx += spc; continue; }
           glyph(ln[k]).forEach(function (q) {
             var px = x0 + (cx + q[0] + 0.5) * pitch, py = y0 + (q[1] + 0.5) * pitch, ry = li * 100 + q[1];
             var d = { x: px, y: py, l: li, o: (px / (W + PAD * 2)) * 0.6 + Math.random() * 0.4, ko: 0, ro: 0, sd: 0 };
+            lb.x0 = Math.min(lb.x0, px); lb.x1 = Math.max(lb.x1, px); lb.y0 = Math.min(lb.y0, py); lb.y1 = Math.max(lb.y1, py);
             dots.push(d); (rowMap[ry] = rowMap[ry] || []).push(d);
             tk.beginPath(); tk.arc(px, py, dotR, 0, 6.2832); tk.fill();
           });
@@ -1817,8 +1819,15 @@ html.lbo, html.lbo body { overflow: hidden; }
       if (!dots.length || !W || document.hidden || intro) return;
       try { var d = dots[0], px = tk.getImageData(Math.round((d.x - 1) * dpr), Math.round((d.y - 1) * dpr), 3, 3).data, ok = false; for (var i = 3; i < px.length; i += 4) if (px[i] > 0) ok = true; if (!ok) rebuildSoon(); } catch (e) { rebuildSoon(); }
     }, 1500);
-    var hov = false; h.addEventListener('mouseenter', function () { hov = true; }); h.addEventListener('mouseleave', function () { hov = false; });
-    h.addEventListener('click', function () { if (reduced || intro) return; var n = performance.now(); cUntil = n + 300; cLast = 0; rl = { t0: n }; dots.forEach(function (q) { q.ko = Math.random(); q.ro = 0.15 + Math.pow(Math.random(), 1.25) * 1.9; q.sd = Math.random(); }); document.dispatchEvent(new Event('nameglitch')); });
+    /* hover and click only count on the lettering itself (each line's own width), not the empty box around it */
+    var hov = false;
+    function onName(cx, cy) {
+      if (!lineBox.length) return false; var r = h.getBoundingClientRect(), x = cx - r.left + PAD, y = cy - r.top + PAD, m = dotR * 3;
+      return lineBox.some(function (b) { return x >= b.x0 - m && x <= b.x1 + m && y >= b.y0 - m && y <= b.y1 + m; });
+    }
+    window.addEventListener('mousemove', function (e) { hov = onName(e.clientX, e.clientY); h.style.cursor = hov ? 'pointer' : ''; });
+    document.addEventListener('mouseleave', function () { hov = false; });
+    h.addEventListener('click', function (e) { if (reduced || intro || !onName(e.clientX, e.clientY)) return; var n = performance.now(); cUntil = n + 300; cLast = 0; rl = { t0: n }; dots.forEach(function (q) { q.ko = Math.random(); q.ro = 0.15 + Math.pow(Math.random(), 1.25) * 1.9; q.sd = Math.random(); }); document.dispatchEvent(new Event('nameglitch')); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(h);
     var rt = 0; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
     document.addEventListener('themechange', function () { stale = true; build(); });
