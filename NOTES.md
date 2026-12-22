@@ -7,7 +7,7 @@ Single-file site: `index.html` (HTML, CSS and JS together). Images are in `asset
 - Section helpers: `fig`, `phones`, `stats`, `ticks`, `pair`, `callout`, `system` (typography and colour strip).
 - Colours: CSS variables at the top of the `<style>` block. Main accent `#FFB16C`.
 - Cursor, glitch, background and page wipe: the script at the bottom of `index.html`.
-- Routing: `#curixa`, `#aurisync`, `#cookit` open project pages; `#work`, `#about` and so on scroll the home page.
+- Routing: `#curixa`, `#aurisync`, `#cookit` open project pages; `#project`, `#about` (the old `#work` link redirects to `#project`) and so on scroll the home page.
 
 ## To do
 - Replace sampled colours and add fonts for AuriSync and CookIT (needs real tokens from Figma).
