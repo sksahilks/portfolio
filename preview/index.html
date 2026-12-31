@@ -651,9 +651,19 @@ html.lbo, html.lbo body { overflow: hidden; }
   addEventListener('hashchange', function () { g('event', 'route_view', { route: location.hash || '#top' }); });
 })();
 </script>
-<script>(function(){var CASES={aurisync:1,curixa:1};
-window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);if(CASES[k]&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.button)){e.preventDefault();e.stopImmediatePropagation();location.href='preview/'+k+'/';}},true);
-var h=location.hash.slice(1);if(CASES[h])location.replace('preview/'+h+'/');window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(CASES[k])location.replace('preview/'+k+'/');});})();</script>
+<script>(function(){var CASES={aurisync:'AURISYNC',curixa:'CURIXA'},ov=null;
+function show(k){var tb=document.querySelector('.hud .hud-top');var h=tb?Math.round(tb.getBoundingClientRect().height):64;if(h>140||h<30)h=64;
+if(!ov){ov=document.createElement('div');ov.id='csov';document.body.appendChild(ov);}
+ov.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:40;background:#050914;top:'+h+'px';
+ov.innerHTML='<iframe title="'+CASES[k]+' case study" src="preview/'+k+'/" style="width:100%;height:100%;border:0;display:block"></iframe>';
+var bk=document.getElementById("csbk");if(bk)bk.remove();bk=document.createElement("a");bk.id="csbk";bk.href=location.pathname+location.search+"#project";bk.innerHTML="\u2190 ALL WORK";bk.style.cssText="position:fixed;z-index:60;left:14px;top:"+(h+10)+"px;pointer-events:auto;font:11px/1 ui-monospace,monospace;letter-spacing:.14em;color:#fff;background:#000a;border:1px solid #fff4;padding:8px 10px;text-decoration:none";document.body.appendChild(bk);
+document.documentElement.style.overflow='hidden';
+var s=document.getElementById('scn');if(s)s.textContent='FILE // '+CASES[k];var c=document.getElementById('cnt');if(c)c.textContent='02';}
+function hide(){var b=document.getElementById('csbk');if(b)b.remove();if(ov){ov.remove();ov=null;}document.documentElement.style.overflow='';}
+function chk(){var k=location.hash.slice(1);if(CASES[k])show(k);else hide();}
+window.addEventListener('hashchange',chk);window.addEventListener('DOMContentLoaded',chk);window.addEventListener('load',chk);
+window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);if(CASES[k]){e.preventDefault();e.stopImmediatePropagation();if(location.hash!=='#'+k)location.hash=k;else chk();}},true);
+})();</script>
 </head>
 <body>
 <nav aria-label="Skip link"><a id="skip" href="#top">Skip to main content</a></nav>
