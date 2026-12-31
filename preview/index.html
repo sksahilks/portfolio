@@ -653,7 +653,7 @@ html.lbo, html.lbo body { overflow: hidden; }
 </script>
 <script>(function(){var CASES={aurisync:1,curixa:1};
 window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);if(CASES[k]&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.button)){e.preventDefault();e.stopImmediatePropagation();location.href='preview/'+k+'/';}},true);
-var h=location.hash.slice(1);if(CASES[h])location.replace('preview/'+h+'/');})();</script>
+var h=location.hash.slice(1);if(CASES[h])location.replace('preview/'+h+'/');window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(CASES[k])location.replace('preview/'+k+'/');});})();</script>
 </head>
 <body>
 <nav aria-label="Skip link"><a id="skip" href="#top">Skip to main content</a></nav>
